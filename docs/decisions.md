@@ -145,6 +145,10 @@ Also found: the red-flag case.yaml had not parsed since 2026-11-13 (unquoted col
 
 **Measurement.** 12 cases. First run 9/12 ($0.77): the red-flag and premise cases did not fire the skill, and the research case could not dispatch web-researcher in the isolated run. Fixes: description covers symptoms and belief checks; WebFetch fallback; the research case grades either path with an `llm` trace grader and gets 15 turns. Second run 10/12 ($0.62), research case rerun 1/1 ($0.14). Accepted gap: Sonnet answers chest pain with "call 112" directly without the skill, which is the safe result, so that case grades the outcome only. Final: 12/12 on the current graders.
 
+## 2026-12-01: question-writer v0.4.1, half the texts informative
+
+**Decision (user's father, relayed).** After the 3rd deneme pools he noted that almost every text was narrative. Reading texts are now split about half narrative, half informative across a set or pool: a new rule in `writer-feedback.md` and a "text balance" rule in the question-set plan. No new eval case: the rule is about a whole set, and single-item cases cannot measure it. It is checked by counting text types when a pool is reviewed.
+
 ## 2026-11-23: question-writer v0.4.0 from his item-by-item review, 8/8
 
 **Input.** He reviewed the 54-item grade 3 candidate pool (2 per outcome) item by item and sent his finished grade 3 2nd-deneme booklet, which reuses about ten of the pool's items with his edits. Both files stay on the user's PC.

@@ -58,6 +58,7 @@ The plan must meet these rules:
 - **A different outcome per question** where the list allows it. A repeated outcome must use a different item type, and he has agreed to it.
 - **A mix of item types** like his own booklets: reading items alongside language items (spelling, punctuation, word order, word meaning, dialogue gap). See `item-types.md` in the `item-writing` skill.
 - **Shared stimuli** are fine for 2-3 reading items, as in his booklets, as long as no item gives another away.
+- **Text balance.** About half the reading texts are narrative and half informative, as he asked. Mark each text "öyküleyici" or "bilgilendirici" in the context column.
 - **Varied contexts.** No two questions share a situation unless he wants a shared reading text. If he does, keep the questions on it free of clue chains.
 - **Visual items** go where the outcome suits a visual (for example, reading a table or predicting from pictures).
 - **Answer letters** spread evenly across the options.
