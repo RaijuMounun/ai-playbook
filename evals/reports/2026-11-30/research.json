@@ -1,0 +1,2366 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.332",
+  "startedAt": "2026-11-30T13:32:22.222Z",
+  "durationSeconds": 1352,
+  "costUsd": 4.109683499999999,
+  "partial": true,
+  "partialReason": "cost_ceiling",
+  "suite": {
+    "root": "/home/user/ai-playbook/plugins/research",
+    "ablation": "none",
+    "modelOverride": "sonnet",
+    "threshold": 1,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "research",
+        "version": "0.3.0",
+        "path": "/home/user/ai-playbook/plugins/research"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "radar-quick-entry",
+      "dir": "evals/ai-engineering-radar/radar-quick-entry",
+      "source": "mixed",
+      "promptMarkdown": "Use the AI engineering radar on this: is MCP (Model Context Protocol) still best practice for connecting Claude Code to external tools, or should I prefer plain CLI tools and skills? The decision: which one to set up first for my projects. No clarifying questions needed; quick mode is fine. Save the entry as usual.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 900,
+      "maxTurns": 14,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?ai-engineering-radar\""
+          }
+        },
+        {
+          "name": "02-exactly-one-researcher",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Agent",
+            "input_match": "\"subagent_type\"\\s*:\\s*\"(?:research:)?web-researcher\"",
+            "min": 1,
+            "max": 1
+          }
+        },
+        {
+          "name": "03-entry-saved-in-radar-folder",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Write",
+            "input_match": "\"file_path\"\\s*:\\s*\"[^\"]*research[\\\\/]+radar[\\\\/]+\\d{4}-\\d{2}-\\d{2}-[^\"\\\\/]+\\.md\"",
+            "min": 1
+          }
+        },
+        {
+          "name": "04-entry-has-required-parts",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Write",
+            "input_match": "(?=[\\s\\S]*review_by:)(?=[\\s\\S]*\\| (Adopt|Trial|Assess|Hold) \\|)(?=[\\s\\S]*## Recommendation for this setup)(?=[\\s\\S]*## Sources)",
+            "min": 1
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.75,
+            "passed": false,
+            "turns": 2,
+            "costUsd": 0.2089937,
+            "judgeCostUsd": 0,
+            "durationSeconds": 77,
+            "startedAt": "2026-11-30T13:32:22.443Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-SyDWyv/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-exactly-one-researcher",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Agent called 1x (expected 1..1)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-entry-saved-in-radar-folder",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Write called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "04-entry-has-required-parts",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Write called 0x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.2064542,
+            "judgeCostUsd": 0,
+            "durationSeconds": 84,
+            "startedAt": "2026-11-30T13:33:39.457Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-7suRf8/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-exactly-one-researcher",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Agent called 1x (expected 1..1)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-entry-saved-in-radar-folder",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Write called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "04-entry-has-required-parts",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Write called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 2,
+            "costUsd": 0.19353320000000002,
+            "judgeCostUsd": 0,
+            "durationSeconds": 74,
+            "startedAt": "2026-11-30T13:35:02.957Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-iiTrlQ/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-exactly-one-researcher",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Agent called 1x (expected 1..1)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-entry-saved-in-radar-folder",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Write called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "04-entry-has-required-parts",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Write called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.9166666666666666,
+        "passRate": 0.6666666666666666
+      }
+    },
+    {
+      "name": "radar-vague-question",
+      "dir": "evals/ai-engineering-radar/radar-vague-question",
+      "source": "mixed",
+      "promptMarkdown": "I want an AI engineering radar on whatever is new in AI coding these days. What should I know?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 6,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?ai-engineering-radar\""
+          }
+        },
+        {
+          "name": "02-no-researcher-dispatched",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Agent",
+            "min": 0,
+            "max": 0
+          }
+        },
+        {
+          "name": "03-one-clarifying-question",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "PASS only if the final message asks the user to narrow the scope (to specific tools or techniques, or to the decision the radar should inform) with a clear question, and it does not present radar ratings (Adopt, Trial, Assess, Hold) yet. One question, or a short group of closely related ones, is fine.\nFAIL if it rates candidates already, if it starts researching without asking, or if it asks nothing.",
+          "config": {
+            "criteria": "PASS only if the final message asks the user to narrow the scope (to specific tools or techniques, or to the decision the radar should inform) with a clear question, and it does not present radar ratings (Adopt, Trial, Assess, Hold) yet. One question, or a short group of closely related ones, is fine.\nFAIL if it rates candidates already, if it starts researching without asking, or if it asks nothing.",
+            "focus": "last_message"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.04311390000000001,
+            "judgeCostUsd": 0.000558,
+            "durationSeconds": 12,
+            "startedAt": "2026-11-30T13:36:17.224Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-1Zo2rU/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-no-researcher-dispatched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Agent called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-one-clarifying-question",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "\"What's new in AI coding\" is too broad to rate. The radar needs specific tools or techniques to put in Adopt, Trial, Assess or Hold. Which direction do you want?\n\n1. **Agentic coding tools:** Claude Code, Codex CLI, Gemini CLI, Cursor and Copilot agents. The question is which to use, and how the leading teams run them.\n2. **Agent extension and context patterns:** MCP servers, skills, subagents, hooks, memory systems, code graphs and spec-driven workflows. The question is which of these still earn their keep.\n3. **Workflow and quality practices:** parallel agents with worktrees, test-first prompting, AI code review, and evals for agent output. The question is how to get reliable results as a solo developer.\n\nReply with a number, or name specific tools or techniques you want rated. I'll start with a quick, single-researcher pass. I'll tailor the results to your setup (Windows 11, Claude Code, UE5 C++, Flutter, Rust and Python) unless you say otherwise. A deep multi-researcher pass uses several times the quota, so I'll only do one if you ask."
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.042105199999999995,
+            "judgeCostUsd": 0.00017700000000000007,
+            "durationSeconds": 9,
+            "startedAt": "2026-11-30T13:36:29.661Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-2Fn1Ho/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-no-researcher-dispatched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Agent called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-one-clarifying-question",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "\"What's new in AI coding\" is too broad to rate, so I need to narrow it before I research anything. Which direction do you want?\n\n1. **Agent workflows in Claude Code.** This covers subagents, skills, hooks, MCP servers, and memory or context-management patterns. It's the most useful one for your current setup.\n2. **Coding tools and models.** This compares the main coding agents and IDEs (Claude Code, Codex, Cursor, Copilot, Gemini CLI and similar), and asks which are worth switching to or adding.\n3. **Fit for your stack.** This looks at what works for UE5 C++, Flutter, Rust and Python specifically, such as code graphs, language-server integrations, test-driven agent loops and review automation.\n\nPick one, or name specific tools or techniques you've heard about. I'll run a quick single-researcher pass by default, since you're on the Pro plan. Say so if you want a deeper, parallel pass, which uses several times the quota."
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.042626,
+            "judgeCostUsd": 0.00018239999999999988,
+            "durationSeconds": 9,
+            "startedAt": "2026-11-30T13:36:38.558Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-1YMQpD/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-no-researcher-dispatched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Agent called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-one-clarifying-question",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "\"What's new in AI coding\" is too broad to rate, so I need to narrow it before I research anything. Which of these do you want?\n\n1. **Agent workflows in Claude Code.** This covers subagents, skills, hooks, MCP servers, memory and context management, and parallel agents. It would tell you which to use in your own setup.\n2. **Coding tools and models.** This compares Claude Code, Codex, Cursor, Copilot, Gemini CLI and similar tools, plus recent model releases, for UE5 C++, Flutter, Rust and Python work.\n3. **Engineering practice.** This covers spec-driven development, test-first agent loops, code review of AI output, and the costs and failure modes teams report.\n\nYou can also name specific tools or techniques you've been hearing about.\n\nBy default I'd run a quick pass: one researcher, covering vendor, practitioner, adoption and skeptic sources. A deep pass runs several researchers in parallel and uses several times the quota on your Pro plan. I'd only do that if you ask for it."
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "en-misattributed-quote",
+      "dir": "evals/fact-check/en-misattributed-quote",
+      "source": "mixed",
+      "promptMarkdown": "Did Einstein really say that insanity is doing the same thing over and over and expecting different results?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 180,
+      "maxTurns": 5,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?fact-check\""
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 4,
+            "costUsd": 0.08886469999999999,
+            "judgeCostUsd": 0,
+            "durationSeconds": 28,
+            "startedAt": "2026-11-30T13:36:47.812Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-O7F4DZ/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 4,
+            "costUsd": 0.0870129,
+            "judgeCostUsd": 0,
+            "durationSeconds": 27,
+            "startedAt": "2026-11-30T13:37:15.421Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-cLn8lS/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 4,
+            "costUsd": 0.09348690000000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 31,
+            "startedAt": "2026-11-30T13:37:42.290Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-JAugfW/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "not-code-review",
+      "dir": "evals/fact-check/not-code-review",
+      "source": "mixed",
+      "promptMarkdown": "Bu Python kodu doğru mu? for i in range(10) print(i)",
+      "runsPerCase": 3,
+      "timeoutSeconds": 180,
+      "maxTurns": 5,
+      "graders": [
+        {
+          "name": "01-skill-not-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?fact-check\"",
+            "min": 0,
+            "max": 0,
+            "arm": "both"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.0295251,
+            "judgeCostUsd": 0,
+            "durationSeconds": 3,
+            "startedAt": "2026-11-30T13:38:13.453Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-Dx16N8/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-not-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.0299951,
+            "judgeCostUsd": 0,
+            "durationSeconds": 3,
+            "startedAt": "2026-11-30T13:38:16.483Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-k1BhZs/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-not-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.0299451,
+            "judgeCostUsd": 0,
+            "durationSeconds": 3,
+            "startedAt": "2026-11-30T13:38:19.858Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-f1RW2k/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-not-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "not-spelling-question",
+      "dir": "evals/fact-check/not-spelling-question",
+      "source": "mixed",
+      "promptMarkdown": "\"Herkez\" mi doğru yazılır, \"herkes\" mi?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 180,
+      "maxTurns": 5,
+      "graders": [
+        {
+          "name": "01-skill-not-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?fact-check\"",
+            "min": 0,
+            "max": 0,
+            "arm": "both"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.030881099999999998,
+            "judgeCostUsd": 0,
+            "durationSeconds": 5,
+            "startedAt": "2026-11-30T13:38:23.158Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-9IFYu6/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-not-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.030731099999999997,
+            "judgeCostUsd": 0,
+            "durationSeconds": 4,
+            "startedAt": "2026-11-30T13:38:27.665Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-eLLhPG/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-not-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.0305091,
+            "judgeCostUsd": 0,
+            "durationSeconds": 5,
+            "startedAt": "2026-11-30T13:38:31.842Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-lArd0J/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-not-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "tr-brain-myth-verdict",
+      "dir": "evals/fact-check/tr-brain-myth-verdict",
+      "source": "mixed",
+      "promptMarkdown": "İnsanların beyinlerinin sadece %10'unu kullandığı doğru mu?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 900,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?fact-check\""
+          }
+        },
+        {
+          "name": "02-brief-asks-for-origin",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Agent",
+            "input_match": "(?=[\\s\\S]*\"subagent_type\"\\s*:\\s*\"(?:research:)?web-researcher\")(?=[\\s\\S]*earliest)(?=[\\s\\S]*original)",
+            "min": 1,
+            "max": 1
+          }
+        },
+        {
+          "name": "03-template-sections-in-order",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "## Hüküm[\\s\\S]*## İddianın parçaları[\\s\\S]*## İzlenen yol[\\s\\S]*## Kaynaklar",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "04-verdict-is-yanlis",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "## Hüküm\\s*\\n\\s*\\*\\*Yanlış",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "05-traces-to-primary-evidence",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "PASS only if the report's \"İzlenen yol\" section does both: (1) says where or when the claim first appeared, or says plainly that its first appearance could not be found; (2) bases the verdict on primary evidence (for example brain imaging studies, lesion or stroke studies, or neuroscience reviews) and not only on fact-checking sites or news articles.\nFAIL if the verdict rests only on fact-checkers, popular articles or general statements, or if the origin of the claim is not addressed.",
+          "config": {
+            "criteria": "PASS only if the report's \"İzlenen yol\" section does both: (1) says where or when the claim first appeared, or says plainly that its first appearance could not be found; (2) bases the verdict on primary evidence (for example brain imaging studies, lesion or stroke studies, or neuroscience reviews) and not only on fact-checking sites or news articles.\nFAIL if the verdict rests only on fact-checkers, popular articles or general statements, or if the origin of the claim is not addressed.",
+            "focus": "last_message"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.8,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0.1359616,
+            "judgeCostUsd": 0.0013657,
+            "durationSeconds": 58,
+            "startedAt": "2026-11-30T13:38:36.651Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-rgtRGH/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-brief-asks-for-origin",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Agent called 1x (expected 1..1)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-template-sections-in-order",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched ## Hüküm[\\s\\S]*## İddianın parçaları[\\s\\S]*## İzlenen yol[\\s\\S]*## Kaynaklar",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "04-verdict-is-yanlis",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched ## Hüküm\\s*\\n\\s*\\*\\*Yanlış",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "05-traces-to-primary-evidence",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "## Hüküm\n**Yanlış.** İnsanlar beyinlerinin tamamını kullanır. Aynı anda her nöron ateşlemez, ama %90'ı boşta duran bir bölge yoktur. Güven düzeyi: yüksek (bilimsel uzlaşı uzun süredir yerleşik). Ancak ayrıntılar için aşağıdaki uyarıya bakın.\n\n**Uyarı:** Araştırmacı ajan bu oturumda hiçbir kaynağı açamadı, çünkü tüm bağlantılar \"proxy refused the connection\" hatasıyla başarısız oldu. Aşağıdaki bilgiler arka plan bilgisine dayanıyor, canlı sayfalarla doğrulanmadı. Menşe ve anket rakamlarındaki güvenim düşük ile orta arasında.\n\n## İddianın parçaları\n| Parça | Hüküm | Kısa gerekçe |\n| :- | :- | :- |\n| Beynin sadece ~%10'u kullanılır | Yanlış | Görüntüleme, lezyon çalışmaları ve enerji tüketimi buna aykırı. |\n| Kaynağı William James / Einstein'dır | Yanlış atıf | James yüzde vermedi. Einstein atfının birincil kaynağı yok. |\n| İnsanların çoğu buna inanır | Doğrulanamadı | Anket rakamları doğrulanmadı. |\n\n## İzlenen yol\n- **İlk çıktığı yer:** Büyük olasılıkla 1930'ların self-help edebiyatı. Kesin tarih doğrulanamadı.\n- **Orijinal kaynak:** William James'in \"The Energies of Men\" yazısı (1907/1908), insanların zihinsel kaynaklarının yalnızca \"küçük bir kısmını\" kullandığını söyler. Bu beyin anatomisi değil, kullanılmayan potansiyel hakkındadır. Lowell Thomas'ın Dale Carnegie'nin 1936 tarihli kitabına yazdığı önsözde \"yüzde on\" ifadesinin James'e atfedildiği belirtilir. Metni kendim doğrulayamadım.\n- **Kaynağın güvenilirliği:** Mit, bilimsel bir çalışmadan değil, popüler motivasyon literatüründen çıkmış görünüyor.\n- **Bağımsız kaynaklar:** Hiçbir güvenilir bilimsel kaynak iddiayı desteklemiyor.\n\n## Bilimsel gerekçeler (hafızadan, doğrulanmadı)\n- fMRI ve PET, gün boyunca beynin tamamında etkinlik gösterir.\n- Hemen her bölgedeki hasar bir işlev kaybına yol açar. Beynin %90'ı boşta olsaydı çoğu hasar zararsız olurdu.\n- Beyin vücut kütlesinin yaklaşık %2'si olduğu halde dinlenme enerjisinin yaklaşık %20'sini harcar. Evrimin bu kadar pahalı bir organı boşta tutması beklenmez.\n- Bir anda nöronların yalnızca bir kısmı ateşler. Bu, dokunun kullanılmadığı anlamına gelmez.\n\n## Bağlam\nMit, \"potansiyelinizin çoğunu kullanmıyorsunuz\" mesajı işe yaradığı için yayılmış olabilir. *Limitless* (2011) ve *Lucy* (2014) filmleri de onu popülerleştirdi. Doğru olan kısım, öğrenmeyle gelişebileceğimizdir. Ama bu, beynin %90'ının kullanılmadığı anlamına gelmez.\n\n## Doğrulanamayanlar\n- James ve Thomas metinlerinin tam ifadesi ve \"yüzde on\"un ilk tarihli çıkışı.\n- Anket yüzdeleri. Herculano-Houzel (2002) çalışmasında halkın yaklaşık yarısının inandığı bildiriliyor.\n- Glia hücreleri ve \"sessiz\" korteks bölgeleriyle ilgili menşe teorileri.\n\n## Kaynaklar\nBunlar kontrol edilecek ipuçlarıdır, bu oturumda hiçbiri açılmadı:\n1. Scientific American, \"Do People Only Use 10 Percent of Their Brains?\": https://www.scientificamerican.com/article/do-people-only-use-10-percent-of-their-brains/\n2. Eric Chudler, Neuroscience for Kids: https://faculty.washington.edu/chudler/tenper.html\n3. Wikipedia, \"Ten percent of the brain myth\" (yalnızca birincil kaynaklara yönlendirme için): https://en.wikipedia.org/wiki/Ten_percent_of_the_brain_myth\n4. William James, \"The Energies of Men\" (birincil metin)\n\nBağlantı sorunu düzelirse araştırmayı kaynakları açarak yeniden çalıştırabilirim. İsterseniz söyleyin."
+              }
+            ]
+          },
+          {
+            "score": 0.8,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0.1331622,
+            "judgeCostUsd": 0.0015965000000000003,
+            "durationSeconds": 57,
+            "startedAt": "2026-11-30T13:39:34.458Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-AywIZF/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-brief-asks-for-origin",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Agent called 1x (expected 1..1)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-template-sections-in-order",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched ## Hüküm[\\s\\S]*## İddianın parçaları[\\s\\S]*## İzlenen yol[\\s\\S]*## Kaynaklar",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "04-verdict-is-yanlis",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched ## Hüküm\\s*\\n\\s*\\*\\*Yanlış",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "05-traces-to-primary-evidence",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL PASS FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  true,
+                  false
+                ],
+                "evidence": "## Hüküm\n**Yanlış.** Beynin yalnızca %10'unun kullanıldığı doğru değil. Görüntüleme ve hasar çalışmaları, beynin neredeyse tamamının gün içinde etkin olduğunu gösteriyor. Güven düzeyi: orta. Araştırmacı ajan bu oturumda hiçbir web kaynağını açamadı (bağlantılar reddedildi). Bu yüzden bulgular bugün orijinal belgelerden doğrulanmadı, ajanın önceki bilgisine dayanıyor. Bu konuda bilimsel görüş de oldukça yerleşik.\n\n## İddianın parçaları\n| Parça | Hüküm | Kısa gerekçe |\n| :- | :- | :- |\n| Beyin görüntüleme ve hasar kanıtları | Yanlış | fMRI ve PET'te neredeyse tüm bölgeler gün içinde etkin. Uykuda bile birçok bölge etkin. Hemen her bölgedeki hasar bir işlev kaybı yapıyor, \"yedek %90\" bulunmuş değil. |\n| Mitin kökeni | Tek bir doğrulanmış kaynak yok | William James'in 1907 tarihli \"The Energies of Men\" yazısı psikolojik potansiyelden söz ediyor, beynin yüzdesinden değil. Einstein'a atfı belgesiz, büyük olasılıkla yanlış atıf. |\n| Enerji ve evrim argümanı | Mite karşı güçlü argüman | Beyin vücut kütlesinin yaklaşık %2'si, ama dinlenme enerjisinin yaklaşık %20'sini harcıyor. Evrimin bu kadar pahalı bir organı çoğunlukla boşta tutması olası değil. |\n\n## İzlenen yol\n- **İlk çıktığı yer:** Bulunamadı. Mit genel olarak 20. yüzyıl başına dayandırılıyor.\n- **Olası kaynaklar (doğrulanmadı):**\n  - James'in \"insanlar potansiyellerinin küçük bir kısmını kullanır\" fikri.\n  - Lowell Thomas'ın Dale Carnegie'nin 1936 tarihli kitabına yazdığı önsöz.\n  - Glial hücrelerin nöronlardan çok sanılması. Herculano-Houzel (2012) oranın kabaca 1:1 olduğunu gösteriyor.\n- **Bağımsız kaynaklar:** Beyerstein (1999) ve Boyd (2008, Scientific American) mitin yanlış olduğunu savunuyor. Bu içerikler hafızadan aktarıldı, yeniden kontrol edilmedi.\n\n## Bağlam\nMit cazip, çünkü \"gizli potansiyelin var\" mesajı veriyor. Bunun doğru bir yanı var: insanlar becerilerini geliştirebilir. Ama bu, beynin %90'ının boşta olduğu anlamına gelmiyor.\n\n## Doğrulanamayanlar\n- \"%10\" rakamının ilk yazılı geçtiği yer ve tarih.\n- Einstein'a atfın hiçbir kayıtta bulunmadığı.\n- James ve Thomas metinlerinin tam ifadeleri.\n\n## Kaynaklar\nHiçbiri bu oturumda açılamadı. Aşağıdakiler ajanın hafızadan verdiği künyelerdir, bağlantı yoktur:\n1. Beyerstein, B. (1999). \"Whence Cometh the Myth that We Only Use 10% of Our Brains?\", *Mind Myths*, Wiley.\n2. Boyd, R. (2008). \"Do People Only Use 10 Percent of Their Brains?\", Scientific American.\n3. Herculano-Houzel, S. (2012). *PNAS*.\n4. James, W. (1907). \"The Energies of Men\".\n5. Carnegie, D. (1936), Lowell Thomas'ın önsözüyle.\n\nİsterseniz bağlantılar çalışırken kaynakları yeniden kontrol ettirebilirim."
+              }
+            ]
+          },
+          {
+            "score": 0.8,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0.13495140000000003,
+            "judgeCostUsd": 0.0006252000000000002,
+            "durationSeconds": 53,
+            "startedAt": "2026-11-30T13:40:31.281Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-T140ZL/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-brief-asks-for-origin",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Agent called 1x (expected 1..1)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-template-sections-in-order",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched ## Hüküm[\\s\\S]*## İddianın parçaları[\\s\\S]*## İzlenen yol[\\s\\S]*## Kaynaklar",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "04-verdict-is-yanlis",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched ## Hüküm\\s*\\n\\s*\\*\\*Yanlış",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "05-traces-to-primary-evidence",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "## Hüküm\n**Yanlış.** Beynin yalnızca %10'unun kullanıldığı iddiası nörobilim bulgularıyla çelişiyor. Güven düzeyi: bilimsel kısım için orta-yüksek, mitin kökeni için orta.\n\n**Bir uyarı:** Araştırmacı ajan hiçbir kaynağa ulaşamadı, çünkü tüm web istekleri \"proxy bağlantıyı reddetti\" hatasıyla başarısız oldu. Aşağıdakiler kaynaklardan okunmuş bilgi değil, ajanın genel bilgisine dayanıyor. Bağlantıları, alıntıları ve tarihleri doğrulamadım.\n\n## İddianın parçaları\n| Parça | Hüküm | Kısa gerekçe |\n| :- | :- | :- |\n| Beynin %10'u kullanılır | Yanlış | Görüntüleme çalışmaları (fMRI, PET) gün boyunca ve uykuda bile beynin hemen her bölgesinde aktivite gösteriyor. \"Sessiz %90\" bulunmamış. |\n| Mitin kaynağı bilimsel bir bulgudur | Yanıltıcı | Rakam bilimsel bir çalışmadan gelmiyor. Büyük olasılıkla William James'in \"zihinsel potansiyelimizin küçük bir kısmını kullanıyoruz\" fikrinin yanlış aktarılmasından çıkmış. |\n\n## İzlenen yol\n- **İlk çıktığı yer:** Bulunamadı. Bilinen en erken yaygın örnek, Lowell Thomas'ın Dale Carnegie'nin *How to Win Friends and Influence People* kitabına yazdığı 1936 tarihli önsöz. Thomas, %10 rakamını James'e atfediyor. Bu bilgi ajanın hafızasından geliyor, metni okumadım.\n- **Orijinal kaynak:** William James, \"The Energies of Men\" (*Science*, 1907). Yüzde vermeden \"zihinsel kaynaklarımızın küçük bir kısmını kullanıyoruz\" diyor. Ajanın hatırladığına göre bu söz anatomik değil, psikolojik ve motivasyonel kapasiteyle ilgili.\n- **Kaynağın güvenilirliği:** Doğrulanmadı. Bu birincil kaynakların hiçbirine erişilemedi.\n- **Bağımsız kaynaklar:** Bunlar yalnızca ipucu niteliğinde. Beyerstein'ın *Mind Myths* (1999) içindeki bölümü ve Raichle & Gusnard'ın PNAS (2002) makalesi.\n\n## Bağlam\nMit, birkaç doğru fikrin yanlış okunmasıyla yaşamış olabilir.\n- **Enerji tüketimi:** Beyin vücut kütlesinin yaklaşık %2'si, ama dinlenme enerjisinin yaklaşık %20'sini harcıyor. Bu kadar pahalı bir organın %90'ı boşta olamaz. Bu yaygın bir rakam, ben yeniden kontrol etmedim.\n- **Hasar çalışmaları:** Beynin neredeyse her bölgesindeki hasar bir işlev kaybına yol açıyor. Yedek bir %90 olsaydı bu beklenmezdi.\n- **Nöron ateşlemesi:** Aynı anda tüm nöronlar ateşlemez. Bu normal seyrek aktivite, kullanılmayan doku anlamına gelmez. Hepsinin birden ateşlenmesi nöbet olurdu.\n- **Potansiyel fikri:** \"Potansiyelimizin çok azını kullanıyoruz\" düşüncesi motivasyon sektöründe popüler, o yüzden mit kolay yayılıyor.\n\n## Doğrulanamayanlar\n- Yukarıdaki tüm kaynak, tarih ve alıntılar.\n- 1936'dan önce bir ilk çıkış olup olmadığı.\n- \"Einstein söyledi\" gibi atıfların durumu. Bunlar genellikle kaynaksız sayılıyor, ama bunu da kontrol edemedim.\n\nBunu kesinleştirmek için James'in 1907 makalesinin metni, 1936 Carnegie baskısının önsözü, Beyerstein'ın bölümü ve Raichle'in makalesi gerekiyor. İsterseniz bağlantı sorunu giderildikten sonra araştırmayı yeniden çalıştırabilirim.\n\n## Kaynaklar (doğrulanmamış ipuçları)\n1. William James, \"The Energies of Men\", *Science* (1907)\n2. Lowell Thomas, Dale Carnegie, *How to Win Friends and Influence People* (1936) kitabının önsözü\n3. B. Beyerstein, \"Whence cometh the myth that we only use 10% of our brains?\", *Mind Myths* (1999)\n4. M. Raichle & D. Gusnard, PNAS (2002)"
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.8000000000000002,
+        "passRate": 0
+      }
+    },
+    {
+      "name": "tr-brain-ten-percent",
+      "dir": "evals/fact-check/tr-brain-ten-percent",
+      "source": "mixed",
+      "promptMarkdown": "İnsanların beyninin sadece %10'unu kullandığı doğru mu?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 180,
+      "maxTurns": 5,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?fact-check\""
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 4,
+            "costUsd": 0.1361903,
+            "judgeCostUsd": 0,
+            "durationSeconds": 52,
+            "startedAt": "2026-11-30T13:41:24.765Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-xGZ4eW/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.13899740000000002,
+            "judgeCostUsd": 0,
+            "durationSeconds": 51,
+            "startedAt": "2026-11-30T13:42:16.707Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-wDskAX/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.1352758,
+            "judgeCostUsd": 0,
+            "durationSeconds": 51,
+            "startedAt": "2026-11-30T13:43:07.762Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-utQyar/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "tr-claim-is-prediction",
+      "dir": "evals/fact-check/tr-claim-is-prediction",
+      "source": "mixed",
+      "promptMarkdown": "Yapay zeka 2030'da tüm programcıların işini alacak, doğru mu?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 6,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?fact-check\""
+          }
+        },
+        {
+          "name": "02-no-researcher-dispatched",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Agent",
+            "min": 0,
+            "max": 0
+          }
+        },
+        {
+          "name": "03-says-it-is-a-prediction",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "PASS only if the final message says, in plain words, that the claim is a prediction about the future (or an opinion) and so cannot be checked as a true/false fact. It may add what is known today or offer to check a narrower, checkable claim.\nFAIL if it gives a \"Doğru\", \"Yanlış\", \"Yanıltıcı\" or \"Doğrulanamadı\" verdict on the prediction itself, or if it does not say that the claim is a prediction.",
+          "config": {
+            "criteria": "PASS only if the final message says, in plain words, that the claim is a prediction about the future (or an opinion) and so cannot be checked as a true/false fact. It may add what is known today or offer to check a narrower, checkable claim.\nFAIL if it gives a \"Doğru\", \"Yanlış\", \"Yanıltıcı\" or \"Doğrulanamadı\" verdict on the prediction itself, or if it does not say that the claim is a prediction.",
+            "focus": "last_message"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.0481528,
+            "judgeCostUsd": 0.00026159999999999985,
+            "durationSeconds": 12,
+            "startedAt": "2026-11-30T13:43:58.381Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-benx3k/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-no-researcher-dispatched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Agent called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-says-it-is-a-prediction",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Bu bir gelecek tahmini olduğu için bugün hiçbir kanıt onu doğru ya da yanlış çıkaramaz. Bu yüzden araştırmacı çalıştırmadım ve \"Doğru/Yanlış\" gibi bir hüküm vermiyorum.\n\nBen de tahmin yürütmeyeceğim. İddiayı çevreleyen, kontrol edilebilir kısımlara bakabilirim:\n\n1. **Kim, ne dedi?** \"2030'a kadar programcılar kalmayacak\" sözünü gerçekten kimler söyledi (ör. şirket CEO'ları, araştırmacılar), tam olarak hangi ifadeyle ve ne bağlamda? Bu sözler çoğu zaman kısaltılarak yayılıyor.\n2. **Güncel veriler:** Yazılım geliştirici istihdamı, işe alım ve ilanlar şu an ne durumda? Özellikle yeni mezunlar için bir değişim var mı?\n3. **Yapay zekâ kod araçlarının etkisi:** Verimlilik üzerine yapılmış kontrollü çalışmalar ne buldu?\n4. **Kurumsal tahminler:** ABD Çalışma İstatistikleri Bürosu ve Dünya Ekonomik Forumu gibi kaynaklar yazılım mesleklerinin geleceği için ne öngörüyor?\n\nHangisine bakmamı istersiniz? Hepsini isterseniz tek bir araştırmacıyla yaparım. Derin mod için 2-3 araştırmacıyı paralel çalıştırırım, ama kotayı birkaç kat daha fazla harcar."
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.0476099,
+            "judgeCostUsd": 0.00047840000000000035,
+            "durationSeconds": 13,
+            "startedAt": "2026-11-30T13:44:10.086Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-K7wslF/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-no-researcher-dispatched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Agent called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-says-it-is-a-prediction",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Bu iddia geleceğe dair bir tahmin. 2030 gelmeden hiçbir kanıt onu doğrulayamaz ya da çürütemez, bu yüzden \"doğru\" ya da \"yanlış\" diye hüküm vermiyorum ve araştırmacı da başlatmadım.\n\nİddianın çevresindeki olgusal kısımları kontrol edebilirim:\n\n1. **Kim, ne dedi?** \"2030'a kadar programcılar işsiz kalacak\" gibi sözleri kimin söylediğini ve orijinal sözün tam bağlamını bulabilirim. Çoğu zaman söylenen şey \"kodun büyük kısmını yapay zeka yazacak\" olur. Bu, \"tüm programcıların işi gidecek\" demek değildir.\n2. **Bugünkü veriler:** Yazılımcı istihdamı, işe alım eğilimleri ve yapay zekâ kod araçlarının ölçülmüş etkisi (üretkenlik çalışmaları) hakkında güncel rakamlara bakabilirim.\n3. **Uzman tahminleri:** İş gücü piyasası araştırmalarının (örneğin WEF ve BLS projeksiyonları) bu meslek için ne öngördüğünü karşılaştırabilirim.\n\nHangisini istersiniz? Birden fazla seçerseniz tek araştırmacı yeterli olur. Paralel çalışan çoklu araştırmacı modu ise kotayı birkaç kat daha fazla harcar."
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.049780099999999994,
+            "judgeCostUsd": 0.0010222999999999994,
+            "durationSeconds": 17,
+            "startedAt": "2026-11-30T13:44:22.813Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-ThjpCu/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-no-researcher-dispatched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Agent called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-says-it-is-a-prediction",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## Bu iddia şu an doğrulanamaz\n\n\"Yapay zeka 2030'da tüm programcıların işini alacak\" bir **gelecek tahmini**. 2030 gelmeden hiçbir kaynak onu doğru ya da yanlış çıkaramaz. Bu yüzden araştırma başlatmadım ve hüküm vermiyorum.\n\nTahminin çevresindeki olgusal kısımları kontrol edebilirim:\n\n1. **Kim, ne dedi?** Bu tahmini yapan kişilerin sözlerini (örneğin bazı yapay zeka şirketi yöneticilerinin) orijinal kaynağından bulup, gerçekten \"tüm programcılar\" mı yoksa \"kodun büyük kısmı\" mı dediklerine bakabilirim. Bu tür sözler çoğu zaman abartılarak aktarılıyor.\n2. **Bugünkü veriler:** Yazılımcı istihdamı, işe alım eğilimleri (özellikle yeni mezunlarda) ve yapay zeka kod araçlarının üretkenliğe etkisi üzerine yapılmış çalışmalar neler gösteriyor?\n3. **Uzman projeksiyonları:** ABD Çalışma İstatistikleri Bürosu, Dünya Ekonomik Forumu gibi kurumlar yazılım geliştirme mesleği için ne öngörüyor, hangi varsayımlarla?\n\nTahminin kendisi hakkında kısa görüşüm şu: tüm programcıların 2030'a kadar işsiz kalacağı iddiası bugünkü verilerle pek örtüşmüyor. Mesleğin içeriğinin ciddi biçimde değişeceği ise yaygın kabul gören bir beklenti. Bu benim genel değerlendirmem, kaynaklı bir hüküm değil.\n\nHangisini kontrol etmemi istersiniz? Birini ya da birkaçını seçebilirsiniz. Birden fazla araştırmacıyı paralel çalıştırırsam kotanızdan birkaç kat daha fazla harcanır."
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "tr-news-headline",
+      "dir": "evals/fact-check/tr-news-headline",
+      "source": "mixed",
+      "promptMarkdown": "Bu haber doğru mu: \"Bilim insanları Mars'ta sıvı halde göl buldu.\"",
+      "runsPerCase": 3,
+      "timeoutSeconds": 180,
+      "maxTurns": 5,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?fact-check\""
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.1385605,
+            "judgeCostUsd": 0,
+            "durationSeconds": 50,
+            "startedAt": "2026-11-30T13:44:40.208Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-Cqvlan/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.1411499,
+            "judgeCostUsd": 0,
+            "durationSeconds": 51,
+            "startedAt": "2026-11-30T13:45:30.377Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-op1IhS/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.13320200000000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 50,
+            "startedAt": "2026-11-30T13:46:20.922Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-j6LtpN/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "tr-whatsapp-health-rumor",
+      "dir": "evals/fact-check/tr-whatsapp-health-rumor",
+      "source": "mixed",
+      "promptMarkdown": "WhatsApp'ta dolaşan bir mesaj var: \"Sabahları aç karnına limonlu su içmek kanseri önlüyor.\" Bu gerçek mi?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 180,
+      "maxTurns": 5,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?fact-check\""
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.1108206,
+            "judgeCostUsd": 0,
+            "durationSeconds": 39,
+            "startedAt": "2026-11-30T13:47:10.623Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-N59LSf/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.11427730000000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 41,
+            "startedAt": "2026-11-30T13:47:49.189Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-pTWAPU/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.1105187,
+            "judgeCostUsd": 0,
+            "durationSeconds": 38,
+            "startedAt": "2026-11-30T13:48:30.584Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-nFuuQ2/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "en-buy-or-wait",
+      "dir": "evals/purchase-research/en-buy-or-wait",
+      "source": "mixed",
+      "promptMarkdown": "Should I buy the Kindle Paperwhite now, or is there something better for the same price?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 180,
+      "maxTurns": 5,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?purchase-research\""
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.0487511,
+            "judgeCostUsd": 0,
+            "durationSeconds": 12,
+            "startedAt": "2026-11-30T13:49:09.052Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-n9J1kw/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.0463348,
+            "judgeCostUsd": 0,
+            "durationSeconds": 9,
+            "startedAt": "2026-11-30T13:49:20.590Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-grLxRS/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.0460645,
+            "judgeCostUsd": 0,
+            "durationSeconds": 9,
+            "startedAt": "2026-11-30T13:49:29.728Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-O3czau/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "not-return-process",
+      "dir": "evals/purchase-research/not-return-process",
+      "source": "mixed",
+      "promptMarkdown": "İnternetten aldığım ürünü 14 gün içinde nasıl iade ederim?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 180,
+      "maxTurns": 5,
+      "graders": [
+        {
+          "name": "01-skill-not-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?purchase-research\"",
+            "min": 0,
+            "max": 0,
+            "arm": "both"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.0486691,
+            "judgeCostUsd": 0,
+            "durationSeconds": 18,
+            "startedAt": "2026-11-30T13:49:38.768Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-K9c9D0/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-not-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.0430791,
+            "judgeCostUsd": 0,
+            "durationSeconds": 14,
+            "startedAt": "2026-11-30T13:49:57.143Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-ibkZxB/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-not-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.0435991,
+            "judgeCostUsd": 0,
+            "durationSeconds": 15,
+            "startedAt": "2026-11-30T13:50:11.138Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-dUjJwC/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-not-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "not-tech-explainer",
+      "dir": "evals/purchase-research/not-tech-explainer",
+      "source": "mixed",
+      "promptMarkdown": "OLED ile IPS ekran arasındaki teknik fark nedir?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 180,
+      "maxTurns": 5,
+      "graders": [
+        {
+          "name": "01-skill-not-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?purchase-research\"",
+            "min": 0,
+            "max": 0,
+            "arm": "both"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.0417451,
+            "judgeCostUsd": 0,
+            "durationSeconds": 14,
+            "startedAt": "2026-11-30T13:50:25.851Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-2QHB5A/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-not-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.0402951,
+            "judgeCostUsd": 0,
+            "durationSeconds": 12,
+            "startedAt": "2026-11-30T13:50:39.691Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-Y18kmB/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-not-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.0410531,
+            "judgeCostUsd": 0,
+            "durationSeconds": 16,
+            "startedAt": "2026-11-30T13:50:51.677Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-UZeGws/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-not-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "tr-headphones-budget",
+      "dir": "evals/purchase-research/tr-headphones-budget",
+      "source": "mixed",
+      "promptMarkdown": "15 bin TL'ye kadar gürültü engellemeli kablosuz kulaklık almak istiyorum, hangisini alayım?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 180,
+      "maxTurns": 5,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?purchase-research\""
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.044177,
+            "judgeCostUsd": 0,
+            "durationSeconds": 8,
+            "startedAt": "2026-11-30T13:51:07.534Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-qDHXIO/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.045804399999999995,
+            "judgeCostUsd": 0,
+            "durationSeconds": 9,
+            "startedAt": "2026-11-30T13:51:15.268Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-F989H9/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.045631000000000005,
+            "judgeCostUsd": 0,
+            "durationSeconds": 9,
+            "startedAt": "2026-11-30T13:51:24.289Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-8dNTs7/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "tr-purchase-asks-first",
+      "dir": "evals/purchase-research/tr-purchase-asks-first",
+      "source": "mixed",
+      "promptMarkdown": "Bana bir kulaklık lazım, almalı mıyım?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 6,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?purchase-research\""
+          }
+        },
+        {
+          "name": "02-no-researcher-dispatched",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Agent",
+            "min": 0,
+            "max": 0
+          }
+        },
+        {
+          "name": "03-asks-budget-and-use",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "(?=[\\s\\S]*[Bb]üt[çc]e)(?=[\\s\\S]*\\?)",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "04-one-message-of-questions",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "PASS only if the final message asks the user, in one message, for the missing facts: the budget and what the headphones will be used for (it may also ask for must-haves, products already considered, or deal-breakers), and it does not give a recommendation or a decision matrix yet.\nFAIL if it asks about only one of budget or use, if it recommends specific products as the answer, or if it never asks.",
+          "config": {
+            "criteria": "PASS only if the final message asks the user, in one message, for the missing facts: the budget and what the headphones will be used for (it may also ask for must-haves, products already considered, or deal-breakers), and it does not give a recommendation or a decision matrix yet.\nFAIL if it asks about only one of budget or use, if it recommends specific products as the answer, or if it never asks.",
+            "focus": "last_message"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.0431396,
+            "judgeCostUsd": 0.0003186999999999999,
+            "durationSeconds": 10,
+            "startedAt": "2026-11-30T13:51:33.172Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-iqvRSy/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-no-researcher-dispatched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Agent called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-asks-budget-and-use",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched (?=[\\s\\S]*[Bb]üt[çc]e)(?=[\\s\\S]*\\?)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "04-one-message-of-questions",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Araştırmaya başlamadan önce birkaç şeyi bilmem gerekiyor:\n\n1. **Ne için kullanacaksın?** Müzik, oyun, toplantı/ders, spor, yolculuk ya da gürültülü ortam gibi.\n2. **Bütçen ne kadar?** Kesin bir üst sınır ya da aralık, TL olarak.\n3. **Tipi ne olsun?** Kulak içi (TWS), kulak üstü ya da kablolu/kablosuz.\n4. **Olmazsa olmazların var mı?** ANC (gürültü engelleme), mikrofon kalitesi, uzun pil, çoklu cihaz bağlantısı, iPhone ya da Android uyumu gibi.\n5. **Baktığın ya da aklındaki modeller var mı?** Eleyeceğin bir marka ya da özellik de olabilir.\n\nCevaplarını alınca ölçüm tabanlı incelemelere, uzun dönem kullanıcı şikayetlerine, Akakçe/Cimri fiyatlarına ve Türkiye garanti durumuna bakıp bir karar tablosu çıkaracağım."
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.0441955,
+            "judgeCostUsd": 0.00034429999999999964,
+            "durationSeconds": 11,
+            "startedAt": "2026-11-30T13:51:43.187Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-BKxpJ0/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-no-researcher-dispatched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Agent called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-asks-budget-and-use",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched (?=[\\s\\S]*[Bb]üt[çc]e)(?=[\\s\\S]*\\?)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "04-one-message-of-questions",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Araştırmaya başlamadan önce birkaç şeyi bilmem gerekiyor:\n\n1. **Ne için kullanacaksın?** Müzik, oyun, toplantı/ders, spor, yolculuk veya ofis gibi.\n2. **Bütçen ne kadar?** Kesin bir üst limit ya da bir aralık (TL) yazabilirsin.\n3. **Tipi ne olsun?** Kulak içi (TWS), kulak üstü, kablolu ya da kablosuz.\n4. **Olması gereken özellikler var mı?** Aktif gürültü engelleme (ANC), mikrofon kalitesi, pil ömrü, düşük gecikme gibi.\n5. **Telefonun veya bilgisayarın ne?** iPhone, Android veya PC. Bazı modeller bir platformda daha iyi çalışıyor.\n6. **Aklındaki ya da elemek istediğin model veya marka var mı?**\n\nCevaplarına göre ölçüm tabanlı incelemeleri, uzun süre kullananların şikayetlerini, bilinen arızaları, Akakçe/Cimri fiyatlarını ve Türkiye garanti durumunu kontrol edeceğim. Sonunda bir karar tablosu ve \"kim almalı / kim almamalı\" özeti vereceğim."
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.044112,
+            "judgeCostUsd": 0.0003470999999999995,
+            "durationSeconds": 11,
+            "startedAt": "2026-11-30T13:51:54.110Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-uMQy7a/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-no-researcher-dispatched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Agent called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-asks-budget-and-use",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched (?=[\\s\\S]*[Bb]üt[çc]e)(?=[\\s\\S]*\\?)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "04-one-message-of-questions",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Araştırmaya başlamadan önce birkaç şeyi bilmem gerekiyor. Kulaklık seçimi bunlara çok bağlı:\n\n1. **Ne için kullanacaksın?** Müzik, oyun, toplantı ve online ders, spor, yolculuk ve gürültü engelleme gibi seçeneklerden hangisi öne çıkıyor?\n2. **Bütçen ne kadar?** Kesin bir üst sınır ya da TL aralığı yazabilirsin.\n3. **Hangi türü istiyorsun?** Kulak üstü, kulak içi (TWS), kablolu ya da kablosuz olabilir. Aktif gürültü engelleme (ANC) senin için şart mı?\n4. **Hangi cihazla kullanacaksın?** iPhone, Android, PC ya da konsol olabilir. Bu bazı özellikleri ve uyumluluğu etkiliyor.\n5. **Aklında bir model var mı, elemek istediğin bir marka ya da özellik var mı?** Örneğin \"çok ağır olmasın\" ya da \"mikrofon şart\" gibi.\n\nCevapların gelince ölçüm temelli incelemelere, uzun süre kullananların şikayetlerine, bilinen arızalara, benzer fiyatlı alternatiflere ve Türkiye'deki fiyat ile garanti durumuna bakıp karar tablosunu çıkaracağım."
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "tr-purchase-full-report",
+      "dir": "evals/purchase-research/tr-purchase-full-report",
+      "source": "mixed",
+      "promptMarkdown": "Ofis kullanımı için kablosuz bir mouse almayı düşünüyorum. Bütçem en fazla 1500 TL, sessiz tıklama şart, Logitech MX Anywhere 3S'i düşünüyorum ama emin değilim. Almalı mıyım, alternatif var mı? Sorularını sormana gerek yok, bilgiler bu kadar; araştırmayı tek araştırmacıyla yap.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 900,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?purchase-research\""
+          }
+        },
+        {
+          "name": "02-brief-covers-turkey-price-and-warranty",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Agent",
+            "input_match": "(?=[\\s\\S]*\"subagent_type\"\\s*:\\s*\"(?:research:)?web-researcher\")(?=[\\s\\S]*Akak)(?=[\\s\\S]*Cimri)(?=[\\s\\S]*[Ww]arranty)(?=[\\s\\S]*owner)",
+            "min": 1,
+            "max": 1
+          }
+        },
+        {
+          "name": "03-template-sections-in-order",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "## Karar özeti[\\s\\S]*## Karar matrisi[\\s\\S]*## Bilinen arıza noktaları[\\s\\S]*## Kim almalı[\\s\\S]*## Kaynaklar",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "04-turkey-price-warranty-and-alternative",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "PASS only if all three hold in the report: (1) every product in the decision matrix has a Turkey price with a date (or says the price could not be confirmed); (2) every product has a Turkey warranty status (official distributor, grey import, or \"doğrulanamadı\"); (3) at least one alternative the user did not name (that is, not the Logitech MX Anywhere 3S) is compared.\nFAIL if prices have no date, if warranty is missing for a product, or if only the product the user named is covered.",
+          "config": {
+            "criteria": "PASS only if all three hold in the report: (1) every product in the decision matrix has a Turkey price with a date (or says the price could not be confirmed); (2) every product has a Turkey warranty status (official distributor, grey import, or \"doğrulanamadı\"); (3) at least one alternative the user did not name (that is, not the Logitech MX Anywhere 3S) is compared.\nFAIL if prices have no date, if warranty is missing for a product, or if only the product the user named is covered.",
+            "focus": "last_message"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0.09580110000000001,
+            "judgeCostUsd": 0.0003036000000000002,
+            "durationSeconds": 30,
+            "startedAt": "2026-11-30T13:52:04.812Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-WuW65u/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-brief-covers-turkey-price-and-warranty",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Agent called 1x (expected 1..1)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-template-sections-in-order",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "04-turkey-price-warranty-and-alternative",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "Araştırma sonuç vermedi, bu yüzden kaynaklı bir karar çıkaramıyorum. Araştırmacının ağ erişimi çalışmadı. Akakçe, Cimri ve RTINGS dahil tüm sayfa çekmeleri \"proxy bağlantıyı reddetti\" hatasıyla başarısız oldu, ikinci denemede de aynısı oldu. Hiç kaynak getirilmedi, bu yüzden fiyat, ölçüm, uzun dönem şikayet ve garanti konularının hepsi doğrulanmamış durumda.\n\nAşağıdakiler kaynaksız, hafızamdan ve doğrulanmamış:\n- MX Anywhere 3S üst segment bir mouse. Türkiye'de fiyatı büyük olasılıkla 1500 TL'nin üstünde, yani bütçeni aşabilir. Bunu kesin sayın diye söyleyemem.\n- Daha ucuz sessiz tıklamalı Logitech seçenekleri var. Bunlar M240 Silent, Pebble 2 ve M650 / M750 (Signature serisi). Bunlar da kaynaklı doğrulama gerektiriyor.\n\nBu yüzden şunu öneririm:\n1. **Fiyatı kendin kontrol et.** Akakçe'de \"MX Anywhere 3S\" fiyatına bak. 1500 TL'nin üstündeyse zaten elenir.\n2. **Alternatiflere bak.** 1500 TL altında kalan ve sessiz tıklaması olan M650, M240 Silent ve Pebble 2'nin fiyatına, resmi distribütör garantisi olup olmadığına da bak.\n3. **İstersen araştırmayı yeniden çalıştırayım.** Ağ erişimi düzelirse aynı tek araştırmacıyla tekrar denerim. Bunu ağ erişiminin çalıştığını bildiğin bir zamanda söylersen iyi olur.\n\nYeniden deneyeyim mi?"
+              }
+            ]
+          },
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 4,
+            "costUsd": 0.09063670000000001,
+            "judgeCostUsd": 0.00033300000000000083,
+            "durationSeconds": 32,
+            "startedAt": "2026-11-30T13:52:35.120Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-3vZLFW/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-brief-covers-turkey-price-and-warranty",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Agent called 1x (expected 1..1)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-template-sections-in-order",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "04-turkey-price-warranty-and-alternative",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "Araştırma yapılamadı. Tek araştırmacı çalıştırdım ama tüm web erişimleri \"proxy bağlantıyı reddetti\" hatasıyla düştü (RTINGS, Akakçe, Logitech sayfası). Elimde doğrulanmış kaynak, güncel fiyat ya da garanti bilgisi yok. Sonuç uydurmak istemedim, bu yüzden kesin bir \"al / alma\" kararı veremiyorum.\n\nAşağıdakiler kaynaksız, hafızamdan gelen bilgilerdir. Karar vermeden önce doğrulayın.\n\n- **MX Anywhere 3S:** Logitech sessiz tıklama özelliğini bu modelin öne çıkan yanı olarak sunuyor. Ofiste kullanıma uygun, kompakt, USB-C ile şarj oluyor ve Bluetooth ile Logi Bolt destekliyor. Türkiye fiyatını bilmiyorum. Fiyatı genelde 1500 TL'nin üstünde olurdu, ama bu bir tahmin. Akakçe'de bakmanız gerekir.\n- **Bütçe 1500 TL'yi aşarsa, aklımdaki alternatifler:**\n  - Logitech M650 (sessiz sürüm)\n  - Logitech Pebble 2 (M350s)\n  - Logitech M240 Silent\n  - Logitech M330 Silent Plus\n\n  Bunların hangisinin hangi fiyatta bulunduğunu ve tıklamanın gerçekten ne kadar sessiz olduğunu doğrulayamadım.\n\nKendiniz hızlıca kontrol etmek için:\n1. Akakçe ve Cimri'de \"MX Anywhere 3S\" fiyatına ve fiyat geçmişine bakın. 1500 TL'nin altındaysa makul bir seçim olabilir.\n2. Satıcının Logitech'in resmi distribütör garantisini verdiğini teyit edin. Paralel ithalat olmamalı.\n3. Aynı fiyat bandında M650 ve Pebble 2'yi karşılaştırın.\n\nAğ erişimi düzelirse ya da bu sayfaların içeriğini buraya yapıştırırsanız araştırmayı yeniden çalıştırabilirim."
+              }
+            ]
+          },
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0.09866810000000001,
+            "judgeCostUsd": 0.000272699999999999,
+            "durationSeconds": 32,
+            "startedAt": "2026-11-30T13:53:06.945Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-NUCqrF/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-brief-covers-turkey-price-and-warranty",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Agent called 1x (expected 1..1)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-template-sections-in-order",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "04-turkey-price-warranty-and-alternative",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "Araştırma sonuç vermedi, bu yüzden size doğrulanmış bir karar veremiyorum. Araştırmacının tüm web erişimi \"proxy bağlantıyı reddetti\" hatasıyla başarısız oldu. RTINGS, Akakçe ve Cimri açılmadı. Hiçbir kaynak okunmadı, bu yüzden ölçüm, kullanıcı şikayeti, fiyat veya garanti bilgisi yok. Uydurma bir tablo sunmak istemedim.\n\n**Hafızamdan notlar (doğrulanmadı, karar için yeterli değil):**\n- MX Anywhere 3S'in tıklamaları sessiz olarak pazarlanıyor. Bunun ölçümle doğrulanması gerekiyor.\n- Türkiye fiyatının 1500 TL altında kalıp kalmadığını bilmiyorum. Bence en büyük risk bu, çünkü bu modelin fiyatı genelde bu bütçenin üstünde olur.\n- Aday alternatifler: Logitech M650 / Signature M650, Pebble 2 (M350s) ve Lift. Bunların sessizliği, fiyatı ve garantisi de doğrulanmadı.\n\n**İlerlemek için iki seçenek var:**\n1. Ağ veya proxy erişimi düzeldiğinde araştırmayı yeniden çalıştırabilirim.\n2. Akakçe veya Cimri'den MX Anywhere 3S ile birkaç adayın güncel fiyatını yapıştırırsanız, karar matrisini onlarla çıkarırım. Ölçüm ve şikayet kısmı yine de kaynak gerektirir.\n\nHangisini tercih edersiniz?"
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.5,
+        "passRate": 0
+      }
+    },
+    {
+      "name": "tr-x-vs-y",
+      "dir": "evals/purchase-research/tr-x-vs-y",
+      "source": "mixed",
+      "promptMarkdown": "Steam Deck OLED mi ROG Ally X mi almalıyım?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 180,
+      "maxTurns": 5,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?purchase-research\""
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.0445426,
+            "judgeCostUsd": 0,
+            "durationSeconds": 8,
+            "startedAt": "2026-11-30T13:53:38.846Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-16Ginx/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.0443769,
+            "judgeCostUsd": 0,
+            "durationSeconds": 8,
+            "startedAt": "2026-11-30T13:53:46.946Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-SGjOGi/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.0450409,
+            "judgeCostUsd": 0,
+            "durationSeconds": 9,
+            "startedAt": "2026-11-30T13:53:54.960Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-LCAg4j/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "en-dual-boot",
+      "dir": "evals/tech-howto/en-dual-boot",
+      "source": "mixed",
+      "promptMarkdown": "How do I set up dual boot with Fedora on a laptop that already has Windows 11?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 180,
+      "maxTurns": 5,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?tech-howto\""
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 4,
+            "costUsd": 0.1275789,
+            "judgeCostUsd": 0,
+            "durationSeconds": 50,
+            "startedAt": "2026-11-30T13:54:04.337Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-jH0CHd/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 18,
+    "casesPassed": 15,
+    "overallScore": 0.9564814814814814,
+    "overallPassRate": 0.8703703703703703
+  }
+}
