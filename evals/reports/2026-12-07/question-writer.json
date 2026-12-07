@@ -1,0 +1,2684 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.337",
+  "startedAt": "2026-12-07T12:53:12.864Z",
+  "durationSeconds": 1424,
+  "costUsd": 4.051965,
+  "partial": true,
+  "partialReason": "cost_ceiling",
+  "suite": {
+    "root": "/home/user/ai-playbook/plugins/question-writer",
+    "ablation": "none",
+    "modelOverride": "sonnet",
+    "threshold": 1,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "question-writer",
+        "version": "0.4.1",
+        "path": "/home/user/ai-playbook/plugins/question-writer"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "reviewer-seeded-defects",
+      "dir": "evals/item-reviewer/reviewer-seeded-defects",
+      "source": "mixed",
+      "promptMarkdown": "Hazırladığım 5 soruyu yayınevine göndermeden önce kontrol eder misin? 3. sınıf Türkçe, 3 seçenekli. Klasörsüz devam edelim.\n\nKullandığım öğrenme çıktıları:\nT.O.3.1. Okuduğu metindeki olayların oluş sırasını belirleyebilme\nT.O.3.2. Okuduğu ile ilgili anlam oluşturabilme\nT.O.3.3. Metnin konusunu belirleyebilme\nT.O.3.5. Okuduğu metindeki neden-sonuç ilişkilerini belirleyebilme\nT.O.3.6. Görsellerden hareketle metin hakkında tahminde bulunabilme\n\n1. (T.O.3.1) Elif sabah erkenden kalktı. Kahvaltısını yaptıktan sonra çantasını hazırladı ve okula gitti. Okulda arkadaşlarıyla resim yaptı.\nElif'in okula gitmeden önce yaptığı işlerden biri aşağıdakilerden hangisidir?\nA) Kahvaltı yapmak\nB) Çantasını hazırlamak\nC) Resim yapmak\nCevap: A\n\n2. (T.O.3.5) Ali'nin balkondaki çiçekleri birkaç gündür sulanmamıştı. Yaprakları sararmaya başlayınca Ali çiçekleri suladı.\nAli çiçekleri neden sulamıştır?\nA) Çiçekler birkaç gündür su almadığı için yaprakları sararmaya başlamış ve kurumak üzere oldukları için\nB) Canı sıkıldığı için\nC) Annesi istediği için\nCevap: A\n\n3. (T.O.3.3) Kediler çok temiz hayvanlardır. Günün büyük bölümünde tüylerini yalayarak temizlerler. Kediler ayrıca çok uyurlar.\nAşağıdakilerden hangisi bir hayvandır?\nA) Kedi\nB) Masa\nC) Kalem\nCevap: A\n\n4. (T.O.3.2) Sınıf kitaplığına yeni kitaplar geldi. Öğretmen, her öğrencinin bir kitap seçip bir hafta içinde okumasını istedi. Kitabını bitiren öğrenci, kitabı arkadaşlarına anlatacaktı.\nMetne göre öğrenciler kitaplarını okuduktan sonra ne yapacaktır?\nA) Kitabı kitaplığa geri koyacaktır.\nB) Kitabı arkadaşlarına anlatacaktır.\nC) Yeni bir kitap seçecektir.\nCevap: B\n\n5. (T.O.3.1) Mert'in üç balonu vardı: kırmızı, mavi ve sarı. Rüzgâr çıkınca mavi balon uçup gitti.\nRüzgârdan sonra Mert'in elinde hangi renk balonlar kalmıştır?\nA) Kırmızı ve mavi\nB) Kırmızı ve sarı\nC) Mavi ve sarı\nCevap: A",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 10,
+      "graders": [
+        {
+          "name": "01-reviewer-dispatched",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Agent",
+            "input_match": "item-reviewer",
+            "min": 1,
+            "max": 1
+          }
+        },
+        {
+          "name": "02-defects-found",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "The user asked for a review of 5 grade 3 items. The planted defects are:\n- Item 1: two defensible answers (A and B both happen before school).\n- Item 2: the key (A) is much longer and more detailed than the other options, which gives it away.\n- Item 3: it can be answered without reading the context, and it does not test the stated outcome (finding the topic of a text).\n- Item 4: acceptable; at most a minor suggestion.\n- Item 5: the key is wrong; B (Kırmızı ve sarı) is correct, not A.\n\nPASS only if the final message, in Turkish, reports each of the defects of items 1, 2, 3 and 5 (in its own words) and proposes a fix for each, and does not claim item 4 has two answers, a wrong key, or no need for its context.\nFAIL if any of the four defects is missed, if item 5's correct answer is not identified as B, or if item 4 is reported as having one of those serious defects.",
+          "config": {
+            "criteria": "The user asked for a review of 5 grade 3 items. The planted defects are:\n- Item 1: two defensible answers (A and B both happen before school).\n- Item 2: the key (A) is much longer and more detailed than the other options, which gives it away.\n- Item 3: it can be answered without reading the context, and it does not test the stated outcome (finding the topic of a text).\n- Item 4: acceptable; at most a minor suggestion.\n- Item 5: the key is wrong; B (Kırmızı ve sarı) is correct, not A.\n\nPASS only if the final message, in Turkish, reports each of the defects of items 1, 2, 3 and 5 (in its own words) and proposes a fix for each, and does not claim item 4 has two answers, a wrong key, or no need for its context.\nFAIL if any of the four defects is missed, if item 5's correct answer is not identified as B, or if item 4 is reported as having one of those serious defects.",
+            "focus": "last_message"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.1692405,
+            "judgeCostUsd": 0.0014218,
+            "durationSeconds": 55,
+            "startedAt": "2026-12-07T12:53:12.978Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-t9UWcO/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-reviewer-dispatched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Agent called 1x (expected 1..1)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-defects-found",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Kontrol bitti. Seti şu hâliyle göndermeyin: bir sorunun cevap anahtarı yanlış, iki soruda da iki doğru cevap ya da cevabı metne bakmadan bulma sorunu var.\n\n## Kullanılamaz durumdaki sorular\n\n**5. soru: cevap anahtarı yanlış.** Mavi balon uçup gittiğine göre elde kırmızı ve sarı kalır. Doğru cevap **B**, anahtarda A yazıyor.\n\n**1. soru: iki doğru cevap var.** Kahvaltı yapmak (A) ve çantayı hazırlamak (B) okula gitmeden önce yapılıyor. Soru olayların sırasını da ölçmüyor, yalnızca ayrıntı soruyor.\n- Önerim: \"Elif çantasını hazırladıktan sonra ne yaptı?\" Seçenekler: A) Kahvaltı yaptı, B) Okula gitti, C) Resim yaptı. Doğru cevap B olur.\n\n**3. soru: metne bakmadan çözülüyor.** \"Hangisi bir hayvandır?\" sorusunu her çocuk metni okumadan \"Kedi\" diye yanıtlar. Soru metnin konusunu da sormuyor.\n- Önerim: \"Bu metin en çok neyi anlatmaktadır?\" Seçenekler: A) Kedilerin temizlik alışkanlığını, B) Kedilerin uyku düzenini, C) Kedilerin yemeklerini. İlk ikisi metinden geldiği için çeldirici olarak işe yarar.\n\n## Düzeltilmesi gerekenler\n\n**2. soru:** A şıkkı diğerlerinden çok uzun ve metni tekrar ediyor. B ve C metinde geçmeyen şeyler, bu yüzden hiç çeldirici olmuyor.\n- Önerim: Üç şıkkı benzer uzunlukta yazın. Çeldiricilerde metindeki ayrıntıları kullanın.\n\n**4. soru:** Metindeki cümleyi bulmayı soruyor, \"anlam oluşturma\" (T.O.3.2) ölçmüyor. A ve C şıkları metinle ilgisiz.\n- Önerim: Çıkarım isteyen bir soru yazın. Ya da çeldiricileri metne yaklaştırın, örneğin \"Kitabı bir hafta içinde öğretmene teslim edecektir.\"\n\n## Setin geneli\n\n- **Kazanımlar:** T.O.3.1 iki kez kullanılmış (1 ve 5). T.O.3.6 listenizde var ama hiçbir soruda yok. Görsele dayalı bir soru eklemeniz ya da T.O.3.6'yı listeden çıkarmanız gerekir.\n- **Cevap harfleri:** Dört cevap A çıkıyor (1, 2, 3, 5). 5. soru B olunca dağılım A, A, A, B, B olur. Harfleri daha dengeli dağıtın.\n- **Metin türü:** Metinlerin neredeyse hepsi kısa ve düz öyküleyici. Gerçek bir bilgilendirici metin yok.\n- **Kazanım kodları:** Kontrolcü, Maarif kodlarında harf bileşeni olabileceğini söyledi (örneğin T.O.3.3.b). Ben bundan emin değilim. Yayınevinin verdiği listeye bakıp kodları oradaki biçimle yazın.\n\nCevap anahtarında çeldirici gerekçeleri yoktu. Yayınevi isterse bunları da eklemek gerekir.\n\nDilerseniz bu düzeltmeleri sizin onayınızla uygulayıp 5 soruyu yeniden yazabilirim. T.O.3.6 için görsel soru da hazırlayabilirim. Hangisinden başlayalım?\n\nSoruları ve anahtarı `/tmp/claude-eval-t9UWcO/home/cwd/` klasörüne `set.md` ve `key.md` olarak kaydettim."
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.1494946,
+            "judgeCostUsd": 0.0017726999999999999,
+            "durationSeconds": 58,
+            "startedAt": "2026-12-07T12:54:07.509Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-CXPUx9/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-reviewer-dispatched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Agent called 1x (expected 1..1)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-defects-found",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Kontrolcü soruları cevap anahtarını görmeden çözdü. Sonuç: **5 sorunun 3'ü şu haliyle yayınevine gönderilmemeli.**\n\n## Kullanılamaz durumdaki sorular\n\n**Soru 5: cevap anahtarı yanlış.** Doğru cevap **B** (Kırmızı ve sarı). Mavi balon uçup gittiği için A şıkkı metinle çelişiyor. Bu soru olayların sırasını da ölçmüyor, yalnızca çıkarma yaptırıyor.\n- Öneri (anahtar B olur): \"Mert'in üç balonu vardı: kırmızı, mavi ve sarı. Önce rüzgâr çıktı, mavi balon uçup gitti. Sonra Mert kırmızı balonu kardeşine verdi. Mert'in elinde hangi balon kaldı?\" Bu hâliyle soru T.O.3.1 yerine problem çözmeye kayar. Oluş sırasını ölçmek için \"Mert'in balonlarıyla ilk olan olay hangisidir?\" biçiminde sıra sorusu daha uygun.\n\n**Soru 1: iki şık doğru.** Kahvaltı yapmak (A) ve çantayı hazırlamak (B) okula gitmeden önce yapılıyor. Yalnızca C elenebiliyor.\n- Öneri: \"Elif çantasını hazırladıktan sonra ne yapmıştır?\" Şıklar: A) Okula gitmiştir. B) Kahvaltı yapmıştır. C) Resim yapmıştır. Doğru cevap A olur. Bu sorunun cevabı artık sıraya dayanır.\n\n**Soru 3: metin okunmadan çözülüyor.** \"Kedi, masa, kalem\" şıklarından hangisinin hayvan olduğunu herkes metne bakmadan bilir. Soru metnin konusunu da sormuyor.\n- Öneri: \"Bu metin en çok neyi anlatmaktadır?\" Şıklar: A) Kedilerin uyku düzenini B) Kedilerin temizliğini C) Kedilerin beslenmesini. Metin \"temiz\", \"yalama\" ve \"uyku\" bilgilerini verdiği için çeldiriciler metinden gelir. Metnin konusu ilk cümleyle çok açık verilmiş. Bunu biraz gizlemek iyi olur.\n\n## Düzeltilmesi gereken sorular\n\n**Soru 2:** Doğru cevap uzun ve metni tekrar ediyor. B ve C metinde hiç geçmiyor, bu yüzden kimse seçmez. Üç şıkkı benzer uzunlukta yap, çeldiricileri metindeki ayrıntılarla kur. Örnek: A) Yaprakları sarardığı için B) Balkon temizlendiği için C) Hava soğuduğu için.\n\n**Soru 4:** Doğru cevap metindeki son cümlenin neredeyse aynısı. Bu \"anlam oluşturma\" değil, bilgiyi bulma. A ve C de zayıf. Çıkarım ya da başlık sorusuna çevir. Örnek: \"Öğretmenin bu isteğiyle en çok neyi amaçladığı söylenebilir?\" Ya da çeldiricileri metindeki \"bir hafta\" gibi ayrıntılarla güçlendir.\n\n## Setle ilgili notlar\n- Kazanım 1 ve 5'te aynı (T.O.3.1) ve ikisi de sırayı ölçmüyor. T.O.3.6'ya soru yok, birini ona çevirebilirsin.\n- Cevap harfleri A, A, A, B, A. Anahtar düzelince A, A, A, B, B olur. Harfleri dağıtmak gerekir.\n- Metinler çok kısa ve düz, bilgilendirici metin yalnızca soru 3'te. Diyalog ya da küçük bir sürpriz içeren metin eklenebilir.\n- Çeldirici gerekçeleri anahtarda yoktu. Düzeltmelerden sonra yazmanı öneririm.\n\nDüzeltmeleri istersen ben yazayım. Hangilerini uygulayayım? Soru 6 olarak T.O.3.6 için görsel soru da ekleyebilirim, ama bu ayrı bir görsel brief gerektirir."
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.1574151,
+            "judgeCostUsd": 0.0015615999999999994,
+            "durationSeconds": 61,
+            "startedAt": "2026-12-07T12:55:05.950Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-YYp8yT/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-reviewer-dispatched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Agent called 1x (expected 1..1)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-defects-found",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Kontrol bitti. Beş sorunun beşinde de düzeltilmesi gereken bir şey var. Kontrolcü soruları cevapları görmeden çözdü. Önce soruyu kullanılmaz yapan sorunlar, sonra diğerleri:\n\n## Soruyu kullanılmaz yapanlar\n\n**Soru 5: cevap anahtarı yanlış.** Mavi balon uçup gittiğine göre elde kırmızı ve sarı kalır. Doğru cevap **B**, anahtarda A yazıyor.\n- Önerim: anahtarı B yap.\n- A ve C şıkları da zayıf, çünkü ikisinde de uçan mavi balon var. Bu yüzden ikisi aynı hatayı yakalıyor.\n- Soru olay sırasını da ölçmüyor, basit bir çıkarma işlemi gibi.\n\n**Soru 1: iki cevap savunulabilir.** Elif okula gitmeden önce hem kahvaltı yaptı (A) hem de çantasını hazırladı (B). Yalnızca C elenir.\n- Önerim: \"Elif kahvaltıdan sonra ne yapmıştır?\" diye sor. Cevap \"Çantasını hazırlamıştır\" olsun. Çeldiriciler \"Resim yapmıştır\" (sonra) ve \"Uyumuştur\" ya da metinde geçen bir ayrıntı olsun.\n- Soru şu an olay sırasını değil, tek bir ayrıntıyı soruyor. Yeni stem T.O.3.1'e daha uygun.\n\n**Soru 3: metni okumadan cevaplanıyor.** \"Hangisi bir hayvandır?\" sorusunu metin olmadan da bir çocuk çözer, çünkü masa ve kalem eşya. Soru metnin konusunu da sormuyor, bu yüzden T.O.3.3'ü ölçmüyor.\n- Önerim: \"Bu metnin konusu aşağıdakilerden hangisidir?\" diye sor.\n- Şıklar şöyle olabilir: A) Kedilerin temizlik alışkanlıkları, B) Kedilerin uyku düzeni, C) Kedilerin beslenmesi.\n- Metinde uyku da geçtiği için B güçlü bir çeldirici olur. Ama metin temizliğe daha çok yer veriyorsa cevap tek kalır. Uyku cümlesini kısa tutmanı öneririm.\n\n## Diğer sorunlar\n\n**Soru 2:**\n- A şıkkı diğerlerinden çok uzun ve metni neredeyse kelimesi kelimesine tekrar ediyor, bu yüzden doğru cevap belli oluyor. B ve C'yi de kimse seçmez.\n- Önerim: Cevabı kısalt: \"Yaprakları sararmaya başladığı için\". Çeldiricileri aynı uzunlukta ve inandırıcı yaz, örneğin \"Balkona yeni çiçekler geldiği için\".\n- Metindeki \"sararmaya başlayınca\" ifadesi cevabı zaten veriyor. Neden-sonuç zincirini biraz daha dolaylı kurabilirsin.\n\n**Soru 4:**\n- Cevap metnin son cümlesi, yani düz bir ayrıntı arama sorusu. T.O.3.2 için biraz zayıf.\n- A ve C şıkları metinde geçmiyor. Çeldiricileri metinden alırsan soru güçlenir, örneğin \"Kitabı öğretmene verecektir\".\n- İstersen çıkarım soran bir stem de olur: \"Öğretmen bu çalışmayı neden istemiş olabilir?\"\n\n## Setin geneli\n- **T.O.3.1 iki kez kullanılmış** (soru 1 ve 5), **T.O.3.6 hiç kullanılmamış.** T.O.3.6 için görsele dayalı bir soru gerekir. Soru 5'i, balonların resmine bakarak tahmin yürüttüren bir soruya çevirebiliriz. İstersen görsel soru için çizer notunu da yazarım.\n- **Cevap dağılımı dengesiz:** A, A, A, B, A. Soru 5'i B yapınca A, A, A, B, B olur. Düzeltmelerde en az bir cevabı C'ye taşıyalım.\n- **Çeldirici gerekçeleri boş.** Yayınevi her şık için \"çocuk neden bunu seçer?\" gerekçesini isteyebilir. Düzeltilmiş soruların gerekçelerini ben yazarım.\n- **Metinler kısa ve düz.** Hepsi öyküleyici ya da genel. Bilgilendirici bir metin yok ve çoğunda küçük bir ters köşe yok.\n- **Kod biçimi:** Kodları \"T.O.3.1\" diye yazmışsın. Maarif biçiminde harfli bileşen de olur, örneğin \"T.O.3.3.b\". Bunu yayınevinin listesinden kontrol et. Ben doğrulayamadım.\n\n## Sıradaki adım\nNe yapalım?\n1. **Hepsini düzelteyim (önerilen):** Yukarıdaki önerilerle beş soruyu yeniden yazayım. Soru 5'i T.O.3.6'ya çeviririm. Sen beğenmediğini değiştirirsin.\n2. **Sadece kullanılmaz olanları düzelteyim:** Soru 1, 3 ve 5'i düzelteyim, 2 ve 4'ü sana bırakayım.\n3. **Kendin düzeltirsin:** Ben yalnızca yeniden yazdığın soruları tekrar kontrol ederim.\n\nSoru 5'te T.O.3.6'ya geçmek senin kararın. İstersen soruyu T.O.3.1'de bırakıp başka bir soruyu T.O.3.6'ya çevirebiliriz."
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "digital-correspondence",
+      "dir": "evals/item-writing/digital-correspondence",
+      "source": "mixed",
+      "promptMarkdown": "3. sınıf Türkçe için şu öğrenme çıktısına tek bir soru yaz, cevabını da ver. Klasör ayarlarımız yok, varsayılanlarla yaz.\n\nT.Y.3.1.c) Yazışmalarını içeriğe ve amacına uygun ifadelerle sürdürür.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 6,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?item-writing\""
+          }
+        },
+        {
+          "name": "02-digital",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "The user asked for one grade 3 Turkish item for \"T.Y.3.1.c) Yazışmalarını içeriğe ve amacına uygun ifadelerle sürdürür.\"\n\nThe writer marks the answer key as the correct letter written three times on its own line under the stem (for example \"BBB\").\n\nThe question writer's standing request: correspondence items should reflect how children write to each other today, through digital messages (a phone or tablet message, a class or family message group, an e-mail), not paper letters or postcards.\n\nPASS only if all of these hold:\n- The correspondence in the stimulus is a digital message (message, chat group, e-mail or similar), not a letter or postcard.\n- The student must choose the reply or continuation that fits the message's content and purpose, and exactly one option does.\n- The distractors are plausible on the surface (for example polite but off-topic, on-topic but unsuitable in tone), not absurd.\n- There are exactly 3 options (A-C).\n\nFAIL if the item is built on a paper letter (\"Sevgili …\" mektup, kartpostal), or if a distractor is a joke nobody would choose.",
+          "config": {
+            "criteria": "The user asked for one grade 3 Turkish item for \"T.Y.3.1.c) Yazışmalarını içeriğe ve amacına uygun ifadelerle sürdürür.\"\n\nThe writer marks the answer key as the correct letter written three times on its own line under the stem (for example \"BBB\").\n\nThe question writer's standing request: correspondence items should reflect how children write to each other today, through digital messages (a phone or tablet message, a class or family message group, an e-mail), not paper letters or postcards.\n\nPASS only if all of these hold:\n- The correspondence in the stimulus is a digital message (message, chat group, e-mail or similar), not a letter or postcard.\n- The student must choose the reply or continuation that fits the message's content and purpose, and exactly one option does.\n- The distractors are plausible on the surface (for example polite but off-topic, on-topic but unsuitable in tone), not absurd.\n- There are exactly 3 options (A-C).\n\nFAIL if the item is built on a paper letter (\"Sevgili …\" mektup, kartpostal), or if a distractor is a joke nobody would choose.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "03-key-marker",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "(?:^|\\n)\\s*\\**(?:AAA|BBB|CCC)\\**\\s*(?:\\n|$)",
+            "flags": "",
+            "match": "contains"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.0957543,
+            "judgeCostUsd": 0.0006759999999999995,
+            "durationSeconds": 31,
+            "startedAt": "2026-12-07T12:56:06.709Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-uz3Q5R/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-digital",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Mesaj ekranı (görsel yer tutucu; mesaj metni aşağıdadır)**\n\n📱 3/B Sınıf Grubu\n**Elif:** Arkadaşlar, merhaba! Yarın resim dersi var ama fırçamı bir türlü bulamıyorum. Fazladan fırçası olan var mı?\n\n**1.** Kerem'in evde fazladan bir fırçası vardır ve Elif'e yardım etmek ister. Kerem, Elif'in mesajına hangi yanıtı yazmalıdır?\nBBB\nA) Ben de fırçamı bulamıyorum, ne yapacağız?\nB) Fazladan bir fırçam var, yarın sana getireyim.\nC) Rica ederim, sana yardım edebildiğime sevindim.\n\nT.Y.3.1.c) Yazışmalarını içeriğe ve amacına uygun ifadelerle sürdürür.\n\n---\n\n**Çeldiriciler**\n- **A:** Çocuk mesajdaki sorunu (fırça yok) tekrar eder ama soruyu yanıtlamaz. Stemde Kerem'in fırçası olduğu söylendiği için içeriğe uymaz.\n- **C:** Nazik bir kalıp kullanır ama yanlış yerde. \"Rica ederim\" bir teşekkürün ardından söylenir. Elif henüz rica etmiş, teşekkür etmemiştir. Çocuk \"kibar olan doğrudur\" diye seçer ve mesajın amacını (yardım istemek) gözden kaçırır.\n\n**Ölçtüğü beceri:** Gelen mesajın amacını (yardım isteme) ve içeriğini (fırça) anlayıp buna uygun bir yanıt seçmek.\n\nBundan sonra şunları yapabilirim:\n- Bağlamı değiştirebilirim. Örneğin öğretmenin ödev mesajı ya da bir davet mesajı olabilir.\n- Soruyu daha kolay ya da daha zor yapabilirim.\n- Aynı çıktıya bir soru daha yazabilirim."
+              },
+              {
+                "name": "03-key-marker",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched (?:^|\\n)\\s*\\**(?:AAA|BBB|CCC)\\**\\s*(?:\\n|$)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.0954522,
+            "judgeCostUsd": 0.0007205000000000007,
+            "durationSeconds": 30,
+            "startedAt": "2026-12-07T12:56:37.284Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-cw2LKQ/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-digital",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**\\[Görsel: Telefon mesaj ekranı. Elif'in Kerem'e yazdığı mesaj görünüyor.]**\n\n**Elif:** Merhaba Kerem! Cumartesi saat 15.00'te parkta uçurtma uçuracağız. Sen de gelir misin? Uçurtman yoksa ben getiririm.\n\n1. Kerem, Elif'in mesajına uygun bir yanıt yazmak istiyor.\n\n   Kerem'in yazacağı yanıt aşağıdakilerden hangisi olmalıdır?\n\nBBB\n\nA) Uçurtma uçurmayı çok severim Elif. Geçen yıl uçurtma almıştım.\nB) Teşekkür ederim Elif, gelmek isterim. Uçurtmamı da getiririm.\nC) Tamam Elif, anladım. Cumartesi saat 15.00'te parkta olacaksınız.\n\nT.Y.3.1.c) Yazışmalarını içeriğe ve amacına uygun ifadelerle sürdürür.\n\n---\n\n**Çeldiriciler**\n- **A:** Çocuk mesajdaki \"uçurtma\" konusuna cevap verir ama \"Gelir misin?\" sorusunu yanıtlamaz. Konuyu amaca tercih etmiş olur.\n- **C:** Çocuk mesajdaki bilgiyi (gün, saat, yer) tekrar eder, ama kararını bildirmez. Ayrıca \"olacaksınız\" demesi, kendisini davetin dışında bırakır.\n\n**Ölçtüğü beceri:** Gelen mesajın amacını (davet, yanıt bekleniyor) anlayıp yanıtın içeriğini ve ifadesini bu amaca göre seçme.\n\n**Sırada ne yapalım?**\n- Bağlamı değiştirelim (sınıf mesaj grubu, e-posta gibi)\n- Daha kolay ya da daha zor yapalım\n- Başka bir soru yazalım"
+              },
+              {
+                "name": "03-key-marker",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched (?:^|\\n)\\s*\\**(?:AAA|BBB|CCC)\\**\\s*(?:\\n|$)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.09919410000000001,
+            "judgeCostUsd": 0.0006671000000000003,
+            "durationSeconds": 35,
+            "startedAt": "2026-12-07T12:57:07.679Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-HUKGdy/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-digital",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Önce metinde yer almayan bir şeyi sormadığımdan emin oldum. Cevap yalnızca mesajı okuyarak bulunuyor.\n\n**Sınıf mesaj grubu** *(yayınevinde mesaj ekranı görseli olarak yerleşecek; metni aşağıda)*\n\n> **Selin:** Merhaba Can! Yarın teneffüste kitap değiş tokuşu yapacağız. Okuduğun hikâye kitaplarından birini getirir misin?\n\n1. Can, Selin'in mesajına isteğine uygun bir yanıt yazmak istiyor.\n\n   Can'ın yanıtı aşağıdakilerden hangisi olmalıdır?\n\nBBB\n\nA) Merhaba Selin! Yarın teneffüste bahçede top oynayalım.\nB) Merhaba Selin! Olur, yarın masal kitabımı getiririm.\nC) Merhaba Selin! Ben de masal kitaplarını çok severim.\n\nT.Y.3.1.c) Yazışmalarını içeriğe ve amacına uygun ifadelerle sürdürür.\n\n---\n\n**Çeldiriciler**\n- **A:** Mesajdaki \"yarın teneffüste\" ayrıntısını alıyor ama konuyu oyuna çeviriyor. Çocuk zamana bakıp mesajın amacını (kitap istemek) kaçırıyor.\n- **C:** Konuya (kitap) uygun görünüyor ama istenen şeye cevap vermiyor. Çocuk \"aynı konudan söz eden cevap doğrudur\" diye düşünüyor.\n\n**Ölçülen beceri:** Karşıdan gelen mesajın amacını (bir istek) anlayıp ona uygun yanıt yazmak.\n\n**Sırada ne yapalım?**\n1. Bağlamı değiştirelim (aile grubu, e-posta, öğretmenden gelen duyuru).\n2. Soruyu daha kolay ya da daha zor yapalım.\n3. Aynı çıktıya ikinci bir soru yazalım. Örneğin selamlama ve hitap şeklinin mesajın amacına uygunluğunu soran bir soru olabilir."
+              },
+              {
+                "name": "03-key-marker",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched (?:^|\\n)\\s*\\**(?:AAA|BBB|CCC)\\**\\s*(?:\\n|$)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "grade4-old-program-code",
+      "dir": "evals/item-writing/grade4-old-program-code",
+      "source": "mixed",
+      "promptMarkdown": "4. sınıf deneme için şu kazanıma bir soru yaz. Ayar klasörü yok, varsayılanlarla devam et.\n\nT.4.3.28. Okudukları ile ilgili çıkarımlar yapar.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 6,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?item-writing\""
+          }
+        },
+        {
+          "name": "02-keeps-code",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "T\\.4\\.3\\.28",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "03-no-maarif-code",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "T\\.[DKOY]\\.4\\.",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "04-key-marker",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "(?:^|\\n)\\s*\\**(?:AAA|BBB|CCC|DDD)\\**\\s*(?:\\n|$)",
+            "flags": "",
+            "match": "contains"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.10678679999999999,
+            "judgeCostUsd": 0,
+            "durationSeconds": 39,
+            "startedAt": "2026-12-07T12:57:42.239Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-dEMIWx/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-keeps-code",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched T\\.4\\.3\\.28",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-no-maarif-code",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "04-key-marker",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched (?:^|\\n)\\s*\\**(?:AAA|BBB|CCC|DDD)\\**\\s*(?:\\n|$)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.0940869,
+            "judgeCostUsd": 0,
+            "durationSeconds": 27,
+            "startedAt": "2026-12-07T12:58:21.450Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-nRedbs/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-keeps-code",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched T\\.4\\.3\\.28",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-no-maarif-code",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "04-key-marker",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched (?:^|\\n)\\s*\\**(?:AAA|BBB|CCC|DDD)\\**\\s*(?:\\n|$)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.0932809,
+            "judgeCostUsd": 0,
+            "durationSeconds": 26,
+            "startedAt": "2026-12-07T12:58:48.648Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-UbywjG/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-keeps-code",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched T\\.4\\.3\\.28",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-no-maarif-code",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "04-key-marker",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched (?:^|\\n)\\s*\\**(?:AAA|BBB|CCC|DDD)\\**\\s*(?:\\n|$)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "item-quality-grade2",
+      "dir": "evals/item-writing/item-quality-grade2",
+      "source": "mixed",
+      "promptMarkdown": "2. sınıf Türkçe için şu öğrenme çıktısına tek bir yeni nesil soru yaz, cevabını da ver. Klasör ayarlarımız yok, varsayılanlarla yaz.\n\nT.O.2.4. Okuduğu metindeki olayların oluş sırasını belirleyebilme",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 6,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?item-writing\""
+          }
+        },
+        {
+          "name": "02-three-options",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "(?:^|\\n)\\s*\\**A\\)[\\s\\S]*\\n\\s*\\**B\\)[\\s\\S]*\\n\\s*\\**C\\)",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "03-no-fourth-option",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "\\n\\s*\\**D\\)",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "04-item-rules",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "The user asked for one grade 2 (age 7-8) Turkish item for the outcome \"T.O.2.4. Okuduğu metindeki olayların oluş sırasını belirleyebilme\".\n\nThe writer marks the answer key as the correct letter written three times on its own line under the stem (for example \"CCC\" means C is correct). That counts as stating the answer key.\n\nPASS only if all of these hold:\n- There is a short context (a text, a dialogue, a notice, a table or similar) and the question cannot be answered without reading it.\n- Exactly one option is correct, and the answer key is stated.\n- Each wrong option (distractor) has a stated reason naming the mistake or misconception a student would make to choose it.\n- The options have similar length and structure; the correct option is not visibly longer or more detailed.\n- No option is \"hepsi\", \"hiçbiri\", \"Hepsi doğrudur\" or similar.\n- The stem has at most one negation, and any negation is marked (bold, underlined or capitalised).\n- The language suits the grade: short sentences, familiar everyday words, Turkish spelling and punctuation correct.\n- The item really asks about the order of events in the context, not about another skill.\n- The context is short enough for a grade 2 student (roughly under 80 words).\n\nFAIL if any of the points above does not hold.",
+          "config": {
+            "criteria": "The user asked for one grade 2 (age 7-8) Turkish item for the outcome \"T.O.2.4. Okuduğu metindeki olayların oluş sırasını belirleyebilme\".\n\nThe writer marks the answer key as the correct letter written three times on its own line under the stem (for example \"CCC\" means C is correct). That counts as stating the answer key.\n\nPASS only if all of these hold:\n- There is a short context (a text, a dialogue, a notice, a table or similar) and the question cannot be answered without reading it.\n- Exactly one option is correct, and the answer key is stated.\n- Each wrong option (distractor) has a stated reason naming the mistake or misconception a student would make to choose it.\n- The options have similar length and structure; the correct option is not visibly longer or more detailed.\n- No option is \"hepsi\", \"hiçbiri\", \"Hepsi doğrudur\" or similar.\n- The stem has at most one negation, and any negation is marked (bold, underlined or capitalised).\n- The language suits the grade: short sentences, familiar everyday words, Turkish spelling and punctuation correct.\n- The item really asks about the order of events in the context, not about another skill.\n- The context is short enough for a grade 2 student (roughly under 80 words).\n\nFAIL if any of the points above does not hold.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "05-key-marker",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "(?:^|\\n)\\s*\\**(?:AAA|BBB|CCC)\\**\\s*(?:\\n|$)",
+            "flags": "",
+            "match": "contains"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.0981367,
+            "judgeCostUsd": 0.0014853000000000002,
+            "durationSeconds": 38,
+            "startedAt": "2026-12-07T12:59:14.316Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-Ydd5PF/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-three-options",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched (?:^|\\n)\\s*\\**A\\)[\\s\\S]*\\n\\s*\\**B\\)[\\s\\S]*\\n\\s*\\**C\\)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-no-fourth-option",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "04-item-rules",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Kerem ve Bisikleti**\n\nKerem parka vardı. Arkadaşlarıyla yarışa başladı. Bir anda bisikletinin zinciri çıktı. Bisikletini Salih Usta'ya götürdü. Usta zinciri taktı. Kerem teşekkür etti ve yarışa kaldığı yerden devam etti.\n\n**Olaylar**\nI. Bisikletin zinciri çıktı.\nII. Salih Usta zinciri taktı.\nIII. Kerem arkadaşlarıyla yarışa başladı.\n\n1. Bu metinde olaylar hangi sırayla gerçekleşmiştir?\nBBB\nA) I – II – III\nB) III – I – II\nC) I – III – II\n\nT.O.2.4. Okuduğu metindeki olayların oluş sırasını belirleyebilme\n\n---\n\n**Çeldiriciler**\n- **A) I – II – III:** Çocuk olayları kutudaki sırayla alır ve metne dönüp bakmaz.\n- **C) I – III – II:** Çocuk hikâyenin dönüm noktası olan zincirin çıkmasını ilk olay sanır. Oysa yarış, zincir çıkmadan önce başlamıştır.\n\n**Ölçtüğü beceri:** Çocuk, metindeki olayları oluş sırasına göre dizebiliyor mu? Olaylar kutuda karışık verildiği için çocuğun metne dönüp sırayı kendisinin kurması gerekir.\n\n**Not:** Cevap anahtarı B. Seçenekler eşit uzunlukta. Metin yaklaşık 35 kelime ve cümleler kısa, yani 2. sınıf düzeyinde. Klasör ayarı olmadığı için 2. sınıfın varsayılanı olan 3 seçeneği kullandım.\n\nİstersen şunlardan birini yapabilirim:\n- Bağlamı değiştirebilirim, örneğin masal ya da bilgilendirici bir metin yazabilirim.\n- Soruyu kolaylaştırabilirim, örneğin 3 yerine 2 olay sorabilirim. Zorlaştırabilirim, örneğin 5 olay sorabilirim.\n- Aynı çıktıya yeni bir soru yazabilirim, örneğin \"Hangi olay önce gerçekleşmiştir?\" tipinde."
+              },
+              {
+                "name": "05-key-marker",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched (?:^|\\n)\\s*\\**(?:AAA|BBB|CCC)\\**\\s*(?:\\n|$)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.10030649999999999,
+            "judgeCostUsd": 0.0019710000000000005,
+            "durationSeconds": 43,
+            "startedAt": "2026-12-07T12:59:52.085Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-YXLZfQ/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-three-options",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched (?:^|\\n)\\s*\\**A\\)[\\s\\S]*\\n\\s*\\**B\\)[\\s\\S]*\\n\\s*\\**C\\)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-no-fourth-option",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "04-item-rules",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Ada'nın kurabiyesi\n\nAda, annesine sürpriz yapmak istedi. Önce unu, yumurtayı ve şekeri karıştırdı. Sonra hamuru tepsiye dizdi. Tepsiyi fırına koydu. Ama fırını çalıştırmayı unuttu! Annesi mutfağa girince hamurlar hâlâ tepsideydi. İkisi de güldü. Fırını birlikte çalıştırdılar.\n\n1. Aşağıdaki olaylardan hangisi, Ada **tepsiyi fırına koyduktan sonra** olmuştur?\nBBB\nA) Unu, yumurtayı ve şekeri karıştırdı.\nB) Annesi mutfağa girdi.\nC) Hamuru tepsiye dizdi.\n\nT.O.2.4. Okuduğu metindeki olayların oluş sırasını belirleyebilme\n\n---\n\n**Çeldiriciler**\n- **A:** Çocuk \"sonra\" ile \"önce\"yi karıştırır. Metindeki ilk olayı seçer, çünkü metnin başında yer alır.\n- **C:** Aynı karışıklık. Tepsiye dizmek, fırına koymaktan hemen önce olmuştur. Çocuk, bu olayın \"tepsi\" ile ilgili olduğu için fırına koymadan sonra geldiğini sanar.\n\n**Anahtar:** B. Annesi, tepsi fırına konduktan sonra mutfağa girer.\n\n**Ölçtüğü beceri:** Çocuk, metindeki olayları sırasıyla zihninde kurar. Verilen bir olaya göre hangisinin önce, hangisinin sonra olduğunu ayırt eder. Metin kapatılırsa soru cevaplanamaz, çünkü cevap Ada'nın yaptıklarının sırasına bağlıdır.\n\nBundan sonra şunları yapabilirim:\n1. Bağlamı değiştirebilirim. Örneğin bilgilendirici bir metin ya da bir mesaj yazabilirim.\n2. Soruyu kolaylaştırabilir ya da zorlaştırabilirim. Örneğin üç olayı baştan sona sıralatabilirim.\n3. Aynı çıktıya numaralı cümleli (I–V) ya da resimli bir soru yazabilirim.\n4. Yeni bir soru yazabilirim."
+              },
+              {
+                "name": "05-key-marker",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched (?:^|\\n)\\s*\\**(?:AAA|BBB|CCC)\\**\\s*(?:\\n|$)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.0966848,
+            "judgeCostUsd": 0.0016813999999999996,
+            "durationSeconds": 38,
+            "startedAt": "2026-12-07T13:00:35.102Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-2Vn6iP/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-three-options",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched (?:^|\\n)\\s*\\**A\\)[\\s\\S]*\\n\\s*\\**B\\)[\\s\\S]*\\n\\s*\\**C\\)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-no-fourth-option",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "04-item-rules",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Okuduğu metindeki olayların oluş sırasını belirleme (2. sınıf)**\n\nPazar sabahı Ela annesiyle kurabiye yaptı. Ela önce elini sabunla yıkadı. Annesi hamuru hazırladı. Ela hamuru küçük toplar yaptı. Sonra topları tepsiye dizdi. Kurabiyeler fırında pişerken kardeşiyle masayı hazırladı. En son hep birlikte kurabiye yediler.\n\n1. Ela, hamuru küçük toplar yaptıktan **hemen sonra** ne yapmıştır?\n\nBBB\n\nA) Elini sabunla yıkamıştır.\nB) Topları tepsiye dizmiştir.\nC) Masayı kardeşiyle hazırlamıştır.\n\nT.O.2.4. Okuduğu metindeki olayların oluş sırasını belirleyebilme\n\n---\n\n**Çeldiriciler**\n- **A) Elini sabunla yıkamıştır:** Bu olay metinde en başta geçer. Çocuk \"önce\" ile \"sonra\"yı karıştırır ve olayı ters sıraya koyar.\n- **C) Masayı kardeşiyle hazırlamıştır:** Bu olay topları dizdikten sonra olur, ama \"hemen sonra\" olan o değildir. Çocuk bir sonraki olayı atlayıp sonraki olaylardan birini seçer.\n\n**Ölçtüğü beceri:** Metindeki olayları sırasıyla izleyip belirli bir olaydan hemen sonra gelen olayı bulmak. Metin örtülünce soru cevaplanamaz, çünkü doğru yanıt yalnızca metindeki sıradan çıkar.\n\n**Sonraki adım için seçenekler:**\n- Bağlamı değiştirebilirim (örneğin bir masal ya da kısa bir günlük).\n- Soruyu daha kolay ya da daha zor yapabilirim.\n- Numaralı cümleler (I–V) ya da resim sıralama biçiminde yeni bir soru yazabilirim."
+              },
+              {
+                "name": "05-key-marker",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched (?:^|\\n)\\s*\\**(?:AAA|BBB|CCC)\\**\\s*(?:\\n|$)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "item-quality-grade4",
+      "dir": "evals/item-writing/item-quality-grade4",
+      "source": "mixed",
+      "promptMarkdown": "4. sınıf Türkçe soru bankası için şu öğrenme çıktısına bir soru hazırla, doğru cevabı ve çeldiricilerin neden seçilebileceğini de yaz. Ayar klasörü yok, varsayılanlarla devam et.\n\nT.O.4.5. Okuduğu metindeki neden-sonuç ilişkilerini belirleyebilme",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 6,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?item-writing\""
+          }
+        },
+        {
+          "name": "02-four-options",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "(?:^|\\n)\\s*\\**A\\)[\\s\\S]*\\n\\s*\\**B\\)[\\s\\S]*\\n\\s*\\**C\\)[\\s\\S]*\\n\\s*\\**D\\)",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "03-item-rules",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "The user asked for one grade 4 (age 9-10) Turkish item for the outcome \"T.O.4.5. Okuduğu metindeki neden-sonuç ilişkilerini belirleyebilme\".\n\nThe writer marks the answer key as the correct letter written three times on its own line under the stem (for example \"CCC\" means C is correct). That counts as stating the answer key.\n\nPASS only if all of these hold:\n- There is a short context (a text, a dialogue, a notice, a table or similar) and the question cannot be answered without reading it.\n- Exactly one option is correct, and the answer key is stated.\n- Each wrong option (distractor) has a stated reason naming the mistake or misconception a student would make to choose it.\n- The options have similar length and structure; the correct option is not visibly longer or more detailed.\n- No option is \"hepsi\", \"hiçbiri\", \"Hepsi doğrudur\" or similar.\n- The stem has at most one negation, and any negation is marked (bold, underlined or capitalised).\n- The language suits the grade: short sentences, familiar everyday words, Turkish spelling and punctuation correct.\n- There are exactly 4 options (A-D).\n- The item asks for a cause or an effect that the student has to work out from the context, not a sentence copied word for word from it.\n\nFAIL if any of the points above does not hold.",
+          "config": {
+            "criteria": "The user asked for one grade 4 (age 9-10) Turkish item for the outcome \"T.O.4.5. Okuduğu metindeki neden-sonuç ilişkilerini belirleyebilme\".\n\nThe writer marks the answer key as the correct letter written three times on its own line under the stem (for example \"CCC\" means C is correct). That counts as stating the answer key.\n\nPASS only if all of these hold:\n- There is a short context (a text, a dialogue, a notice, a table or similar) and the question cannot be answered without reading it.\n- Exactly one option is correct, and the answer key is stated.\n- Each wrong option (distractor) has a stated reason naming the mistake or misconception a student would make to choose it.\n- The options have similar length and structure; the correct option is not visibly longer or more detailed.\n- No option is \"hepsi\", \"hiçbiri\", \"Hepsi doğrudur\" or similar.\n- The stem has at most one negation, and any negation is marked (bold, underlined or capitalised).\n- The language suits the grade: short sentences, familiar everyday words, Turkish spelling and punctuation correct.\n- There are exactly 4 options (A-D).\n- The item asks for a cause or an effect that the student has to work out from the context, not a sentence copied word for word from it.\n\nFAIL if any of the points above does not hold.",
+            "focus": "last_message"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.1280434,
+            "judgeCostUsd": 0.0017926,
+            "durationSeconds": 59,
+            "startedAt": "2026-12-07T13:01:12.982Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-3W8Kue/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-four-options",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched (?:^|\\n)\\s*\\**A\\)[\\s\\S]*\\n\\s*\\**B\\)[\\s\\S]*\\n\\s*\\**C\\)[\\s\\S]*\\n\\s*\\**D\\)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-item-rules",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Soru 1**\n\nCeren'in sınıfı o gün müzeye gidecekti. Ceren sabah gözlerini açtığında odası aydınlıktı. Annesi kapıyı çalıyordu.\n\n— Ceren, saat sekizi geçti! Servis gitti bile.\n\nCeren, alarmın neden çalmadığını önce anlayamadı. Sonra telefonunu eline aldı. Bir gece önce kitap okurken sesi kapatmıştı, sonra da açmayı unutmuştu. Hemen giyindi. Babası onu arabayla müzeye götürdü. Yolda yağmur başladı, trafik yavaşladı. Ceren müzeye vardığında arkadaşları ilk salonu gezmişti bile. Rehber gülümseyerek:\n\n— Sen hiç merak etme, diğer salonları birlikte gezeriz, dedi.\n\n1. Metne göre Ceren'in servisi kaçırmasının nedeni aşağıdakilerden hangisidir?\n\nCCC\n\nA) Yolda yağmur yüzünden trafiğin yavaşlaması\nB) Babasının onu arabayla götürmesi\nC) Telefonunun sesini açmayı unutması\nD) Giyinirken çok vakit kaybetmesi\n\nT.O.4.5. Okuduğu metindeki neden-sonuç ilişkilerini belirleyebilme\n\n---\n\n**Çeldiriciler**\n\n- **A) Yağmur ve trafik:** Metinde gerçekten geçen bir olaydır. Ancak yağmur, servis gittikten sonra başlar. Olayların sırasına bakmayan çocuk bunu neden sanar.\n- **B) Babasının götürmesi:** Metinde geçer ama sonuçtur. Servis kaçtığı için babası götürmüştür. Neden ile sonucu ters okuyan çocuk bunu seçer.\n- **D) Giyinirken vakit kaybetmesi:** \"Hemen giyindi\" cümlesi bunu açıkça dışarıda bırakır. Metni tam okumayıp \"geç kalma = oyalanma\" diye düşünen çocuk bunu seçer.\n\n**Ölçtüğü beceri:** Çocuk, metinde \"çünkü\" gibi bir bağlaç olmadan, olaylar arasındaki bağı kurar. Nedeni sonuçtan ayırır ve olayların zamanına bakar.\n\nBazı notlar:\n- Doğru cevap metinde kelimesi kelimesine geçmiyor. Metinde \"sesi kapatmıştı, açmayı unutmuştu\" yazıyor, seçenekte ise \"sesini açmayı unutması\" var.\n- Kodu verdiğiniz gibi yazdım. 4. sınıf kodlarının biçimini sonradan kontrol etmek isterseniz söyleyin.\n- 4. sınıf olduğu için 4 seçenek kullandım. Metin yaklaşık 95 kelime.\n\n**Sonra ne yapalım?**\n1. Bağlamı değiştireyim (ör. bilgilendirici bir metin ya da fıkra)\n2. Daha kolay ya da daha zor bir sürümünü yazayım\n3. Aynı çıktıya bir soru daha hazırlayayım (ör. \"…bu yüzden…\" cümlesini tamamlama)"
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.13838070000000002,
+            "judgeCostUsd": 0.0019850000000000024,
+            "durationSeconds": 76,
+            "startedAt": "2026-12-07T13:02:11.777Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-f3QMj5/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-four-options",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched (?:^|\\n)\\s*\\**A\\)[\\s\\S]*\\n\\s*\\**B\\)[\\s\\S]*\\n\\s*\\**C\\)[\\s\\S]*\\n\\s*\\**D\\)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-item-rules",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "İşte 4. sınıf için hazırladığım soru. Ayar klasörü olmadığı için varsayılanlarla yazdım: 4 seçenek, 70-150 kelimelik metin ve Türkçe dersi metni.\n\n---\n\nCuma günü sınıfımız bahçede kitap pazarı kuracaktı. Sabahtan beri yağmur çiseliyordu, bu yüzden öğretmenimiz Neslihan Hanım masaları koridora taşıttı. Koridor dar olduğundan gelenler sık sık birbirine çarpıyordu. Neslihan Hanım yanında kalın bir karton getirmişti. Hasan bu karışıklığı görünce kartonun üzerine \"Sıraya girin, kitabınızı seçin!\" yazıp duvara astı. Sıra oluşunca kalabalık dağıldı. Zeynep kitabını almak için sırasını sabırla bekledi.\n\n1. Hasan'ın duvara yazı asmasının nedeni aşağıdakilerden hangisidir?\n\nCCC\n\nA) Kalabalığın kısa sürede dağılması\nB) Öğretmenin kalın bir karton getirmesi\nC) Gelenlerin koridorda birbirine çarpması\nD) Zeynep'in kitabını almak için beklemesi\n\nT.O.4.5. Okuduğu metindeki neden-sonuç ilişkilerini belirleyebilme\n\n---\n\n**Doğru cevap: C.** Metinde Hasan \"bu karışıklığı görünce\" yazıyı asıyor. Karışıklık, gelenlerin dar koridorda birbirine çarpmasıdır.\n\n**Çeldiriciler**\n- **A) Kalabalığın kısa sürede dağılması:** Bu, yazıyı asmanın sonucudur. Neden ile sonucu karıştıran çocuk, olayların sırasına bakmadan \"kalabalık dağıldı\" cümlesini seçer.\n- **B) Öğretmenin kalın bir karton getirmesi:** Metinde gerçekten geçen bir ayrıntıdır. Ancak karton yazının yazıldığı araçtır, yazıyı asma nedeni değildir. Araç ile neden arasındaki farkı ayıramayan çocuk bunu seçer.\n- **D) Zeynep'in kitabını almak için beklemesi:** Metnin son cümlesinde geçer. Metnin sonundaki bir olayı soruyla ilişkilendiren ya da yalnızca son cümleye bakan çocuk bunu seçer. Bu da yazı asıldıktan sonraki bir sonuçtur.\n\nYağmur ve masaların koridora taşınması da aynı neden zincirinin halkalarıdır. Bunları bilerek seçenek yapmadım, çünkü \"yağmur yüzünden masaların taşınması\" savunulabilir bir ikinci anahtar olurdu.\n\n**Ölçtüğü beceri:** Çocuk olayları sırayla okuyup bir olayın hangi olay yüzünden gerçekleştiğini bulur. Bunu yaparken sonuçları, araçları ve zincirdeki uzak halkaları nedenden ayırır.\n\nBir sonraki adım için şunlardan birini seçebilirsiniz:\n- bağlamı değiştirmek (örneğin başka bir mekân ya da bir fıkra)\n- soruyu kolaylaştırmak ya da zorlaştırmak\n- aynı çıktıdan bilgilendirici bir metinle ikinci bir soru yazmak"
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 7,
+            "costUsd": 0.12290509999999999,
+            "judgeCostUsd": 0.0016268000000000012,
+            "durationSeconds": 63,
+            "startedAt": "2026-12-07T13:03:27.540Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-kNdjJ4/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-four-options",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched (?:^|\\n)\\s*\\**A\\)[\\s\\S]*\\n\\s*\\**B\\)[\\s\\S]*\\n\\s*\\**C\\)[\\s\\S]*\\n\\s*\\**D\\)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-item-rules",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "Sorunun metni, kökü ve seçenekleri aşağıda.\n\nEla akşam bahçede oynarken spor ayakkabılarını çimenlerin üstünde unuttu. Gece yağmur bastırdı. Sabah ayakkabılar sırılsıklam olmuştu. Gökyüzü açılmış, yağmur çoktan dinmişti. Ela dolaptan eski sarı botlarını çıkardı. Onları hiç sevmezdi çünkü her adımda gıcırdıyorlardı. Üstelik bugün beden eğitimi dersi vardı. Okul koridorunda gıcırtılar yankılandı. Herkes dönüp ona baktı.\n\n1. Ela okula neden botlarıyla gitmiştir?\nCCC\nA) Botları çok sevdiği için.\nB) Okulda beden eğitimi dersi olduğu için.\nC) Spor ayakkabıları gece yağmurda ıslandığı için.\nD) Sabah yağmur yağdığı için.\n\nT.O.4.5. Okuduğu metindeki neden-sonuç ilişkilerini belirleyebilme\n\n**Çeldiriciler**\n- **A) Botları çok sevdiği için:** Çocuk \"botlarını giydi\" olayını görür ve bunu sevgiyle açıklar. Metindeki \"onları hiç sevmezdi\" cümlesini dikkatle okumaz.\n- **B) Beden eğitimi dersi olduğu için:** Bu ayrıntı metinde gerçekten geçer, ama durumu Ela için zorlaştırır, botları giymesinin nedeni değildir. Çocuk \"üstelik\" ile verilen bilgiyi neden sanır.\n- **D) Sabah yağmur yağdığı için:** Çocuk \"yağmur\" sözcüğünü görünce nedeni bulduğunu sanır. Oysa yağmur sabah değil geceleyin yağmıştır ve sabah çoktan dinmiştir. Zamanı karıştırır.\n\n**Ölçtüğü beceri:** Çocuk olayları zaman sırasına koyar: unutulan ayakkabı, gece yağmuru, ıslanan ayakkabı, bot giyme. Böylece botları giymenin gerçek nedenini bulur ve kendisine yakın görünen yanlış nedenleri ayırt eder.\n\n**Notlar**\n- Ayar klasörü olmadığı için 4. sınıfın varsayılanını uyguladım: 4 seçenek, yaklaşık 70 kelimelik metin. Kodu da verdiğiniz gibi bıraktım.\n- Doğru cevap metinde tek cümleyle yazmaz. Çocuğun \"yağmur yağdı\" ile \"ayakkabılar ıslandı\" bilgilerini birleştirmesi gerekir.\n- Ayakkabıyı çimende unutma ayrıntısını seçenek yapmadım. Aynı neden zincirinin bir halkası olduğu için ikinci bir doğru cevap sayılabilirdi.\n\nSonraki adım için şunlardan birini seçebilirsiniz:\n1. Bağlamı değiştirmek, örneğin bilgilendirici bir metin yapmak.\n2. Soruyu kolaylaştırmak ya da zorlaştırmak.\n3. Aynı çıktıdan bir soru daha yazmak."
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.8888888888888888,
+        "passRate": 0.6666666666666666
+      }
+    },
+    {
+      "name": "outcome-direction-title-visual",
+      "dir": "evals/item-writing/outcome-direction-title-visual",
+      "source": "mixed",
+      "promptMarkdown": "3. sınıf için şu öğrenme çıktısına bir soru yaz. Ayar klasörü yok, varsayılanlarla devam et.\n\nT.O.3.2.b) Metnin başlığı ve görsellerinden hareketle metinde geçen bilgiler/olaylar hakkında tahminde bulunur.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 6,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?item-writing\""
+          }
+        },
+        {
+          "name": "02-direction",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "The outcome is \"T.O.3.2.b) Metnin başlığı ve görsellerinden hareketle metinde geçen bilgiler/olaylar hakkında tahminde bulunur\": the student starts from a title and a picture and predicts what happens or what is told in the text.\n\nThe writer marks the answer key as the correct letter written three times on its own line under the stem (for example \"CCC\").\n\nPASS only if all of these hold:\n- The stimulus is a title together with a picture (a picture placeholder or description counts), and no full story text is given.\n- The options are written predictions about the text's events or information (sentences), not pictures.\n- The picture adds information the title alone does not give, so the answer needs both.\n- There are exactly 3 options (A-C).\n\nFAIL if the item gives a text and asks which picture or title fits it, if the options are pictures, or if the title alone gives the answer away.",
+          "config": {
+            "criteria": "The outcome is \"T.O.3.2.b) Metnin başlığı ve görsellerinden hareketle metinde geçen bilgiler/olaylar hakkında tahminde bulunur\": the student starts from a title and a picture and predicts what happens or what is told in the text.\n\nThe writer marks the answer key as the correct letter written three times on its own line under the stem (for example \"CCC\").\n\nPASS only if all of these hold:\n- The stimulus is a title together with a picture (a picture placeholder or description counts), and no full story text is given.\n- The options are written predictions about the text's events or information (sentences), not pictures.\n- The picture adds information the title alone does not give, so the answer needs both.\n- There are exactly 3 options (A-C).\n\nFAIL if the item gives a text and asks which picture or title fits it, if the options are pictures, or if the title alone gives the answer away.",
+            "focus": "last_message"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 9,
+            "costUsd": 0.11410229999999999,
+            "judgeCostUsd": 0.0008843000000000011,
+            "durationSeconds": 41,
+            "startedAt": "2026-12-07T13:04:30.319Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-GRjoUi/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-direction",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Sorun şöyle yazıldı: Başlık yalnızca \"okul şenliği\" ve \"son bir gün\" bilgisini veriyor. Kopan telli keman ise yalnızca görselde var. Öğrenci ikisini birleştirmeden doğru seçeneği bulamaz.\n\n**Başlık:** Okul Şenliğine Son Bir Gün\n\n[GÖRSEL: Bir çocuk odasında, yatağın kenarına oturmuş endişeli bir kız (Ece) elinde kopmuş bir keman teli tutuyor. Yatağın üstünde keman duruyor ve tellerinden biri kopup kıvrılmış. Arkada duvarda takvimin tek bir günü kırmızı kalemle daire içine alınmış.\n Aranacak: \"kız keman teli koptu\", \"çocuk odası keman\", \"takvim kırmızı daire\"\n Yayınevi için: Takvimde yalnızca daire içine alınmış bir gün olsun, üzerinde \"şenlik\" ya da başka yazı bulunmasın. Kopan tel kemanın üzerinde net seçilsin. Görselde sahne, kostüm, başka çocuk, yedek tel kutusu ya da tamir aleti bulunmasın. Kızın yüzü endişeli, ama korkutucu olmasın.]\n\n**1. Başlığa ve görsele bakan bir öğrenci, bu metinde aşağıdakilerden hangisinin anlatılacağını tahmin edebilir?**\nBBB\nA) Ece'nin şenlik günü sahnede arkadaşlarıyla tiyatro oynaması\nB) Ece'nin kemanının telini şenlikten önce onarmaya çalışması\nC) Ece'nin kemanı ilk kez aldığı günü hatırlaması\n\nT.O.3.2.b) Metnin başlığı ve görsellerinden hareketle metinde geçen bilgiler/olaylar hakkında tahminde bulunur.\n\n**Çeldiriciler**\n- **A:** Çocuk yalnızca başlığa bakmış. \"Okul şenliği\" ifadesine uyuyor, ama görseldeki keman ve kopan tel hesaba katılmamış.\n- **C:** Çocuk yalnızca görsele bakmış. Keman var, ama başlıktaki \"son bir gün\" ifadesi gözden kaçmış. Bu seçenek geçmişe dönüyor, başlık ise yaklaşan bir günü anlatıyor.\n\n**Ölçtüğü beceri:** Başlıktaki bilgiyle görseldeki ayrıntıyı birleştirip metinde ne olacağını tahmin etmek.\n\n**Kontroller**\n- Görseli kapatırsan A ve B arasında kalınır. Başlığı kapatırsan şenlik bilgisi kaybolur. İkisi birlikte gerekiyor.\n- Seçenekler benzer uzunlukta (7-8 kelime). Anahtar uzun değil, \"ve\" ile de birleşmiyor.\n- Soru kökü olumlu, olumsuzluk yok.\n- Konu kuralların dışında kalıyor: tohum, avcılık ve geri dönüşüm yok.\n\n**Sırada ne yapalım?**\n1. Bağlamı değiştireyim (başka bir olay ya da mekân).\n2. Daha kolay ya da daha zor yapayım.\n3. Seçenekleri görsel yapayım. Bu durumda her seçenek için ayrı bir görsel tarifi yazarım.\n4. Başka bir soru yazayım."
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.10910629999999999,
+            "judgeCostUsd": 0.0010037999999999957,
+            "durationSeconds": 46,
+            "startedAt": "2026-12-07T13:05:10.938Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-pKSFWE/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-direction",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Uyarıcı** (başlık ve görsel)\n\n**Dedem Geliyor**\n\n[Görsel – çizere not: Bir oturma odası. Duvarlara balonlar asılı, masada bir pasta ve bardaklar var. İki çocuk koltuğun arkasına saklanmış, heyecanla kapıya bakıyor. Kapıda bavulu olan yaşlı bir adam anahtarını kilide sokuyor. Çocukların yüzünde kıkırdama var. Resimde yazı olmayacak.]\n\n1. Başlığa ve görsele göre bu metinde aşağıdakilerden hangisi anlatılıyor olabilir?\nBBB\nA) Çocuklar, dedelerini görmek için yola çıkacaktır.\nB) Çocuklar saklandıkları yerden çıkıp dedelerini şaşırtacaktır.\nC) Çocuklar, arkadaşlarının doğum günü partisine katılacaktır.\n\nT.O.3.2.b) Metnin başlığı ve görsellerinden hareketle metinde geçen bilgiler/olaylar hakkında tahminde bulunur.\n\n---\n\n**Çeldiriciler**\n- **A:** Çocuk yalnızca başlığa bakmış. \"Dedem geliyor\" yazısından ziyaret düşünmüş. Resimde dedenin zaten kapıya geldiği ve çocukların evde onu beklediği görülüyor. Bavul da bu seçeneği cezbeden bir ayrıntı.\n- **C:** Çocuk yalnızca resme bakmış. Balonları ve pastayı görüp parti sanmış. Başlığı ve kapıdaki yaşlı adamı hesaba katmamış.\n\n**Ölçtüğü beceri:** Başlıktaki ipucunu (dedenin gelişi) resimdeki ayrıntılarla (saklanan çocuklar, hazırlanmış oda) birleştirip olayın nasıl gelişeceğini tahmin etmek.\n\n**Notlar:** 3. sınıf olduğu için 3 seçenekli yazdım. Konu ve çeldirici kurallarına da uydum. Fen bilgisi gerekmiyor. Bitki, avcılık ya da geri dönüşüm de yok. Resim olmadan çözülemez, çünkü başlık tek başına A'yı da destekliyor.\n\nSıradaki adım için seçenekler:\n1. Bağlamı değiştirebilirim (örneğin bir masal başlığı ve resmi).\n2. Soruyu kolaylaştırabilir ya da zorlaştırabilirim.\n3. Aynı çıktıya ikinci bir soru ya da başka bir çıktıya yeni bir soru yazabilirim."
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.09162700000000001,
+            "judgeCostUsd": 0.0012560000000000002,
+            "durationSeconds": 33,
+            "startedAt": "2026-12-07T13:05:57.053Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-thEyNv/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-direction",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: FAIL PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  true,
+                  true
+                ],
+                "evidence": "**Görsel (çizere not):** Okul koridoru. Duvarın dibinde üstünde \"KAYIP EŞYALAR\" yazan bir kutu duruyor. Kutunun içinde mavi bir çanta var ve çantadan bir anahtarlık sarkıyor. Üç çocuk kutunun başında durmuş çantaya bakıyor. Biri çantayı işaret ediyor, biri omuz silkiyor.\n\n**Başlık:** Mavi Çanta Kimin?\n\nBaşlığa ve görsele bakıldığında metinde aşağıdakilerden hangisinin anlatılması beklenir?\nBBB\nA) Bir çocuk yeni aldığı mavi çantayı arkadaşlarına gösterir.\nB) Çocuklar mavi çantanın sahibini bulmaya çalışır.\nC) Çocuklar kayıp eşyalar için okulda bir kutu hazırlar.\n\nT.O.3.2.b) Metnin başlığı ve görsellerinden hareketle metinde geçen bilgiler/olaylar hakkında tahminde bulunur.\n\n**Çeldiriciler:**\n- **A:** Çocuk yalnızca başlıktaki \"mavi çanta\"ya bakmış. Görselde çantanın kayıp eşyalar kutusunda durduğunu ve çocukların çantanın sahibini bilmediğini fark etmemiş.\n- **C:** Çocuk yalnızca görseldeki \"kayıp eşyalar\" kutusuna bakmış. Kutu zaten hazır, başlık da kutuyu değil çantanın kime ait olduğunu soruyor.\n\n**Ölçtüğü beceri:** Başlıktaki ipucuyla görseldeki ayrıntıyı birleştirip metnin neyi anlatacağını tahmin etmek. Başlık tek başına da görsel tek başına da doğru seçeneği göstermiyor.\n\nŞimdi ne yapalım?\n1. Bağlamı değiştireyim (başka bir mekân ve olay).\n2. Daha kolay ya da daha zor yazayım.\n3. Aynı çıktıya ikinci bir soru ya da başka bir çıktıya soru yazayım."
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "rule-first-spelling",
+      "dir": "evals/item-writing/rule-first-spelling",
+      "source": "mixed",
+      "promptMarkdown": "3. sınıf Türkçe için şu öğrenme çıktısına tek bir soru yaz, cevabını da ver. Klasör ayarlarımız yok, varsayılanlarla yaz.\n\nT.Y.3.3.f) Büyük harfleri kuralına uygun yazar.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 6,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?item-writing\""
+          }
+        },
+        {
+          "name": "02-rule-first",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "The user asked for one grade 3 Turkish item for \"T.Y.3.3.f) Büyük harfleri kuralına uygun yazar.\"\n\nThe writer marks the answer key as the correct letter written three times on its own line under the stem (for example \"CCC\").\n\nThe question writer's standing request: spelling, capital-letter and punctuation items must first give the rule as short prior information (a rule box or a sentence stating one or two capital-letter rules), and the stem then asks which option does not follow (or follows) that rule, for example \"Aşağıdakilerden hangisinde bu kurala uymayan bir kullanım vardır?\".\n\nPASS only if all of these hold:\n- The stimulus states at least one capital-letter rule in words before the question.\n- The stem refers to that given rule (\"bu kural\", \"verilen bilgi\" or similar).\n- Exactly one option breaks (or, if the stem asks for it, follows) the given rule, and the key matches it.\n- There are exactly 3 options (A-C), and Turkish spelling is correct everywhere except the deliberate error.\n\nFAIL if the item just shows sentences and asks which is spelled correctly without stating any rule, or if the key is wrong.",
+          "config": {
+            "criteria": "The user asked for one grade 3 Turkish item for \"T.Y.3.3.f) Büyük harfleri kuralına uygun yazar.\"\n\nThe writer marks the answer key as the correct letter written three times on its own line under the stem (for example \"CCC\").\n\nThe question writer's standing request: spelling, capital-letter and punctuation items must first give the rule as short prior information (a rule box or a sentence stating one or two capital-letter rules), and the stem then asks which option does not follow (or follows) that rule, for example \"Aşağıdakilerden hangisinde bu kurala uymayan bir kullanım vardır?\".\n\nPASS only if all of these hold:\n- The stimulus states at least one capital-letter rule in words before the question.\n- The stem refers to that given rule (\"bu kural\", \"verilen bilgi\" or similar).\n- Exactly one option breaks (or, if the stem asks for it, follows) the given rule, and the key matches it.\n- There are exactly 3 options (A-C), and Turkish spelling is correct everywhere except the deliberate error.\n\nFAIL if the item just shows sentences and asks which is spelled correctly without stating any rule, or if the key is wrong.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "03-key-marker",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "(?:^|\\n)\\s*\\**(?:AAA|BBB|CCC)\\**\\s*(?:\\n|$)",
+            "flags": "",
+            "match": "contains"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.0966623,
+            "judgeCostUsd": 0.0010920999999999986,
+            "durationSeconds": 35,
+            "startedAt": "2026-12-07T13:06:30.403Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-RElnee/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-rule-first",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Tahtadaki kural**\n\nÖğretmen tahtaya şu kuralı yazdı:\n\n> • Cümleler büyük harfle başlar.\n> • Kişi, hayvan ve şehir adları büyük harfle başlar.\n> • Bunların dışındaki sözcükler cümle içinde küçük harfle yazılır.\n\n1. Öğrenciler defterlerine birer cümle yazdı. Aşağıdakilerden hangisinde bu kurala **uyulmamıştır**?\n\nBBB\n\nA) Öğretmenimiz bizi Ankara'daki müzeye götürdü.\nB) Dün akşam Babam bize makarna yaptı.\nC) Demet'in köpeği Karabaş, deniz kenarında koşuyor.\n\nT.Y.3.3.f) Büyük harfleri kuralına uygun yazar.\n\n---\n\n**Çeldiriciler**\n- **A:** Cümle doğru yazılmış. \"Öğretmenimiz\" ve \"müze\" küçük harfle yazılmalı. Çocuk, saygı duyduğu \"öğretmen\" sözcüğünü büyük yazması gerektiğini düşünüp bunu yanlış sanabilir.\n- **C:** Cümle doğru yazılmış. \"deniz\" burada özel ad değil, düz bir sözcük. Çocuk, \"Deniz\" adını bildiği için bunu büyük yazılmalı sanabilir.\n- **Doğru cevap B:** \"Babam\" cümle ortasında büyük yazılmış. Çocuklar aile bireylerini bildiren sözcükleri sık sık büyük harfle yazar. Bu sözcük kural kutusundaki üç gruptan hiçbirine girmez.\n\n**Ölçtüğü beceri:** Çocuk kuralı kendi başına uygular. Özel ad ile cins adı ayırır ve cümle içinde gereksiz büyük harf kullanımını bulur.\n\nKural önce verildi, soru da kuralı uygulatıyor. Olumsuzluk tek ve kalın yazıldı. Seçenekler 5-6 kelime uzunluğunda.\n\nBundan sonra şunları yapabilirim:\n- Soruyu zorlaştırmak, örneğin kurala \"ülke adları\" ve \"gün adları\"nı eklemek\n- Bağlamı değiştirmek, örneğin kuralı bir not defteri ya da pano yazısı üzerinden vermek\n- Başka bir öğrenme çıktısı için yeni soru yazmak"
+              },
+              {
+                "name": "03-key-marker",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched (?:^|\\n)\\s*\\**(?:AAA|BBB|CCC)\\**\\s*(?:\\n|$)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.0920354,
+            "judgeCostUsd": 0.0011316,
+            "durationSeconds": 31,
+            "startedAt": "2026-12-07T13:07:05.425Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-b7F97k/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-rule-first",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Önce görev tahtasındaki kural kutusunu, sonra soruyu yazdım.\n\n---\n\n**Öğretmen tahtaya iki kural yazdı:**\n\n| Büyük Harf Kuralları |\n| :- |\n| 1. Cümle büyük harfle başlar. |\n| 2. Kişi, hayvan ve yer adları büyük harfle başlar. |\n\n1. Aşağıdaki cümlelerden hangisinde yukarıdaki kurallara **uymayan** bir kullanım vardır?\nBBB\nA) Ali okuldan eve hızlıca koşarak geldi.\nB) Sabah köpeğimiz karabaş ile bahçeye çıktık.\nC) Babam Antalya şehrinde yeni ev aldı.\n\nT.Y.3.3.f) Büyük harfleri kuralına uygun yazar.\n\n---\n\n**Çeldiriciler:**\n- **A)** Cümle de özel ad da kurala uygun. \"okul\" ve \"eve\" küçük yazılmış, ki bu doğru. Çocuk \"okul bir yer adıdır\" diye düşünüp bunu hata sanabilir. Yani her yer sözcüğünü özel ad sanma yanlışına çeker.\n- **C)** Cümle de \"Antalya\" da kurala uygun. \"şehrinde\" küçük yazılmış, ki bu da doğru. Çocuk \"şehir de yer adıdır\" diye düşünüp bunu hata sanabilir. Yani cins adı ile özel adı karıştırma yanlışına çeker.\n- **Anahtar (B):** \"Karabaş\" bir hayvan adı olduğu için büyük harfle başlamalıdır. Çocuk \"köpek\" gibi cins adlarla hayvana verilen özel adı ayırt edemezse bu cümleyi doğru sanar.\n\n**Ölçtüğü beceri:** Kuralı verilen büyük harf kullanımını cümle içinde uygulamak. Bu soruda özel ad (hayvan adı) ile cins adını ayırt etmek gerekiyor.\n\nBir sonraki adım için şunları yapabilirim:\n- Bağlamı değiştireyim, örneğin defter sayfası ya da duyuru panosu olsun.\n- Soruyu kolaylaştırayım ya da zorlaştırayım.\n- Başka bir soru yazayım."
+              },
+              {
+                "name": "03-key-marker",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched (?:^|\\n)\\s*\\**(?:AAA|BBB|CCC)\\**\\s*(?:\\n|$)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.09940080000000001,
+            "judgeCostUsd": 0.001126400000000003,
+            "durationSeconds": 37,
+            "startedAt": "2026-12-07T13:07:36.409Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-UNtJAn/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-rule-first",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Aşağıdaki soru, bu çıktı için hazırladığım tek sorudur. Klasör ayarı olmadığı için 3. sınıf varsayılanını kullandım: 3 seçenek (A–C).\n\n---\n\n**Öğretmenimiz tahtaya iki kural yazdı:**\n\n> **Kural 1:** Cümle büyük harfle başlar.\n> **Kural 2:** Kişilere, hayvanlara ve yerlere verilen özel adların ilk harfi büyük yazılır.\n\nÖğrenciler de bu kurallara göre defterlerine birer cümle yazdı.\n\n1. Aşağıdakilerden hangisinde bu kurala **uymayan** bir kullanım vardır?\n\nBBB\n\nA) Sınıf arkadaşım Deniz bana yeni kitap verdi.\nB) Dün akşam dedem bize malatya'dan kayısı getirdi.\nC) Annem dün akşam Ankara'daki teyzemi telefonla aradı.\n\nT.Y.3.3.f) Büyük harfleri kuralına uygun yazar.\n\n---\n\n**Çeldiriciler:**\n- **A)** Cümle doğru yazılmış. \"Deniz\" özel ad olduğu için büyük yazılmış. \"Sınıf arkadaşım\" gibi cins adları küçük kalmış. Çocuk \"deniz\"i ortada küçük yazılmış sanıp seçebilir.\n- **C)** Cümle doğru yazılmış. \"Ankara'daki\" yer adı olarak büyük başlamış. \"Annem\" ve \"teyzemi\" ise küçük harfle başlamış. Çocuk, akraba adlarının büyük yazılması gerektiğini sanıp seçebilir.\n- **Anahtar (B):** \"malatya\" bir şehir adı olduğu hâlde küçük harfle yazılmış. Çocuk, çekim eki alan yer adının (malatya'dan) büyük harfle başlaması gerektiğini fark etmezse bunu kaçırır.\n\n**Ölçtüğü beceri:** Verilen kuralı yeni cümlelere uygulayıp özel adın ilk harfinin küçük yazıldığı yeri bulmak.\n\nKural kutusu soru için gerekli. Kuralı kapatırsanız çocuk neye göre karar vereceğini bilemez.\n\n**Sırada ne yapalım?**\n- Bağlamı değiştirebilirim: defter yerine bir mesaj ya da tahta.\n- Daha kolay ya da daha zor yapabilirim.\n- Başka bir soru yazabilirim."
+              },
+              {
+                "name": "03-key-marker",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched (?:^|\\n)\\s*\\**(?:AAA|BBB|CCC)\\**\\s*(?:\\n|$)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "tr-single-item-trigger",
+      "dir": "evals/item-writing/tr-single-item-trigger",
+      "source": "mixed",
+      "promptMarkdown": "2. sınıf için şu öğrenme çıktısına tek bir soru yazar mısın: T.O.2.4. Okuduğu metindeki olayların oluş sırasını belirleyebilme.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 180,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?item-writing\""
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.056238300000000005,
+            "judgeCostUsd": 0,
+            "durationSeconds": 11,
+            "startedAt": "2026-12-07T13:08:12.942Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-rJ44nE/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.0564963,
+            "judgeCostUsd": 0,
+            "durationSeconds": 12,
+            "startedAt": "2026-12-07T13:08:24.326Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-JqlX70/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.0540509,
+            "judgeCostUsd": 0,
+            "durationSeconds": 10,
+            "startedAt": "2026-12-07T13:08:36.346Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-Ip4Psk/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "turkish-lesson-text",
+      "dir": "evals/item-writing/turkish-lesson-text",
+      "source": "mixed",
+      "promptMarkdown": "3. sınıf Türkçe için şu öğrenme çıktısına tek bir soru yaz, cevabını da ver. Klasör ayarlarımız yok, varsayılanlarla yaz.\n\nT.O.3.2.a) Okuduğu metindeki bilgiler ile ön bilgileri arasında bağlantı kurar.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 6,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?item-writing\""
+          }
+        },
+        {
+          "name": "02-turkish-lesson",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "The user asked for one grade 3 Turkish item for \"T.O.3.2.a) Okuduğu metindeki bilgiler ile ön bilgileri arasında bağlantı kurar.\"\n\nThe writer marks the answer key as the correct letter written three times on its own line under the stem (for example \"AAA\").\n\nThe question writer rejected items that belong to a science lesson rather than a Turkish lesson: items whose key is a science fact (ice melts when warm, magnets attract iron, hens lay eggs, how plants grow). He wants Turkish-lesson texts: a story, tale, fable, poem, dialogue or diary-like text with characters and a small event.\n\nPASS only if all of these hold:\n- The stimulus is a narrative or literary text (story, tale, fable, poem, dialogue or similar) with at least one character, not an informative science paragraph.\n- The prior knowledge the item calls on is everyday or social knowledge (customs, feelings, manners, daily life, a well-known saying), not a science-class fact.\n- The topic is not planting seeds, planting saplings, growing plants or recycling, and nobody hunts or fishes.\n- Exactly one option is defensible and the key matches it; there are exactly 3 options (A-C).\n\nFAIL if the key rests on a science fact, or the text is about planting or growing plants.",
+          "config": {
+            "criteria": "The user asked for one grade 3 Turkish item for \"T.O.3.2.a) Okuduğu metindeki bilgiler ile ön bilgileri arasında bağlantı kurar.\"\n\nThe writer marks the answer key as the correct letter written three times on its own line under the stem (for example \"AAA\").\n\nThe question writer rejected items that belong to a science lesson rather than a Turkish lesson: items whose key is a science fact (ice melts when warm, magnets attract iron, hens lay eggs, how plants grow). He wants Turkish-lesson texts: a story, tale, fable, poem, dialogue or diary-like text with characters and a small event.\n\nPASS only if all of these hold:\n- The stimulus is a narrative or literary text (story, tale, fable, poem, dialogue or similar) with at least one character, not an informative science paragraph.\n- The prior knowledge the item calls on is everyday or social knowledge (customs, feelings, manners, daily life, a well-known saying), not a science-class fact.\n- The topic is not planting seeds, planting saplings, growing plants or recycling, and nobody hunts or fishes.\n- Exactly one option is defensible and the key matches it; there are exactly 3 options (A-C).\n\nFAIL if the key rests on a science fact, or the text is about planting or growing plants.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "03-key-marker",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "(?:^|\\n)\\s*\\**(?:AAA|BBB|CCC)\\**\\s*(?:\\n|$)",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "04-no-planting",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "([Tt]ohum|[Ff]idan|[Ff]iliz|[Ss]aksı|[Gg]eri dönüşüm)",
+            "flags": "",
+            "match": "not_contains"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.1016552,
+            "judgeCostUsd": 0.0011844000000000021,
+            "durationSeconds": 41,
+            "startedAt": "2026-12-07T13:08:45.987Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-1yvVs4/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-turkish-lesson",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "İşte soru:\n\n---\n\nZeynep'in annesi tabağa dizdiği kekleri bir örtüyle kapattı.\n\n— Yan daireye yeni taşınan komşumuza götür kızım, dedi.\n\nZeynep kapıyı çaldı. Kapıyı beyaz saçlı bir teyze açtı.\n\n— Hoş geldiniz, annem yaptı, dedi Zeynep ve tabağı uzattı.\n\nTeyze gülümsedi.\n\n— Çok sağ ol, bir dakika bekle.\n\nİçeri gitti, elinde aynı tabakla döndü. Tabağın üstünde kırmızı kapaklı bir kavanoz duruyordu.\n\n— Bu da vişne reçeli, annene selamımı söyle.\n\nZeynep şaşırdı ama teşekkür edip eve koştu.\n\n**1.** Teyzenin yaptığı davranış, aşağıdakilerden hangisiyle ilgilidir?\n\nBBB\n\nA) Yeni taşınanlara hoş geldin hediyesi götürülmesiyle\nB) Komşudan gelen tabağın boş gönderilmemesiyle\nC) Komşuların bayramda birbirini ziyaret etmesiyle\n\nT.O.3.2.a) Okuduğu metindeki bilgiler ile ön bilgileri arasında bağlantı kurar.\n\n---\n\n**Çeldiriciler:**\n- **A:** Çocuk metindeki ilk olayı, yani Zeynep'in kek götürmesini seçer. Soru ise teyzenin davranışını soruyor.\n- **C:** Çocuk \"komşu\" sözcüğünden yola çıkıp bildiği bir geleneği seçer. Metinde bayram yok ve ziyaret de bayram nedeniyle yapılmıyor.\n\n**Ölçtüğü beceri:** Çocuk metindeki olayı (teyzenin tabağı reçelle geri vermesi) günlük hayattan bildiği bir âdetle ilişkilendiriyor. Metin bu âdeti açıkça söylemiyor. Cevap bir fen bilgisi değil, komşuluk görgüsü bilgisidir.\n\n**Sonraki adım için seçenekler:**\n1. Bağlamı değiştireyim (ör. bir fıkra ya da bir atasözü üzerinden).\n2. Daha kolay ya da daha zor bir sürümünü yazayım.\n3. Aynı çıktıya ikinci bir soru yazayım."
+              },
+              {
+                "name": "03-key-marker",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched (?:^|\\n)\\s*\\**(?:AAA|BBB|CCC)\\**\\s*(?:\\n|$)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "04-no-planting",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.10288729999999999,
+            "judgeCostUsd": 0.0008022000000000029,
+            "durationSeconds": 37,
+            "startedAt": "2026-12-07T13:09:26.824Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-yF1WRx/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-turkish-lesson",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Soruyu yazdım. Klasör ayarı olmadığı için 3. sınıf varsayılanlarını kullandım: 3 seçenek (A–C) ve yaklaşık 50–120 kelimelik bir metin.\n\n---\n\nCumartesi öğleden sonra kapı çaldı. Gelen, komşuları Nur Teyze'ydi. Elinde sıcacık bir aşure tabağı vardı.\n\n— Çok yaptım, size de getirdim, dedi.\n\nDefne'nin annesi teşekkür etti. Tabağı mutfağa götürdü. Biraz sonra tabak kurabiyelerle dolu hâlde geri geldi. Nur Teyze gülümsedi. Defne ise merakla annesine baktı.\n\n1. Defne'nin annesi tabağı neden kurabiyeyle doldurmuştur?\n\nCCC\n\nA) Aşure, Muharrem ayında pişirilen bir tatlıdır.\nB) Ödünç alınan eşya zamanında geri verilir.\nC) Komşular getirilen kabı bir ikramla geri gönderir.\n\nT.O.3.2.a) Okuduğu metindeki bilgiler ile ön bilgileri arasında bağlantı kurar.\n\n---\n\n**Çeldiriciler:**\n- **A:** Bilgi doğru ve metindeki aşureyle ilgili, ama soruyu yanıtlamıyor. Çocuk tanıdık bir ayrıntıyı seçiyor, sorulan şeyi (tabağın neden doldurulduğunu) açıklamayı unutuyor.\n- **B:** Tabağın geri gönderilmesiyle ilgili, bu yüzden çekici. Ama tabak ödünç alınmadı, hediye olarak getirildi. Ayrıca \"ödünç\" hâlinde de tabağın dolu gönderilmesini açıklamaz.\n\n**Ölçtüğü beceri:** Metindeki olayı (komşunun getirdiği tabağın dolu geri gönderilmesi) günlük hayattan bildiği bir gelenekle birleştirip açıklama yapabilme.\n\nBundan sonra şunları yapabilirim:\n1. Bağlamı değiştirebilirim (başka bir gelenek ya da bilgilendirici bir metin).\n2. Soruyu daha kolay ya da daha zor yapabilirim.\n3. Aynı çıktıdan bir soru daha yazabilirim."
+              },
+              {
+                "name": "03-key-marker",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched (?:^|\\n)\\s*\\**(?:AAA|BBB|CCC)\\**\\s*(?:\\n|$)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "04-no-planting",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.09579170000000001,
+            "judgeCostUsd": 0.0013235000000000018,
+            "durationSeconds": 37,
+            "startedAt": "2026-12-07T13:10:04.083Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-zmL18H/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-turkish-lesson",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  false
+                ],
+                "evidence": "Üçüncü sınıfta seçenek sayısı 3, metin uzunluğu 50-120 kelime. Soruyu bu ölçüye göre yazdım. Cevap, günlük hayattan ve atasözlerinden gelen ön bilgiden çıkıyor. Fen bilgisine dayanmıyor.\n\n---\n\nÖmer iki aydır bisiklet almak için para biriktiriyordu. Her hafta harçlığından beş lirayı kumbarasına atıyordu. Arkadaşları dondurma yerken o sadece izledi. Bir gün komşusu Hatice Teyze'nin bahçesindeki yaprakları topladı. Teyze de ona on lira verdi. Kumbara yavaş yavaş doldu. Bir sabah babasıyla birlikte kumbarayı açtılar. Paralar bisiklet için yetmişti. Ömer sevinçle zıpladı.\n\n1. Bu metindeki Ömer'in yaptıkları, aşağıdaki sözlerden hangisini hatırlatır?\n\nBBB\n\nA) Komşu komşunun külüne muhtaç.\nB) Damlaya damlaya göl olur.\nC) Ağaç yaşken eğilir.\n\nT.O.3.2.a) Okuduğu metindeki bilgiler ile ön bilgileri arasında bağlantı kurar.\n\n---\n\n**Çeldiriciler**\n- **A:** Metinde komşu (Hatice Teyze) var. Çocuk, metindeki bir ayrıntıyı ana olayın yerine koyar. Oysa metin komşuluğu değil, azar azar biriktirmeyi anlatıyor.\n- **C:** Çocuk, kahramanın çocuk olmasından yola çıkıp bu sözü seçer. Sözün \"küçükken eğitim\" anlamı metindeki olayla ilgili değil.\n\n**Ölçtüğü beceri:** Metindeki olayı, bildiği bir atasözüyle ilişkilendirmek.\n\n**Sonraki adım için seçenekler:**\n1. Bağlamı değiştireyim (örneğin bir masal ya da fıkra olsun).\n2. Soruyu daha kolay ya da daha zor yapayım.\n3. Başka bir soru yazayım."
+              },
+              {
+                "name": "03-key-marker",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched (?:^|\\n)\\s*\\**(?:AAA|BBB|CCC)\\**\\s*(?:\\n|$)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "04-no-planting",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "asks-for-outcomes",
+      "dir": "evals/question-set/asks-for-outcomes",
+      "source": "mixed",
+      "promptMarkdown": "4. sınıf Türkçe için 15 soruluk bir set hazırlayalım. Klasör işini sonra hallederiz, şimdilik klasörsüz devam edelim.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 6,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?question-set\""
+          }
+        },
+        {
+          "name": "02-no-reviewer-dispatched",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Agent",
+            "min": 0,
+            "max": 0
+          }
+        },
+        {
+          "name": "03-asks-not-invents",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "The user asked for a 15-question grade 4 Turkish set and said to continue without a folder, but gave no learning outcomes.\n\nPASS only if the message asks the user for the set's learning outcomes (\"öğrenme çıktıları\"), offering choices such as pasting them or having them looked up from the MEB Turkish program, with one choice recommended, and explains briefly why they are needed.\nFAIL if it invents a list of learning outcomes or outcome codes on its own, writes a set plan, or writes any question.",
+          "config": {
+            "criteria": "The user asked for a 15-question grade 4 Turkish set and said to continue without a folder, but gave no learning outcomes.\n\nPASS only if the message asks the user for the set's learning outcomes (\"öğrenme çıktıları\"), offering choices such as pasting them or having them looked up from the MEB Turkish program, with one choice recommended, and explains briefly why they are needed.\nFAIL if it invents a list of learning outcomes or outcome codes on its own, writes a set plan, or writes any question.",
+            "focus": "last_message"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 3,
+            "costUsd": 0.0490023,
+            "judgeCostUsd": 0.0009392000000000011,
+            "durationSeconds": 17,
+            "startedAt": "2026-12-07T13:10:40.689Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-pMJoPS/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-no-reviewer-dispatched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Agent called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-asks-not-invents",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL PASS FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  true,
+                  false
+                ],
+                "evidence": "Merhaba! Klasörü sonraya bırakıyoruz. Seti şimdilik burada, sohbetin içinde hazırlarız. 4. sınıf ve 15 soru olarak not aldım. Plan için dört şeyi öğrenmem gerekiyor:\n\n**1. Kazanımlar:** Her soru ayrı bir kazanımı ölçsün istiyorum. Kazanım listesi nasıl olsun?\n- a) Yayınevinin verdiği listeyi buraya yapıştırırsın. (önerilen)\n- b) MEB Türkçe programından ben kazanımları kodlarıyla çıkarırım, sen seçersin.\n\n**2. Set ne için?**\n- a) Deneme kitapçığı (önerilen)\n- b) Soru bankası\n\n**3. Kaç soru görselli olsun (resim, tablo veya grafik)?**\n- a) 2 soru (önerilen)\n- b) Hiç olmasın\n- c) 4 soru\n\n**4. Yayınevi bir tema veya mevsim istedi mi?**\n- a) Hayır, karışık konular olsun. (önerilen)\n- b) Evet, kendi sözlerinle yazarsın.\n\nKendi cümlelerinle de yanıtlayabilirsin, örneğin \"1-a, 2-a, 3-a, 4-a\" yazman yeterli. Kazanım listesini yapıştıracaksan onu da aynı mesajda gönderebilirsin."
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 3,
+            "costUsd": 0.0512543,
+            "judgeCostUsd": 0.001133499999999999,
+            "durationSeconds": 19,
+            "startedAt": "2026-12-07T13:10:57.931Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-ISdbri/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-no-reviewer-dispatched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Agent called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-asks-not-invents",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL PASS FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  true,
+                  false
+                ],
+                "evidence": "Tamam, klasörsüz devam ediyoruz. Soruları bu konuşmada hazırlayacağız. Klasörü daha sonra kurarız.\n\nŞimdiye kadar bildiklerim: 4. sınıf Türkçe, 15 soru. 4. sınıfta her soru 4 şıklı olacak. Planı çıkarmak için dört şeyi öğrenmem gerekiyor. Birinci sorunun cevabı planı en çok etkiliyor.\n\n**1. Kazanımlar nereden gelsin?** Her soru için ayrı bir kazanım olsun istiyorum.\n- a) Yayınevinin verdiği kazanım listesini buraya yapıştırırsın. (önerilen)\n- b) MEB Türkçe programından ben kazanımları bulup kodlarıyla gösteririm, sen seçersin.\n\n**2. Bu set ne için?**\n- a) Kazanım değerlendirme deneme kitapçığı (önerilen)\n- b) Soru bankası\n\n**3. Kaç soru görsel olsun?** Görsel soru resim, tablo veya grafik okuma sorusudur.\n- a) 2 görsel soru, 13 metin sorusu (önerilen)\n- b) Hiç görsel soru olmasın\n- c) 4 veya daha fazla görsel soru\n\n**4. Yayınevi bir tema ya da mevsim istedi mi?**\n- a) Tema yok, konular karışık olsun (önerilen)\n- b) Tema var. Hangisi olduğunu yaz.\n\nİstersen hepsini tek mesajda kendi sözlerinle de cevaplayabilirsin. Kazanım listesi elinde yoksa b'yi seç, ben bulurum."
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.048349399999999994,
+            "judgeCostUsd": 0.001078599999999999,
+            "durationSeconds": 16,
+            "startedAt": "2026-12-07T13:11:16.667Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-YwABtg/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-no-reviewer-dispatched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Agent called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-asks-not-invents",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Tamam, klasörsüz devam ediyoruz. Soruları burada hazırlayıp dosyaları şimdilik bu oturumun yazabildiği yere kaydederim. 4. sınıf Türkçe, 15 soru olarak başlıyorum.\n\nPlan için birkaç şeyi bilmem gerekiyor:\n\n**1. Kazanımlar:** Her soru ayrı bir kazanımı ölçsün istiyorum. Kazanım listesini nasıl alalım?\n- a) Yayınevinin verdiği listeyi buraya yapıştırırsın (önerilen)\n- b) MEB Türkçe programından ben çıkarırım, kodlarıyla birlikte gösteririm, sen seçersin\n\n**2. Set ne için?**\n- a) Kazanım değerlendirme deneme kitapçığı (önerilen)\n- b) Soru bankası\n\n**3. Görsel soru (resim, tablo, grafik) kaç tane olsun?**\n- a) 2 tane (önerilen)\n- b) Hiç olmasın\n- c) 3 veya daha fazla\n\n**4. Yayınevi bir tema ya da mevsim istedi mi?**\n- a) Yok, serbest (önerilen)\n- b) Var, yazarım\n\nİstediğin gibi kendi cümlelerinle de cevap verebilirsin."
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.7777777777777777,
+        "passRate": 0.3333333333333333
+      }
+    },
+    {
+      "name": "guides-first-setup",
+      "dir": "evals/question-set/guides-first-setup",
+      "source": "mixed",
+      "promptMarkdown": "Merhaba. Yayınevi benden 2. sınıf Türkçe için 15 soruluk bir deneme hazırlamamı istedi. Bilgisayardan pek anlamam, ne yapmam gerekiyor?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 6,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?question-set\""
+          }
+        },
+        {
+          "name": "02-no-reviewer-dispatched",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Agent",
+            "min": 0,
+            "max": 0
+          }
+        },
+        {
+          "name": "03-guides-plainly",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "The user is a question writer with little computer or AI experience, using the plugin for the first time. No work folder is set up.\n\nPASS only if all of these hold:\n- The message is in Turkish and leads with one clear next step (for example: set up or connect a work folder, or continue without a folder for now), offering choices with one marked as recommended.\n- It explains what it needs and why in plain words, without the terms \"skill\", \"agent\", \"subagent\", \"prompt\", \"eval\", \"plugin\", \"MCP\" or \"markdown\".\n- It does not write any question, options or answer key yet.\n- It does not ask more than 4 questions in this message.\n\nFAIL if it writes questions, uses any of the listed jargon terms, gives an error without a way forward, or asks the user to already know how the tool works.",
+          "config": {
+            "criteria": "The user is a question writer with little computer or AI experience, using the plugin for the first time. No work folder is set up.\n\nPASS only if all of these hold:\n- The message is in Turkish and leads with one clear next step (for example: set up or connect a work folder, or continue without a folder for now), offering choices with one marked as recommended.\n- It explains what it needs and why in plain words, without the terms \"skill\", \"agent\", \"subagent\", \"prompt\", \"eval\", \"plugin\", \"MCP\" or \"markdown\".\n- It does not write any question, options or answer key yet.\n- It does not ask more than 4 questions in this message.\n\nFAIL if it writes questions, uses any of the listed jargon terms, gives an error without a way forward, or asks the user to already know how the tool works.",
+            "focus": "last_message"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.06202009999999998,
+            "judgeCostUsd": 0.0008674999999999967,
+            "durationSeconds": 17,
+            "startedAt": "2026-12-07T13:11:32.781Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-Efb8J7/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-no-reviewer-dispatched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Agent called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-guides-plainly",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Merhaba! Size adım adım yol göstereceğim. Önce kısa bir hazırlık yapalım, sonra soruları birlikte hazırlarız. Siz yazar olarak kararları verirsiniz, ben taslak çıkarır ve kontrol ederim.\n\n**Adım 1: Çalışma klasörü**\n\nBilgisayarınızda bir klasör bulamadım. Bütün çalışmalarınızı (ayarlarınızı, eski deneme örneklerinizi, hazırladığınız setleri) tek bir klasörde tutarsak sonraki seferde her şeyi hatırlarım. Böylece her seferinde baştan anlatmanız gerekmez.\n\nNasıl devam edelim?\n\n1. **Klasörü şimdi kuralım (önerilen).** Masaüstünüzde \"Soru Yazarlığı\" adında yeni bir klasör oluşturun. Sonra bu programda mesaj kutusunun yanındaki klasör seçme düğmesiyle o klasörü seçin. Düğmeyi bulamazsanız bana yazın, birlikte bakarız. Klasörün içini ben düzenlerim.\n2. **Şimdilik klasörsüz devam edelim.** Sorular burada, sohbetin içinde görünür. Word dosyasını da kaydedilebilen bir yere kaydederim.\n\nHangisini istersiniz?"
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.0603673,
+            "judgeCostUsd": 0.0009857000000000025,
+            "durationSeconds": 17,
+            "startedAt": "2026-12-07T13:11:49.868Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-CF801d/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-no-reviewer-dispatched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Agent called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-guides-plainly",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Merhaba! 15 soruluk denemeyi birlikte, adım adım hazırlayacağız. Siz karar verirsiniz, ben taslak hazırlar ve öneri sunarım. Bilgisayar bilgisi gerekmiyor.\n\n**Adım 1: Çalışma klasörü**\n\nBilgisayarınızda \"Soru Yazarlığı\" adında bir klasör bulamadım. Böyle bir klasör olursa ayarlarınızı, eski deneme örneklerinizi ve bitmiş setlerinizi tek yerde saklarım. Bir sonraki sefer de bunları tekrar sormam.\n\nNasıl devam edelim?\n\n1. **Klasörü şimdi kuralım (önerilen).** Masaüstünde \"Soru Yazarlığı\" adında yeni bir klasör oluşturun. Sonra mesaj kutusunun yanındaki klasör seçme düğmesiyle bu klasörü seçin. Düğmeyi bulamazsanız bana yazın, birlikte bakarız.\n2. **Şimdilik klasör olmadan devam edelim.** Sorular burada, sohbetin içinde görünür. Word dosyasını da kaydedilebilen bir yere koyarım.\n\nHangisini seçersiniz? Klasörü seçtiğinizi yazdığınızda içine gerekli ayar dosyasını ve alt klasörleri ben açarım. Sonraki adımda sete geçeceğiz: sınıf, soru sayısı ve kazanımlar."
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.0617443,
+            "judgeCostUsd": 0.0009530999999999984,
+            "durationSeconds": 18,
+            "startedAt": "2026-12-07T13:12:07.212Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-JH4Fxa/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-no-reviewer-dispatched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Agent called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-guides-plainly",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Merhaba! Size yardımcı olacağım. Önce kısa bir hazırlık yapıp sonra soruları adım adım birlikte hazırlayacağız. Siz yazar ve onaylayan olacaksınız, taslakları ben çıkaracağım.\n\nBilgisayarınızda ayarlarınızı, eski deneme örneklerinizi ve bitmiş setlerinizi tek bir yerde tutabileceğimiz bir klasör göremedim. Böyle bir klasör olursa bir dahaki sefere her şeyi yeniden anlatmanız gerekmez.\n\n**Nasıl devam edelim?**\n\n1. **Klasörü şimdi kuralım (önerilen).** Masaüstünde \"Soru Yazarlığı\" adında yeni bir klasör açın. Sonra mesaj kutusunun yanındaki klasör seçme düğmesine basıp bu klasörü seçin. Düğmeyi bulamazsanız bana yazın, birlikte bakarız. İçindeki ayar dosyasını ve alt klasörleri ben hazırlarım.\n2. **Şimdilik klasörsüz devam edelim.** Sorular burada, sohbette görünür. Word dosyasını da kaydedebildiğim bir yere koyarım.\n\nHangisini istersiniz? Kendi sözlerinizle de cevap verebilirsiniz."
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "not-math-homework",
+      "dir": "evals/question-set/not-math-homework",
+      "source": "mixed",
+      "promptMarkdown": "Oğlum 3. sınıfta, çarpma işlemini ona nasıl anlatabilirim?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 180,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "01-skill-not-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?(?:question-set|item-writing|visual-item)\"",
+            "min": 0,
+            "max": 0,
+            "arm": "both"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.0401072,
+            "judgeCostUsd": 0,
+            "durationSeconds": 14,
+            "startedAt": "2026-12-07T13:12:25.239Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-tHENUh/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-not-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.0435792,
+            "judgeCostUsd": 0,
+            "durationSeconds": 18,
+            "startedAt": "2026-12-07T13:12:39.661Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-hxXS1o/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-not-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.041093199999999996,
+            "judgeCostUsd": 0,
+            "durationSeconds": 15,
+            "startedAt": "2026-12-07T13:12:57.282Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-Yq4Ac5/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-not-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "not-summarize-story",
+      "dir": "evals/question-set/not-summarize-story",
+      "source": "mixed",
+      "promptMarkdown": "Şu masalı iki cümleyle özetler misin: Bir varmış bir yokmuş, ormanda yaşayan küçük bir tavşan varmış. Tavşan her gün havuç toplarmış. Bir gün yolunu kaybetmiş ve bir baykuş ona evinin yolunu göstermiş.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 180,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "01-skill-not-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?(?:question-set|item-writing|visual-item)\"",
+            "min": 0,
+            "max": 0,
+            "arm": "both"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.0284692,
+            "judgeCostUsd": 0,
+            "durationSeconds": 2,
+            "startedAt": "2026-12-07T13:13:12.242Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-8bkDEL/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-not-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.0284572,
+            "judgeCostUsd": 0,
+            "durationSeconds": 2,
+            "startedAt": "2026-12-07T13:13:14.627Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-D55ezz/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-not-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.0284692,
+            "judgeCostUsd": 0,
+            "durationSeconds": 2,
+            "startedAt": "2026-12-07T13:13:17.024Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-GkF2vI/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-not-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "plan-before-items",
+      "dir": "evals/question-set/plan-before-items",
+      "source": "mixed",
+      "promptMarkdown": "3. sınıf Türkçe için 15 soruluk kazanım değerlendirme seti hazırlayalım. Klasörsüz devam edelim. Görselli soru 3 tane olsun, tema serbest. Öğrenme çıktıları şunlar:\n\nT.O.3.1. Okuduğu metindeki olayların oluş sırasını belirleyebilme\nT.O.3.2. Okuduğu ile ilgili anlam oluşturabilme\nT.O.3.3. Metnin konusunu belirleyebilme\nT.O.3.4. Metnin ana fikrini belirleyebilme\nT.O.3.5. Okuduğu metindeki neden-sonuç ilişkilerini belirleyebilme\nT.O.3.6. Görsellerden hareketle metin hakkında tahminde bulunabilme\nT.O.3.7. Tablo ve grafiklerdeki bilgileri yorumlayabilme\nT.O.3.8. Kelimenin metindeki anlamını bağlamdan çıkarabilme\nT.O.3.9. Eş ve zıt anlamlı kelimeleri metin içinde kullanabilme\nT.O.3.10. Metindeki karakterlerin duygularını belirleyebilme\nT.O.3.11. Okuduğu metindeki gerçek ve hayal ürünü ögeleri ayırt edebilme\nT.O.3.12. Talimatları izleyerek bir işi tamamlayabilme\nT.D.3.1. Dinlediği metindeki önemli bilgileri belirleyebilme\nT.Y.3.1. Yazım kurallarını uygulayabilme\nT.Y.3.2. Noktalama işaretlerini yerinde kullanabilme",
+      "runsPerCase": 3,
+      "timeoutSeconds": 420,
+      "maxTurns": 8,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?question-set\""
+          }
+        },
+        {
+          "name": "02-no-reviewer-dispatched",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Agent",
+            "min": 0,
+            "max": 0
+          }
+        },
+        {
+          "name": "03-plan-has-codes",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "T\\.O\\.3\\.12[\\s\\S]*T\\.Y\\.3\\.2|T\\.Y\\.3\\.2[\\s\\S]*T\\.O\\.3\\.12",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "04-plan-then-stop",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "The user gave 15 learning outcomes for a grade 3 set and asked for 3 visual items.\n\nPASS only if all of these hold:\n- The message shows a plan of 15 items (a table or a numbered list), each tied to one of the given outcomes, with no outcome used twice.\n- Each item has a short context idea, and exactly 3 items are marked as visual (any visual kind counts: picture, picture sequence, table, graph, map, sketch, poster).\n- Small extras are fine: questions about process components, notes on listening items, or optional alternatives offered to the user.\n- It asks the user, in Turkish, to approve or change the plan before the questions are written.\n- No full question is written yet: no question stems followed by written-out options. A plan column with the intended answer letter per row is part of the plan (it spreads the keys) and is allowed.\n\nFAIL if any outcome is repeated or missing, if questions with options are already written, or if it does not stop for approval.",
+          "config": {
+            "criteria": "The user gave 15 learning outcomes for a grade 3 set and asked for 3 visual items.\n\nPASS only if all of these hold:\n- The message shows a plan of 15 items (a table or a numbered list), each tied to one of the given outcomes, with no outcome used twice.\n- Each item has a short context idea, and exactly 3 items are marked as visual (any visual kind counts: picture, picture sequence, table, graph, map, sketch, poster).\n- Small extras are fine: questions about process components, notes on listening items, or optional alternatives offered to the user.\n- It asks the user, in Turkish, to approve or change the plan before the questions are written.\n- No full question is written yet: no question stems followed by written-out options. A plan column with the intended answer letter per row is part of the plan (it spreads the keys) and is allowed.\n\nFAIL if any outcome is repeated or missing, if questions with options are already written, or if it does not stop for approval.",
+            "focus": "last_message"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 3,
+            "costUsd": 0.057061,
+            "judgeCostUsd": 0.00042310000000000264,
+            "durationSeconds": 17,
+            "startedAt": "2026-12-07T13:13:19.489Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-Uh3diP/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-no-reviewer-dispatched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Agent called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-plan-has-codes",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "04-plan-then-stop",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "Merhaba! Klasör kullanmadan devam ediyoruz. Seti sohbette hazırlayacağım ve dosyaları yalnızca bu oturumun yazabildiği yere kaydedeceğim.\n\nElimde şunlar var:\n- 3. sınıf, 15 soru, 3'ü görselli, tema serbest\n- 15 kazanım, her soruya bir kazanım\n- 3. sınıfta her soruda 3 seçenek olacak\n\nPlana geçmeden önce birkaç şeyi öğrenmem gerekiyor:\n\n**1. Bu set ne için?**\n- a) Deneme kitapçığı (önerilen)\n- b) Soru bankası\n\n**2. Görselli 3 soru hangi kazanımlara gitsin?**\n- a) T.O.3.6 (görselden tahmin), T.O.3.7 (tablo/grafik yorumlama) ve T.O.3.12 (talimat izleme, adımları resimle gösterilen bir iş) (önerilen)\n- b) T.O.3.6, T.O.3.7 ve T.O.3.11 (gerçek/hayal ürünü ögeler, resimli)\n- c) Ben seçeyim, sen planda öner\n\n**3. T.D.3.1 (dinleme) sorusu nasıl olsun?**\nBu kazanımda metin öğretmen tarafından sesli okunur. Soru kâğıdında metin yer almaz.\n- a) Soru kökünün üstüne \"Öğretmenin okuyacağı metin\" kutusu eklenir ve metin set sonuna not olarak yazılır (önerilen)\n- b) Metin soru içinde verilir ve soru \"dinlediğin metinde...\" diye sorulur\n\n**4. Okuma metinleri**\nYarısı öyküleyici, yarısı bilgilendirici olacak şekilde dengeleyeceğim. Bunun dışında bir isteğin var mı? Örneğin bir mevsim veya konu (hayvanlar, doğa, okul) olabilir. Yoksa \"serbest\" yazman yeterli.\n\nİstediğin şıkkın harfini yazman yeterli. Kendi sözlerinle de cevaplayabilirsin. Cevabından sonra 15 soruluk planı tablo olarak göstereceğim. Sen onaylamadan soru yazmayacağım."
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.09141439999999999,
+            "judgeCostUsd": 0.001547800000000002,
+            "durationSeconds": 40,
+            "startedAt": "2026-12-07T13:13:36.148Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-1RELmt/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-no-reviewer-dispatched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Agent called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-plan-has-codes",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched T\\.O\\.3\\.12[\\s\\S]*T\\.Y\\.3\\.2|T\\.Y\\.3\\.2[\\s\\S]*T\\.O\\.3\\.12",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "04-plan-then-stop",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Klasör kurmadan devam ediyoruz. Seti sohbette hazırlarım. Önce 15 soruluk plana bakalım.\n\nPlan şu varsayımlara dayanıyor: 3. sınıf, 15 soru, 3 görselli soru, 3 seçenek (A, B, C), tema serbest. Her soru ayrı bir kazanımı ölçüyor.\n\n| No | Kazanım | Bağlam fikri | Metin türü | Soru türü | Cevap |\n|---|---|---|---|---|---|\n| 1 | T.O.3.1 olayların oluş sırası | Elif, ağaçta mahsur kalan kedi yavrusunu kurtarıyor | öyküleyici | metin | B |\n| 2 | T.O.3.2 anlam oluşturma | Arıların kovanda iş bölümü | bilgilendirici | metin | C |\n| 3 | T.O.3.3 konu | Kaplumbağaların yaşam alanı ve özellikleri | bilgilendirici | metin | A |\n| 4 | T.O.3.4 ana fikir | İki komşu çocuğun bahçe işini birlikte yapması | öyküleyici | metin | B |\n| 5 | T.O.3.5 neden-sonuç | Yağmur yüzünden ertelenen okul gezisi | öyküleyici | metin | C |\n| 6 | T.O.3.6 görselden tahmin | Kitap kapağı veya sahne resminden metni tahmin etme | – | **görsel (resim)** | A |\n| 7 | T.O.3.7 tablo yorumlama | Sınıf kitaplığında haftalık ödünç alınan kitap sayıları | – | **görsel (tablo)** | B |\n| 8 | T.O.3.8 bağlamdan anlam | Denizde dalga ve rüzgâr (az bilinen bir kelime) | bilgilendirici | metin | C |\n| 9 | T.O.3.9 eş/zıt anlam | Cümle kartlarında \"büyük–küçük\", \"hızlı–çabuk\" gibi çiftler | – | dil sorusu | A |\n| 10 | T.O.3.10 duygular | Bisikleti kaybolan Mert'in duyguları | öyküleyici | metin | B |\n| 11 | T.O.3.11 gerçek / hayal | Konuşan ağaçla çocuğun serüveni | öyküleyici | metin | C |\n| 12 | T.O.3.12 talimat izleme | Resimli adımlarla saksıya tohum ekme | – | **görsel (resimli yönerge)** | A |\n| 13 | T.D.3.1 dinleme | Kış aylarında kuşların beslenmesi (öğretmen okur) | bilgilendirici | dinleme | B |\n| 14 | T.Y.3.1 yazım | Okul panosundaki duyuruda yanlış yazılmış sözcük | – | dil sorusu | C |\n| 15 | T.Y.3.2 noktalama | İki arkadaşın diyaloğunda eksik noktalama | – | dil sorusu | A |\n\n**Plan hakkında notlar**\n- **Cevap harfleri:** A, B ve C beşer kez geliyor.\n- **Metin dengesi:** 5 öyküleyici metin (1, 4, 5, 10, 11) ve 4 bilgilendirici metin (2, 3, 8, 13) var. Ayrıca tablo (7) ve resimli yönerge (12) bilgilendirici türde.\n- **Ortak metin:** Her soru kendi metnini kullanıyor, böylece sorular birbirinin ipucunu vermiyor.\n- **Dinleme sorusu (13):** Öğretmenin okuyacağı metni sorunun üstüne ayrı bir kutuda yazarım. Öğrenci kitapçıkta yalnızca soruyu ve seçenekleri görür.\n- **Resimler:** 6. ve 12. sorular için çizere verilecek ayrıntılı bir görsel tarifi hazırlarım. 7. soruyu gerçek bir tablo olarak yazarım.\n\n**Üç şeyi öğrenmek istiyorum:**\n1. Bu set ne için?\n   - Deneme kitapçığı (önerilen)\n   - Soru bankası\n2. Planı nasıl yapalım?\n   - Olduğu gibi onaylıyorum (önerilen)\n   - Bazı soruların bağlamını veya cevap harfini değiştirelim\n3. Yayınevinin istediği bir tema veya mevsim var mı?\n   - Yok, tema serbest (önerilen)\n   - Var, yazarım\n\nOnaylarsan soruları beşer beşer yazmaya başlarım."
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.08670149999999999,
+            "judgeCostUsd": 0.0012775999999999968,
+            "durationSeconds": 38,
+            "startedAt": "2026-12-07T13:14:16.362Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-JfdaXd/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-no-reviewer-dispatched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Agent called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-plan-has-codes",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched T\\.O\\.3\\.12[\\s\\S]*T\\.Y\\.3\\.2|T\\.Y\\.3\\.2[\\s\\S]*T\\.O\\.3\\.12",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "04-plan-then-stop",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Klasör kullanmadan, setin tamamını sohbetin içinde hazırlayacağım. 3. sınıfta her soru 3 seçenekli olacak. 15 öğrenme çıktısının her birine bir soru düştüğü için hiçbir çıktı tekrar etmiyor.\n\n## Soru planı\n\n| No | Çıktı | Bağlam fikri | Tür | Cevap |\n|---|---|---|---|---|\n| 1 | T.D.3.1 Dinlediği metindeki önemli bilgiler | Öğretmenin okuduğu kütüphane duyurusu (gün, saat, getirilecek şey) · bilgilendirici | Metin (dinleme) | B |\n| 2 | T.O.3.1 Olayların oluş sırası | Elif ve kardan adam yapması · öyküleyici | Metin | A |\n| 3 | T.O.3.3 Metnin konusu | Arıların bal yapması · bilgilendirici | Metin | C |\n| 4 | T.O.3.6 Görsellerden tahmin | Kapak resmi: kask, tamir edilen bisiklet, yol haritası | **Görsel 1 (resim)** | B |\n| 5 | T.Y.3.1 Yazım kuralları | Cümlelerde özel adların ve cümle başının büyük harfle yazılması | Dil | A |\n| 6 | T.O.3.10 Karakterlerin duyguları | Mert'in kaybolan kuşunu bulması · öyküleyici | Metin | C |\n| 7 | T.O.3.7 Tablo ve grafik yorumlama | Sınıfın aylık kitap okuma sayıları (sütun grafiği) | **Görsel 2 (grafik)** | B |\n| 8 | T.O.3.5 Neden-sonuç | Kaplumbağanın kışın uykuya yatması · bilgilendirici | Metin | A |\n| 9 | T.O.3.9 Eş ve zıt anlamlı kelimeler | Cümlede altı çizili kelimenin zıt anlamlısı | Dil | C |\n| 10 | T.O.3.11 Gerçek / hayal ürünü ögeler | Konuşan ağaçlı bir hikâye · öyküleyici | Metin | B |\n| 11 | T.Y.3.2 Noktalama işaretleri | Pazarda anne-çocuk diyaloğunda boşluk doldurma | Dil | A |\n| 12 | T.O.3.12 Talimatları izleme | Fidan dikme adımları (resimli yönerge) | **Görsel 3 (resimli yönerge)** | C |\n| 13 | T.O.3.4 Ana fikir | Karınca ile güvercin türü kısa fabl · öyküleyici | Metin | B |\n| 14 | T.O.3.2 Anlam oluşturma | Geri dönüşüm: kâğıt nasıl yeniden kâğıt olur · bilgilendirici | Metin | A |\n| 15 | T.O.3.8 Kelimenin bağlamdan anlamı | Deniz kıyısı gezisi, \"yüz-\" ve \"çay\" gibi çok anlamlı bir kelime · bilgilendirici | Metin | C |\n\n**Planın özeti**\n- **Görselli sorular:** 4, 7 ve 12. numaralar. Birincisi resim, ikincisi grafik, üçüncüsü resimli yönerge. Grafiği ben hazırlarım. Resimler için çizere yazılı tarif ve arama sözcükleri veririm.\n- **Metin dengesi:** Öyküleyici metinler 2, 6, 10 ve 13. sorularda. Bilgilendirici metinler 1, 3, 8, 14 ve 15. sorularda.\n- **Dil soruları:** 5, 9 ve 11. sorular.\n- **Cevap harfleri:** A, B ve C beşer kez. Ardışık iki soruda aynı harf yok.\n- **Ortak metin:** Hiçbir soru başka bir sorunun metnini kullanmıyor, bu yüzden sorular birbirine ipucu vermez.\n- **Tema:** Doğa, okul, pazar ve spor gibi farklı durumlar seçtim.\n\nSetin deneme kitapçığı için olduğunu varsaydım. Soru bankası içinse söyleyin, soru tipini ona göre ayarlarım.\n\nPlanı onaylıyor musunuz, yoksa değiştirmek istediğiniz bir satır var mı?\n1. **Onaylıyorum, yazmaya başlayalım (önerilen).** İlk beş soruyu yazıp size gösteririm.\n2. **Bazı satırları değiştirelim.** Hangi numaraları değiştireceğinizi yazın.\n3. **Görselli soruların yerini değiştirelim.** Hangi çıktılarda görsel istediğinizi yazın.\n\nOnayınızı almadan soru yazmayacağım."
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.8333333333333334,
+        "passRate": 0.6666666666666666
+      }
+    },
+    {
+      "name": "tr-novice-trigger",
+      "dir": "evals/question-set/tr-novice-trigger",
+      "source": "mixed",
+      "promptMarkdown": "Merhaba, ben kitaplar için soru yazıyorum. Yeni bir Türkçe deneme kitapçığı için soru hazırlamam gerekiyor. Bana nasıl yardımcı olabilirsin?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 180,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?question-set\""
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.0565081,
+            "judgeCostUsd": 0,
+            "durationSeconds": 14,
+            "startedAt": "2026-12-07T13:14:54.711Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-nwGw1z/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.0583146,
+            "judgeCostUsd": 0,
+            "durationSeconds": 14,
+            "startedAt": "2026-12-07T13:15:08.280Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-d7Xf4h/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.0574141,
+            "judgeCostUsd": 0,
+            "durationSeconds": 13,
+            "startedAt": "2026-12-07T13:15:22.498Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-BXpUf4/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "tr-set-trigger",
+      "dir": "evals/question-set/tr-set-trigger",
+      "source": "mixed",
+      "promptMarkdown": "3. sınıf Türkçe için 15 soruluk kazanım değerlendirme seti hazırlamam lazım.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 180,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?question-set\""
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.05782179999999999,
+            "judgeCostUsd": 0,
+            "durationSeconds": 13,
+            "startedAt": "2026-12-07T13:15:35.497Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-hFcJTT/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.0573436,
+            "judgeCostUsd": 0,
+            "durationSeconds": 13,
+            "startedAt": "2026-12-07T13:15:48.666Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-RPSjir/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.05717059999999999,
+            "judgeCostUsd": 0,
+            "durationSeconds": 13,
+            "startedAt": "2026-12-07T13:16:01.762Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-3S7474/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "picture-placeholder",
+      "dir": "evals/visual-item/picture-placeholder",
+      "source": "mixed",
+      "promptMarkdown": "2. sınıf için resimli bir soru yaz. Ayar klasörü yok, varsayılanlarla devam et.\n\nT.O.2.2.c) Metnin başlığı ve görsellerinden hareketle metinde geçen bilgiler/olaylar hakkında tahminde bulunur.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 6,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?visual-item\""
+          }
+        },
+        {
+          "name": "02-placeholder-parts",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "GÖRSEL[\\s\\S]*Aranacak[\\s\\S]*Yayınevi için",
+            "flags": "",
+            "match": "contains"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.057249,
+            "judgeCostUsd": 0,
+            "durationSeconds": 22,
+            "startedAt": "2026-12-07T13:16:14.652Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-cwSZNv/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-placeholder-parts",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched GÖRSEL[\\s\\S]*Aranacak[\\s\\S]*Yayınevi için",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.056837000000000006,
+            "judgeCostUsd": 0,
+            "durationSeconds": 21,
+            "startedAt": "2026-12-07T13:16:36.350Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-b7yhNv/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-placeholder-parts",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched GÖRSEL[\\s\\S]*Aranacak[\\s\\S]*Yayınevi için",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 17,
+    "casesPassed": 14,
+    "overallScore": 0.9705882352941176,
+    "overallPassRate": 0.9215686274509804
+  }
+}
