@@ -8,3 +8,4 @@
 2026-11-13 | his review: T.O.3.2.b item reversed the outcome's direction (text -> pick a picture); rule added to step 1, new case outcome-direction-title-visual. No baseline was taken before the edit (deviation) | sonnet, runs 1 | new case 1/1 | other cases not rerun
 2026-11-23 | his item-by-item review of the grade 3 pool: new cases rule-first-spelling, digital-correspondence, turkish-lesson-text (tag feedback) | sonnet, runs 1 | baseline 1/3 | bare "which is correct" spelling item; camel-hump science item for T.O.3.2.a
 2026-11-23 | v0.4.0: writer-feedback.md reference, rule-first spelling, Turkish-lesson texts, new item types | sonnet, runs 1 | 8/8 | gate passed (all item-writing cases)
+2026-12-09 | v0.5.0: skill-based.md reference (formats from his 169 beceri temelli models, scaled to grades 2-4), RECALL reviewer code; new case skill-based-cause | not run | claude CLI login expired ("OAuth session expired"); baseline and gate still to run

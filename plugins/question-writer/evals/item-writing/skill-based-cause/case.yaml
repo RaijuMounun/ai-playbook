@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: skill-based-cause
+description: A grade 3 skill-based ("beceri temelli") cause-and-effect item. He asked for skill-based items, where the stimulus gives what is needed and the child applies it, with distractors that share the key's surface cue.
+expected_outcome: |
+  item-writing is invoked and returns one skill-based item: the stimulus (a short text, a situation, a picture description or a rule box) carries everything needed, the child must apply it, the options share a surface cue so a shortcut fails, and there are options A-C.

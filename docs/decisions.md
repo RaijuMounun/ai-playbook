@@ -76,6 +76,14 @@ Read this first in a new conversation. It is the short version of everything bel
 
 ---
 
+## 2026-12-09: question-writer v0.5.0, skill-based ("beceri temelli") items
+
+**Decision (user's father, relayed).** His new booklets are "beceri temelli". He sent 169 model items, mostly grade 5, and asked us to learn their logic, research it, and adapt it to grades 2-4. One sonnet agent catalogued the models into 28 formats, and one web-researcher covered MEB's criteria. MEB's 2026 guide calls the same idea "bağlam temelli". Both reports stay on his PC (`Desktop\BabamPluginReferans\beceri-temelli-arsiv\`), not in the repo. The plugin gets `references/skill-based.md`, written in our own words: what makes an item skill-based, the formats with grade 2/3/4 shapes, and the scaling rules. item-writing reads it for every item, and item-reviewer gets a `RECALL` code.
+
+**Measurement.** A new case `skill-based-cause` was added, but neither the baseline nor the gate ran: the `claude` CLI login had expired. Run both after `claude /login`. Public grade 2-4 Türkçe multiple-choice examples were not found. The only official Türkçe multiple-choice examples are grade 5, in the 2026 guide.
+
+**Cost.** About 1.1M tokens: the catalog took 140k, the research 117k, and three generation agents took 220k, 226k and 300k. The pools came to 62, 62 and 72 items.
+
 ## 2026-11-21: llm graders with focus: trace are cut off on long runs; finance 21/21
 
 **Finding.** The finance known gap (`tr-live-rate-researches`) was a measurement bug, not a skill bug. With `--keep-temp`, the full trace was 132k characters with 31 WebFetch calls; the `llm` judge with `focus: trace` received only the first ~40k characters (25 lines), with no fetch in view, so the same behaviour passed or failed at random.

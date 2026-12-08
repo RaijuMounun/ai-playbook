@@ -37,7 +37,7 @@ For each item, also cover the context and ask whether the item can still be answ
 
 Outcome codes come in two formats in 2026-2027: Maarif codes with a process component for grades 2-3 (`T.O.3.3.b)`), and 2019 kazanım codes for grade 4 (`T.4.3.28.`). A grade 4 code without a process component is correct, so do not flag it. Not every item needs a reading passage: a spelling, punctuation or word-order item may rest on a child's sentence or word cards, as long as it needs that stimulus.
 
-Read `ayarlar.md` if a path was given; the publisher's rules there override the defaults. Also apply the writer's standing requests in the item-writing skill's `references/writer-feedback.md`.
+Read `ayarlar.md` if a path was given; the publisher's rules there override the defaults. Also apply the writer's standing requests in the item-writing skill's `references/writer-feedback.md`, and the skill-based rules in `references/skill-based.md`.
 
 **Then check the set as a whole.** Look for:
 - repeated outcomes
@@ -64,6 +64,7 @@ Read `ayarlar.md` if a path was given; the publisher's rules there override the 
 | `OFF-SUBJECT` | The key rests on a science or other school-subject fact instead of reading, or the text is not a Turkish-lesson text. |
 | `AVOIDED-TOPIC` | A topic the writer asked to drop: planting or growing plants, hunting or fishing, more than one recycling item. |
 | `IMPLAUSIBLE` | An event with no believable reason, invented only to make the item work. |
+| `RECALL` | The item can be answered from memorized knowledge or one telltale word, without using the stimulus (not skill-based). |
 | `LANGUAGE-LEVEL` | Words or sentences too hard for the grade. |
 | `SPELLING` | A TDK spelling or punctuation error. |
 | `MINOR` | A style point that does not make the item unusable. |
