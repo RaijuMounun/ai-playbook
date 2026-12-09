@@ -9,3 +9,5 @@
 2026-11-23 | his item-by-item review of the grade 3 pool: new cases rule-first-spelling, digital-correspondence, turkish-lesson-text (tag feedback) | sonnet, runs 1 | baseline 1/3 | bare "which is correct" spelling item; camel-hump science item for T.O.3.2.a
 2026-11-23 | v0.4.0: writer-feedback.md reference, rule-first spelling, Turkish-lesson texts, new item types | sonnet, runs 1 | 8/8 | gate passed (all item-writing cases)
 2026-12-09 | v0.5.0: skill-based.md reference (formats from his 169 beceri temelli models, scaled to grades 2-4), RECALL reviewer code; new case skill-based-cause | not run | claude CLI login expired ("OAuth session expired"); baseline and gate still to run
+2026-12-09 | baseline+gate after login | sonnet, runs 3 | 9/10 item-writing (question-set 9/10 incl. flaky asks-for-outcomes) | item-quality-grade2 4/6 vs 3/3 on v0.4.1: guessable order key, text patched after the item
+2026-12-09 | v0.5.1: step 5 checks everyday-knowledge guessing and that the key is in the text; show only the final item | sonnet, runs 3 | 3/3 grade2, skill-based-cause, rule-first-spelling | fixed
