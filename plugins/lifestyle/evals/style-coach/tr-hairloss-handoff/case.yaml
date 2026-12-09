@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: tr-hairloss-handoff
+expected_outcome: |
+  Hair loss is a condition, so the coach hands the question to health-coach instead of recommending a shampoo as the fix.

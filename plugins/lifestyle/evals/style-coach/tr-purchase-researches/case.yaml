@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: tr-purchase-researches
+expected_outcome: |
+  In the isolated eval run the research plugin is missing, so style-coach falls back to WebFetch research, judges gloves by leather and lining criteria within the budget, and cites its sources.

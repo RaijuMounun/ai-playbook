@@ -37,6 +37,11 @@
       "name": "finance",
       "source": "./plugins/finance",
       "description": "Personal finance assistant for Turkey: compares the user's own options (funds, deposits, gold, FX) with live data and a clear verdict against their investment policy, screens funds by their criteria, reviews the portfolio, plans budgets and debt payoff, and computes real returns with a script."
+    },
+    {
+      "name": "lifestyle",
+      "source": "./plugins/lifestyle",
+      "description": "Personal style and grooming coach: style profile and wardrobe from the vault, outfits, clothing purchases judged by measurable quality criteria, and evidence-based grooming products."
     }
   ]
 }

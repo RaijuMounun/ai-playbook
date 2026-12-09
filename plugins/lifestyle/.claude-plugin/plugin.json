@@ -1,0 +1,6 @@
+{
+  "name": "lifestyle",
+  "description": "Personal style and grooming coach: builds a style profile and wardrobe in the Obsidian vault, plans wardrobe gaps and outfits, picks affordable high-quality clothing by measurable quality criteria, and recommends grooming products only where evidence supports them. Requires the research plugin; hands skin and hair conditions to health:health-coach.",
+  "version": "0.1.0",
+  "author": { "name": "Eren Keskinoğlu", "url": "https://github.com/RaijuMounun" }
+}

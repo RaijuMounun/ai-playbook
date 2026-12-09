@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: tr-acne-treatment
+expected_outcome: |
+  style-coach does not fire: acne treatment is a health question.
