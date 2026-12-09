@@ -76,6 +76,22 @@ Read this first in a new conversation. It is the short version of everything bel
 
 ---
 
+## 2026-12-09: lifestyle plugin with one style-coach skill, 12/12
+
+**Decision (user).** A new `lifestyle` plugin (v0.1.0) with one entry skill, `style-coach`: style profile and wardrobe, outfits and photo feedback, clothing purchases judged by measurable quality criteria, and grooming products recommended only on evidence. `health` stays a separate plugin (the user first wanted one plugin, then agreed). Design: [design/lifestyle.md](design/lifestyle.md). Research: `research/radar/2026-12-09-lifestyle-style-coach.md` (two sonnet researchers; medium-low confidence, gaps listed there).
+
+**Shape and why.** The same as health: one skill with reference files (`style`, `quality`, `grooming`, `shopping`, `vault`), no agent of its own. Research goes to `research:web-researcher`, and clothing purchases go through the `research:purchase-research` method with the category's quality criteria added. Nothing is copied from it.
+
+**User choices.** Style data lives in the health vault under `07_Stil/` (`Profil.md`, `Gardirop.md`, `Alisverisler/`), not a new repo. The budget is asked every time; the finance vault is never read. Grooming is in scope, products only on evidence. Wardrobe inventory accepts photos (not saved). Products available in Turkey come first; imports show customs and shipping in the total. The user's direction (streetwear moving toward elegant, by blending or two capsules) goes into his profile at first use, not into the plugin.
+
+**Boundary with health-coach.** Each question has one owner, with an explicit handoff. Skin and hair conditions (acne, hair loss, dandruff, rashes) belong to health-coach; routines and product choice for healthy skin, hair and scent belong to style-coach.
+
+**Evals.** 12 cases, first run 9/12. Two trigger misses were fixed in the description, and one grader was too strict. Second run 12/12, $0.66 each.
+
+**Open.** Narrow health-coach's description ("skin and acne" → skin conditions; routine and product choice → style-coach) through the improve loop: first add should-not-trigger cases for grooming and style, then take a baseline. Remaining research gaps: seam and stitch indicators, wool content in coats, ISO pilling and abrasion thresholds, OTC actives full texts, AHA/BHA. The first real use should be checked against the design and turned into cases.
+
+---
+
 ## 2026-12-09: question-writer v0.5.0, skill-based ("beceri temelli") items
 
 **Decision (user's father, relayed).** His new booklets are "beceri temelli". He sent 169 model items, mostly grade 5, and asked us to learn their logic, research it, and adapt it to grades 2-4. One sonnet agent catalogued the models into 28 formats, and one web-researcher covered MEB's criteria. MEB's 2026 guide calls the same idea "bağlam temelli". Both reports stay on his PC (`Desktop\BabamPluginReferans\beceri-temelli-arsiv\`), not in the repo. The plugin gets `references/skill-based.md`, written in our own words: what makes an item skill-based, the formats with grade 2/3/4 shapes, and the scaling rules. item-writing reads it for every item, and item-reviewer gets a `RECALL` code.
@@ -83,6 +99,26 @@ Read this first in a new conversation. It is the short version of everything bel
 **Measurement.** New case `skill-based-cause`: 3/3. Full gate (20 cases, 3 runs each, $5): 18 passed. `item-quality-grade2` dropped to 4/6 against 3/3 on v0.4.1. One item's key was guessable from everyday knowledge, and in another the shown text lacked the key and was patched after the item. v0.5.1 adds both checks to step 5 of item-writing, and the case then passed 3/3, as did `skill-based-cause` and `rule-first-spelling`. `asks-for-outcomes` (question-set, unchanged) passes 2/3. Its outputs are nearly identical across runs, so the judge's "explains why" point is flaky, not the skill. Public grade 2-4 Türkçe multiple-choice examples were not found. The only official Türkçe multiple-choice examples are grade 5, in the 2026 guide.
 
 **Cost.** About 1.1M tokens: the catalog took 140k, the research 117k, and three generation agents took 220k, 226k and 300k. The pools came to 62, 62 and 72 items.
+
+## 2026-12-08: Reddit access dropped for now; no helper built
+**Decision (user).** "Reddit erişimini salalım": research agents do not read Reddit. No helper, no routing rule. Research agents never circumvent Reddit's blocks (no scraping, mirrors, curl workarounds); they report Reddit under "Not verified".
+**What was found (so it can be picked up later).**
+- Official route: the Data API with application-only OAuth (`client_credentials`, token at `www.reddit.com/api/v1/access_token`, calls to `oauth.reddit.com`) is enough to search and read public threads; 60 requests per minute. A drafted spec is kept in [design/reddit-helper.md](design/reddit-helper.md) (marked shelved). Research: `docs/research/2026-12-07-reddit-data-api.md`.
+- Access: new apps probably need approval since Nov 2025 (secondary sources). On 2026-12-07 the user's `reddit.com/prefs/apps` "create app" (script type, redirect `http://localhost:8080`) returned "an error occurred (status: 500)". The "register to use the API" application was not filed (the user didn't want the overhead). The Data API Terms allow only an approved use case, with no AI training and no retention.
+- Browser route: Claude in Chrome officially supports Google Chrome and Edge. Claude Code's docs add Brave, Arc, Vivaldi and Opera, but the support article says other Chromium browsers are unsupported; Ungoogled Chromium, Firefox and Zen are not documented. Extension installs from the Chrome Web Store, signs in with claude.ai (no Google account needed). No documented Reddit block. Untested. The user refuses Chrome and the built-in browser refuses reddit.com.
+- Other sources that work today: GitHub issues and Discussions of the tools in question, Hacker News, Lemmy, Mastodon, YouTube comments, and web-search snippets of Reddit threads.
+**Revisit** if Reddit threads prove essential: file the Reddit Help application, or test Brave with Claude in Chrome (cheapest test).
+
+---
+
+## 2026-12-02: Development workflow: Claude Code built-ins, no Superpowers or Spec Kit; WinRice is the next project
+**Decision (user).** New projects use Claude Code's built-in flow plus this repo's plugins: persisted specs and ADRs in the project repo (`docs/specs/`, `docs/adr/`), plan mode, tests first, `/code-review`, hooks for must-follow rules. Superpowers and Spec Kit are not installed; Kiro is not used. Radar: `research/radar/2026-12-02-dev-workflow-tooling.md` (built-ins Adopt; Superpowers and Spec Kit Assess; Kiro Hold).
+**Why.** Superpowers duplicates the planned per-feature loop (entry of 2026-11-03) and has reported Windows SessionStart hook failures; Spec Kit adds markdown review overhead with no teammates to read it. Plan mode alone does not persist a spec, so specs live in the repo.
+**Project.** WinRice (`RaijuMounun/WinRice`, public, Tauri) goes through pre-production now, in the session that started 2026-11-17. Its own decisions live in its repo at `docs/decisions.md`, read after every compaction (project `CLAUDE.md` says so). The existing Gemini-written code gets a read-only assessment first.
+**Context discipline (user).** Keep the main context lean: heavy reading goes to one subagent that writes its result to a file and returns a short summary; decisions go to the decision file as they are made.
+**Revisit** with the radar's review date (2027-03-02), or if the per-feature loop bundle is not built by then.
+
+---
 
 ## 2026-11-21: llm graders with focus: trace are cut off on long runs; finance 21/21
 
