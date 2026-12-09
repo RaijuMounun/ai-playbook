@@ -76,6 +76,16 @@ Read this first in a new conversation. It is the short version of everything bel
 
 ---
 
+## 2026-12-09: health-coach hands healthy-skin and hair product questions to style-coach; style-coach research gaps closed
+
+**Decision (user: "evali de yapabilirsin").** health-coach v0.3.1. The description changes from "skin and acne" to skin and hair conditions (acne, rashes, hair loss, dandruff). Routines and product choice for healthy skin, hair or scent now go to `lifestyle:style-coach`.
+
+**Evals.** Two new should-not-trigger cases. Baseline 19/21: the oily-hair shampoo case fired health-coach, and the sunscreen case was already silent. Gate 20/21: both new cases pass. `tr-followup-offer` failed once, then passed 3/3 on recheck, so the failure was judge noise.
+
+**Research.** A third sonnet researcher closed most of the style-coach gaps: seam signs and stitch density, coats, down and cashmere, test thresholds (none published for apparel), and skincare actives (tretinoin, AHA, niacinamide, retinol, vitamin C, BHA). These are in `quality.md` and `grooming.md`. Still open: seam allowance and lining criteria, AAD or BAD statements on actives.
+
+---
+
 ## 2026-12-09: lifestyle plugin with one style-coach skill, 12/12
 
 **Decision (user).** A new `lifestyle` plugin (v0.1.0) with one entry skill, `style-coach`: style profile and wardrobe, outfits and photo feedback, clothing purchases judged by measurable quality criteria, and grooming products recommended only on evidence. `health` stays a separate plugin (the user first wanted one plugin, then agreed). Design: [design/lifestyle.md](design/lifestyle.md). Research: `research/radar/2026-12-09-lifestyle-style-coach.md` (two sonnet researchers; medium-low confidence, gaps listed there).
