@@ -49,3 +49,13 @@ One sonnet `web-researcher`. Confidence: medium for fabric and grooming, low for
 - Over-the-counter actives (from review abstracts, snippet only): retinol and vitamin C have the strongest anti-ageing evidence, and niacinamide is a promising add-on. AHA and BHA were not found.
 - Mixing streetwear with smart pieces (snippets only): swap jeans for navy trousers, wear a hoodie under a blazer, keep sneakers minimal and logos few (Mr Porter, 2018). The dress-code ladder runs casual, smart casual, business casual, cocktail, black tie optional, black tie, white tie. This is opinion and convention, not evidence.
 - Still open: seam and stitch indicators, wool content in coats, ISO 12945 and 12947 thresholds, Which? and Stiftung Warentest, full texts of the PMC reviews on cosmetic actives.
+
+## Third run (remaining gaps), 2026-12-09
+
+One sonnet `web-researcher`. Distilled into `quality.md` (seams, SPI, coats, down, cashmere, test thresholds) and `grooming.md` (actives).
+
+- Seams: SPI ranges are rules of thumb (Textile Learner); seam warning signs and stitch-density effect (Apparel Resources 2010).
+- Coats: no independent test of warmth by wool percentage. US law defines cashmere (16 CFR 300.19). Down fill weight matters more than fill power (REI, snippet).
+- Thresholds: no published apparel Martindale or pilling minimums; ISO 12945-2 leaves acceptance to the buyer (snippet).
+- Actives: tretinoin is the gold standard (Siddiqui 2024 SR); AHA 8% RCT (Stiller 1996); niacinamide 5% RCT (Bissett 2005, industry-funded); retinol, vitamin C and BHA low evidence (Crous 2024, Chan 2024).
+- Still open: seam allowance and lining criteria, AAD/BAD statements on actives, a 2025 network meta-analysis (PMC12289910, blocked).

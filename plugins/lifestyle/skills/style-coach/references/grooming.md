@@ -38,8 +38,13 @@ Soften the hair first (after a shower or with warm water), use a moisturising sh
 
 ## Over-the-counter actives (Sınırlı to Orta; research before recommending)
 
-- Prescription tretinoin has RCT evidence for photoaging. That is a doctor's decision: refer to health-coach or a dermatologist.
-- Over-the-counter retinol, vitamin C and niacinamide: the evidence is weaker and contested. Review abstracts rate retinol and vitamin C highest for anti-ageing and niacinamide as a promising add-on. The full texts were not read. AHA and BHA: not researched yet.
+- **Tretinoin** (prescription) is the gold standard for photoaging; studies of alternatives are mostly poor quality (Siddiqui 2024 systematic review, https://pubmed.ncbi.nlm.nih.gov/39348007/). It is a doctor's decision: refer to health-coach or a dermatologist.
+- **Retinol** must convert in the skin and is weaker than tretinoin; its evidence is Sınırlı (Crous 2024, https://pmc.ncbi.nlm.nih.gov/articles/PMC10988741/, narrative review with an author conflict of interest).
+- **AHA (glycolic, lactic):** a 22-week double-blind RCT found 8% creams modestly helpful for photodamage (Stiller 1996, https://pubmed.ncbi.nlm.nih.gov/8651713/). Orta. AHAs raise sun sensitivity, so pair them with daily sunscreen.
+- **Niacinamide:** a 12-week split-face RCT of 5% found fewer fine lines, spots and redness (Bissett 2005, https://pubmed.ncbi.nlm.nih.gov/16029679/, industry-funded). Orta at best; usually well tolerated.
+- **Vitamin C:** some evidence for pigment lightening, weak elsewhere; L-ascorbic acid is unstable. Sınırlı.
+- **Salicylic acid (BHA):** used for oily skin; its photoaging evidence is thin. Sınırlı.
+- Most cosmeceutical studies are small, short, open-label or industry-funded (Chan 2024, https://pmc.ncbi.nlm.nih.gov/articles/PMC11375026/). "Clinically proven" usually means one such study.
 - A young adult with healthy skin needs sunscreen, a moisturiser and a cleanser first. Actives come later, if at all.
 
 ## Claims to check, not repeat
