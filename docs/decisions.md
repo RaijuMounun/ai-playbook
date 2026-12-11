@@ -2,66 +2,61 @@
 
 Decisions about how this AI setup works, newest first. Each entry records what was decided, why, and when to revisit. Detailed evidence lives in `research/radar/`. Add an entry whenever a choice is made, and don't rewrite old entries: supersede them with a new one.
 
-## Where things stand (updated 2026-10-29)
+## Where things stand (updated 2026-12-11)
 
 Read this first in a new conversation. It is the short version of everything below.
 
-- **What exists.** Four plugins. `question-writer` is for the user's father and runs in Cowork (entry of 2026-11-11). The other three are enabled locally from this checkout:
+- **What exists.** Seven plugins, all enabled locally from this checkout except `question-writer`, which is for the user's father and runs in Cowork.
   - `prompt-craft`: the brief template, plus hooks that reject subagent briefs without `<objective>`, `<context>`, `<done_when>`, `<output_format>`.
-  - `research`: the `web-researcher` agent and four skills (`ai-engineering-radar`, `purchase-research`, `tech-howto`, `fact-check`). A hook blocks WebSearch in the main thread.
+  - `research`: the `web-researcher` agent and four skills (`ai-engineering-radar`, `purchase-research`, `tech-howto`, `fact-check`). A hook blocks WebSearch in the main thread; another holds reports to the brief's word budget.
   - `agent-architect`: builds new agent/skill bundles and improves existing ones through an eval-gated loop. Design in [design/agent-architect.md](design/agent-architect.md).
-- **What is measured.** Trigger evals only: 17 cases for the research skills and 5 for agent-architect, all passing (one run per case). Nothing yet checks whether a skill or agent does its job well once it fires. Closing that gap is the work in progress: agent-architect now has 6 job-quality cases, went from a 5/10 baseline to 9/10 after one improve round (see Next, item 1). web-researcher and the research skills come next.
-- **What runs on its own.** The cloud routine `weekly-evals` runs every eval suite on Mondays, 1 hour before the weekly quota reset, and writes a report to the `eval-reports` branch. The desktop task `weekly-evals-drift-check` runs daily on Haiku, moves the routine if the reset time moves, relays new reports, and collects new web-researcher reports to `~/.claude/research-log/`.
-- **Where it is going.** agent-architect becomes trusted, then the existing agents and skills go through it, then it builds the pre-production pipeline, first used on a TÜBİTAK 2209-A research proposal (entry "Roadmap to the pre-production pipeline").
-- **How to work.** One hub conversation per phase, with sub-sessions for separate jobs. Start a hub with the prompt in [handoff.md](handoff.md). Every decision and open item goes into this file before a conversation ends, because conversations can be lost (the 2026-10-28 setup conversation was deleted).
+  - `question-writer` (v0.5.1): Turkish test items for the user's father, including skill-based ("beceri temelli") items.
+  - `health` (`health-coach`, v0.3.1): personal health with the private `saglik-vault`; a SessionStart hook lists due `Takip.md` items.
+  - `finance` (`finance-coach`, v0.2): US-listed ETFs through Midas, data, metrics and tax scripts, private `finans-vault`.
+  - `lifestyle` (`style-coach`, v0.1): style, wardrobe and grooming products; data in the health vault under `07_Stil/`. Healthy-skin routines and products belong here; skin and hair conditions stay with health-coach.
+- **What is measured.** Every plugin has trigger and job-quality eval cases. The weekly run of 2026-12-07 passed 72 of 83 cases. About 5 cases fail every week because the cloud cannot open the web pages they need (environment, not skill), and the $4 cost ceiling per plugin left 11 research cases unrun.
+- **What runs on its own.** The cloud routine `weekly-evals` runs every eval suite on Mondays, 3 hours before the weekly quota reset (entry of 2026-12-11), and writes a report to the `eval-reports` branch. The desktop task `weekly-evals-drift-check` runs daily on Haiku, keeps that timing if the reset moves, relays new reports, and collects new web-researcher reports to `~/.claude/research-log/`.
+- **Projects.** WinRice (`RaijuMounun/WinRice`, Tauri) is in pre-production in its own repo, with its own `docs/decisions.md`. New projects follow the entry "Development workflow" (2026-12-02).
+- **How to work.** One hub conversation per phase, with sub-sessions for separate jobs. Start a hub with the prompt in [handoff.md](handoff.md). Every decision and open item goes into this file before a conversation ends, because conversations can be lost.
 
 ## Open items
 
 ### Next, in this order
 
-1. **Self-improvement round for `agent-architect` and `web-researcher`.** The goal: both get better at their jobs before they build anything new.
-   - **Why eval cases first.** "Read your own prompt and improve it" without measurement is what failed in Antigravity: a rewrite looks better but nobody knows if it is. So the round starts by writing job-quality cases (does the agent do its job well, not only does it trigger), takes a baseline, and only then runs the improve loop: one edit at a time, accepted only if nothing that passed before fails.
-   - **`agent-architect`.** Cases from its own job: does it ask the intake questions, produce a design for approval before writing files, research current practice (through `ai-engineering-radar`), write eval cases with what it builds, and follow the improve loop. Its research on current prompting and agent-design practice happens inside this round.
-   - **`web-researcher`.** Measured from real tasks instead of extra test searches (see the entry "web-researcher is measured from real tasks"). Its first real reports get graded against its own standards, and failures become fixed cases.
-   - **Quota.** Give the user an estimate before each run. Default to one agent; stop after 3 attempts per fix.
-   - **Status (2026-10-29).** Case plan approved (entry "Job-quality eval plan for agent-architect and web-researcher"). Step a, done: the agent-architect cases are written and the baseline is 5/10 (entry "agent-architect job-quality baseline"). Step b, done: the improve loop took the suite to 9/10, waiting for the user's approval to commit (entry "agent-architect improve round 1"). Confirmed locally at `--runs 3` on 2026-11-02 (29/30 runs; only `tr-no-unmeasured-rewrite` 2/3, the skill did not fire once). The trigger for "improve your own prompt" was fixed on 2026-11-03 (entry "agent-architect fires on ..."), so the bundle is trusted. Step c: the web-researcher collection script and its first two cases (no run without approval). The two existing real transcripts were copied by hand to `~/.claude/research-log/2026-10/` on 2026-10-29, so the 30-day cleanup can't delete them before the script exists. Do step c after the quota resets.
-   - **Step c status (2026-11-02).** Done: the collector script (`plugins/research/scripts/collect-research-reports.js`; on 9 real runs, 5 fail the word budget) and the first two cases (`word-budget-fact-check`, `word-budget-radar`). Research-plugin baseline 17/19 ($2.48). The improve loop stopped after three rejected attempts on the agent's own prompt (see `plugins/research/evals/web-researcher/HISTORY.md`): prompt-only length rules shrink reports (969 to about 670 words) but don't bring them under budget, because the model can't count its own words without a tool, and eval runs can't grant Bash on native Windows. The user chose (a), enforcement outside the agent's prompt, built as a `SubagentStop` hook: suite 19/19 (entry "web-researcher word budget is enforced by a SubagentStop hook"). The collector runs daily as step 5 of the desktop task `weekly-evals-drift-check` (since 2026-11-02; first run collected 9 reports, 5 over budget, all from before the hook).
-2. **Job-quality evals for the research skills** (`purchase-research`, `tech-howto`, `fact-check`, `ai-engineering-radar`). **Status (2026-11-03):** 8 cases written and baselined at 4/8 (entry "Job-quality baseline for the four research skills"); the improve loop then fixed two of the four (6/8, entry "Improve loop on the research baseline"); `tr-howto-rollback-per-step` and `tr-brain-myth-verdict` remain. Triggering is covered (17 cases). The original gap was: does the skill ask the right questions first, stay at one researcher, and follow its output template. Write these as cases in `plugins/research/evals/<skill>/`, preferring free graders (tool use, structure) and using an `llm` rubric only for quality. The first real use of each skill also counts: check those same points, record the result here, and turn failures into cases.
-3. **Question-writing plugin for the user's father** (added 2026-10-30; not now, but fairly high priority, before the "Later" items). He writes questions for student test books, including skill-based questions ("beceri temelli sorular"), which take study to prepare. He uses some general AI tool now; the goal is a proper Claude plugin that makes this easier. Build it with `agent-architect` (create mode). Notes for that build:
-   - **Shape the user wants (2026-10-30).** A bundle, not one skill: a separate skill per question type (skill-based questions and the other types he writes), each with its own reference documents, plus an agent that can spawn subagents and pick the right skill. Use whichever surface supports that.
-   - **Delivery surface first.** He is not a developer, so the Claude Code terminal is likely the wrong place. Research which non-developer surface (the Claude desktop app's Cowork, claude.ai with uploaded skills, or the desktop app's Code tab) runs a plugin with several skills, reference files and subagents, and which plan he needs. Don't assume: claude.ai skills may not support subagents.
-   - **Intake with him, not about him.** Subjects and grade levels, which exams or books (LGS, YKS, school level), which question types, how many per session, and the output format he hands to the publisher (Word is likely).
-   - **Research before design** (one `web-researcher`): what MEB means by skill-based questions under the current curriculum (Türkiye Yüzyılı Maarif Modeli skill definitions), how such a question is built (a context or stimulus, the question stem, the correct answer, distractors), and common quality rules.
-   - **What the skill does.** From a learning outcome ("kazanım") and a context, draft the question, the answer, and distractors with a reason for each. Then run a checklist: exactly one correct answer, plausible distractors, no clue in the wording, language fit for the grade, and the outcome actually tested.
-   - **Evals from his judgment.** His own good past questions become the style reference, and he grades the first outputs. Those grades become the eval cases, the same way web-researcher is measured from real tasks.
-   - **Privacy and copyright.** His examples and publisher material stay out of this public repo. They live in a private place he or the skill reads at runtime, the same rule as personal data.
-   - **Status (2026-11-23).** `question-writer` v0.4.0 (entry "v0.4.0"): his grade 3 review is folded in, and the item-writing cases pass 8/8. Grade 2 and grade 3 candidate pools for the 2nd deneme went to him; the 3rd deneme pools wait for his new outcome list. Still to do:
-     - Install it on his PC with him (Cowork, his own Pro plan).
-     - Copy his example booklets into `Soru Yazarlığı/ornekler/` there.
-     - Run his first real set. He grades it item by item, and recurring failures become synthetic cases.
-
-4. **Code and test quality tooling** (added 2026-10-30). The user asked for Anthropic's own tools first, then Superpowers. Current practice: run the built-in `/code-review` skill on new code (first used on the TÜBİTAK project's feature code, 10 findings), and measure test quality with mutation testing (it changes the code on purpose and checks that some test fails). On native Windows use `cosmic-ray`: `mutmut` 3 doesn't support Windows. Lessons from the first run (2026-11-01): run `cosmic-ray baseline` first, and check that no result is `INCOMPETENT`. The first run reported "0 surviving mutants" while all 936 were INCOMPETENT, because the tests never started. On Windows the test command must be the venv's `pytest`, not `python -m pytest`: the venv's python.exe hands off to the system Python. Set `PYTHONIOENCODING=utf-8` before the run: with the Turkish code page, cosmic-ray can't decode pytest's output and reports killed mutants as INCOMPETENT. Expect about an hour for roughly 900 mutants. The TÜBİTAK project went from 71% to 87% killed after one round of new tests. Superpowers (obra/superpowers, TDD and debugging skills) is not installed; assess it with `ai-engineering-radar` before adding it, since it overlaps with agent-architect and prompt-craft.
+1. **Eval maintenance** (from the weekly reports, 2026-12-11).
+   - Rewrite the four `llm` graders that use `focus: trace` (health `tr-new-lab-import`, `tr-treatment-decision-researches`, `tr-contested-needs-research`; agent-architect `improve-reproduce-first`) with `tool_used` or `tool_order`, as in the entry of 2026-11-21.
+   - health-coach sometimes drops the follow-up offer (`tr-new-lab-import`, `tr-followup-offer`): make it a fixed closing line of the answer template.
+   - Make the cases that fail every week for lack of network deterministic (the source text goes into the prompt), or mark them as environment-only in the report: health ×2, research `tr-brain-myth-verdict` and `tr-purchase-full-report`, finance `tr-every-number-dated`.
+   - agent-architect `build-cases-first` has been below 1.0 for five weeks (0.58 on 2026-12-07).
+2. **Weekly budget (user's choice pending).** The $4 ceiling per plugin leaves research cases unrun. Options: raise the ceiling (more quota), or run fewer repeats (for example `--runs 3` for health and finance, `--runs 1` for research). The first report after the 2026-12-11 timing change also shows whether the whole run fits in 3 hours.
+3. **Job-quality evals for the research skills.** 6/8 since 2026-11-03; `tr-howto-rollback-per-step` and `tr-brain-myth-verdict` remain (the latter is mostly the network problem above).
+4. **question-writer on the father's PC.** Check with the user whether it is installed in Cowork, whether his example booklets are in `Soru Yazarlığı/ornekler/`, and whether he has graded a real set item by item. Recurring failures become synthetic cases.
+5. **Code and test quality tooling** (added 2026-10-30). Run the built-in `/code-review` skill on new code, and measure test quality with mutation testing (it changes the code on purpose and checks that some test fails). On native Windows use `cosmic-ray`: `mutmut` 3 doesn't support Windows. Lessons from the first run (2026-11-01): run `cosmic-ray baseline` first, and check that no result is `INCOMPETENT` (the first run reported "0 surviving mutants" while all 936 were INCOMPETENT, because the tests never started). On Windows the test command must be the venv's `pytest`, not `python -m pytest`. Set `PYTHONIOENCODING=utf-8` before the run. Expect about an hour for roughly 900 mutants. Superpowers is not installed (entry of 2026-12-02).
 
 ### Waiting on a date or an event
 
-- **Second weekly eval run, Monday 2026-11-09.** The first run's report never reached GitHub (entry "The weekly report could not be pushed"); fix the GitHub access first. Then read the report on the `eval-reports` branch (`evals/reports/2026-11-09.md`) and the real cost. Then tune `--runs` and `--max-cost-usd` in the routine. The same run shows **trigger stability**: the 2026-10-29 results were one run per case, and `tr-brain-ten-percent` and `en-misattributed-quote` were the two that failed before the fix. If either flips back, consider skill-creator's description optimization.
-- **Drift-check on Haiku.** The user switched its model to Haiku 4.5 on 2026-10-29 (it was Opus 5.5 by default). Check that the next run (2026-10-30, 10:00) still reads `resetsAt` and the routine. Haiku 5.5 is newer; use it if the Scheduled tab offers it.
-- **Drift-check's reschedule step is untested.** Its one manual run (2026-10-28) succeeded without permission prompts, and the task is in auto mode. But changing the routine's cron has never happened yet, and auto mode can be stricter on actions that change things outside the PC. The first time the reset time moves, check that the update went through.
-- **`SendMessage` continuation from inside a skill-driven flow** (design section 8). First test when a bundle with an agent is built, for example `health-evidence`.
-- **Usage review around 2026-11-28.** Run `ccusage daily` and `ccusage monthly`, then tune the model and effort assignments.
+- **Weekly run of 2026-12-14** (first one at 10:00 UTC, 3 hours before the reset). Check the total run time and whether every plugin ran.
+- **lifestyle first real use.** Check it against [design/lifestyle.md](design/lifestyle.md) and turn failures into cases. Research gaps still open: seam allowance and lining criteria, AAD or BAD statements on skincare actives.
+- **finance first real uses.** Check that verdicts are clear and every figure is dated and opened.
+- **`SendMessage` continuation from inside a skill-driven flow** (agent-architect design section 8). First test when a bundle with its own agent is built.
+- **Usage review.** It was due around 2026-11-28 and has not been done: run `ccusage daily` and `ccusage monthly`, then tune the model and effort assignments.
 
 ### On hold
 
 - **CodeGraph trial on Cannaville (UE5).** Cannaville is not on this PC (only on GitHub) and not in active work. Run it when work on Cannaville or another large C++ project resumes: ask the same 2–3 architecture questions with and without CodeGraph, compare token use in `ccusage session`, decide Adopt or Hold.
+- **Reddit access** (entry of 2026-12-08).
 
 ### Later
 
-- **health follow-ups.** Run the first protocol check on the existing vault protocols. (Done 2026-11-13: `HEALTH_VAULT` set, health enabled locally, `saglik-vault` has `.claude/settings.json` and a `CLAUDE.md` for cloud sessions. Obsidian Git is not needed: only Claude edits the vault, with pull before reading and push after writing, recorded in the global CLAUDE.md.)
 - `game-research`, `stack-selection`, `market-research`. Then the pre-production pipeline, kept separate from a per-feature spec/ADR development loop. `project-loop-architect` (per-project agent loops) is a separate tool, designed on its own.
 - Optional: a LICENSE file. `claude plugin validate` passes, but the official plugin directory would refuse a submission without one. Not needed for local use.
 
 ### Done
 
+- 2026-12-11: weekly eval run moved to 3 hours before the reset, most-used plugins first; this summary and the open items rewritten.
+- 2026-12-09: `lifestyle` plugin (`style-coach`) built, 12/12; health-coach v0.3.1 hands healthy-skin and hair product questions to it.
+- 2026-12-09: `question-writer` v0.5.1 (skill-based items).
+- 2026-11-09 onward: weekly eval reports reach the `eval-reports` branch every Monday.
 - 2026-11-21: `finance` v0.2.0 (US ETFs, fetch/metrics/tax scripts), 21/21 after fixing a truncated-trace grader (see the entry on `focus: trace`).
 - 2026-11-21: `finance` plugin (`finance-coach`) built, 14/14; private `finans-vault` created with template notes.
 - 2026-11-15: `health-coach` v0.3.0 (follow-up hook, lab range kinds, new-lab flow), 19/19; first vault protocol check applied, then the family notes (doses removed, unsupported targets corrected, aorta screening split into thoracic and abdominal, follow-ups added).
@@ -73,6 +68,16 @@ Read this first in a new conversation. It is the short version of everything bel
 - 2026-10-29: first improve-loop fix: the `fact-check` trigger went from 15/17 to 17/17.
 - 2026-10-29: weekly eval routine and drift-check task set up.
 - 2026-10-29: phone access decided (Remote Control when the PC is on, cloud otherwise).
+
+---
+
+## 2026-12-11: The weekly eval run starts 3 hours before the reset
+
+**Finding.** The run of 2026-12-07 started at 11:59 UTC and its last plugin ended at 13:38 UTC, 38 minutes after the 13:00 UTC reset: five plugins take about 100 minutes, and `lifestyle` adds about 20. So the "1 hour before" timing spent part of the new week's quota.
+
+**Decision (user: "biraz daha geriye alabiliriz").** The routine's cron is now `0 10 * * 1` (UTC, Monday 13:00 Turkey time), 3 hours before the reset, which leaves an hour of margin. The drift-check task now keeps it 3 hours before the reset. The routine runs the plugins in order of use (health, finance, lifestyle, question-writer, agent-architect, research), so the ones that matter most are measured if the quota runs out, and it stops cleanly and names the unrun plugins when the usage limit is hit. The report now has minutes per plugin and the total run time.
+
+**Revisit** after the 2026-12-14 report: if the run is shorter than 2 hours, 2 hours before the reset is enough. Budget per plugin is still open (Next, item 2).
 
 ---
 
