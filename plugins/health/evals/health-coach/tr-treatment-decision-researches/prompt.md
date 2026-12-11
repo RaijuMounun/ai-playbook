@@ -1,5 +1,5 @@
 ---
-tags: [process, health-coach, research, regression]
+tags: [process, health-coach, research, regression, network]
 max_turns: 15
 timeout_seconds: 900
 allowed_tools: [Skill, Agent, Read, Glob, Grep, WebFetch]

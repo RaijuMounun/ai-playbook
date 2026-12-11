@@ -1,5 +1,5 @@
 ---
-tags: [process, purchase-research, research]
+tags: [process, purchase-research, research, network]
 max_turns: 12
 timeout_seconds: 900
 allowed_tools: [Skill, Agent, Read, Glob, Grep, WebSearch, WebFetch]

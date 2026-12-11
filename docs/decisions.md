@@ -6,7 +6,7 @@ Decisions about how this AI setup works, newest first. Each entry records what w
 
 Read this first in a new conversation. It is the short version of everything below.
 
-- **What exists.** Seven plugins, all enabled locally from this checkout except `question-writer`, which is for the user's father and runs in Cowork.
+- **What exists.** Seven plugins, all enabled locally from this checkout. `question-writer` is for the user's father; the user runs it for him.
   - `prompt-craft`: the brief template, plus hooks that reject subagent briefs without `<objective>`, `<context>`, `<done_when>`, `<output_format>`.
   - `research`: the `web-researcher` agent and four skills (`ai-engineering-radar`, `purchase-research`, `tech-howto`, `fact-check`). A hook blocks WebSearch in the main thread; another holds reports to the brief's word budget.
   - `agent-architect`: builds new agent/skill bundles and improves existing ones through an eval-gated loop. Design in [design/agent-architect.md](design/agent-architect.md).
@@ -23,14 +23,10 @@ Read this first in a new conversation. It is the short version of everything bel
 
 ### Next, in this order
 
-1. **Eval maintenance** (from the weekly reports, 2026-12-11).
-   - Rewrite the four `llm` graders that use `focus: trace` (health `tr-new-lab-import`, `tr-treatment-decision-researches`, `tr-contested-needs-research`; agent-architect `improve-reproduce-first`) with `tool_used` or `tool_order`, as in the entry of 2026-11-21.
-   - health-coach sometimes drops the follow-up offer (`tr-new-lab-import`, `tr-followup-offer`): make it a fixed closing line of the answer template.
-   - Make the cases that fail every week for lack of network deterministic (the source text goes into the prompt), or mark them as environment-only in the report: health ×2, research `tr-brain-myth-verdict` and `tr-purchase-full-report`, finance `tr-every-number-dated`.
-   - agent-architect `build-cases-first` has been below 1.0 for five weeks (0.58 on 2026-12-07).
+1. **Eval maintenance: what is left** (the rest was done 2026-12-11, see that day's entry). agent-architect `build-cases-first` has been below 1.0 for five weeks (0.58 on 2026-12-07). Research `tr-purchase-full-report` and `tr-brain-myth-verdict` and finance `tr-every-number-dated` are tagged `network`; if they keep failing in the cloud, rerun one locally with `--keep-temp` and read whether the fetches failed.
 2. **Weekly budget (user's choice pending).** The $4 ceiling per plugin leaves research cases unrun. Options: raise the ceiling (more quota), or run fewer repeats (for example `--runs 3` for health and finance, `--runs 1` for research). The first report after the 2026-12-11 timing change also shows whether the whole run fits in 3 hours.
 3. **Job-quality evals for the research skills.** 6/8 since 2026-11-03; `tr-howto-rollback-per-step` and `tr-brain-myth-verdict` remain (the latter is mostly the network problem above).
-4. **question-writer on the father's PC.** Check with the user whether it is installed in Cowork, whether his example booklets are in `Soru Yazarlığı/ornekler/`, and whether he has graded a real set item by item. Recurring failures become synthetic cases.
+4. **question-writer runs on the user's own setup.** The father does not use Claude himself (so he pays for no plan): he sends the job to the user, who runs it here. The plugin is not installed on his PC, and his material stays on the user's PC. His item-by-item grades of real sets still become synthetic cases.
 5. **Code and test quality tooling** (added 2026-10-30). Run the built-in `/code-review` skill on new code, and measure test quality with mutation testing (it changes the code on purpose and checks that some test fails). On native Windows use `cosmic-ray`: `mutmut` 3 doesn't support Windows. Lessons from the first run (2026-11-01): run `cosmic-ray baseline` first, and check that no result is `INCOMPETENT` (the first run reported "0 surviving mutants" while all 936 were INCOMPETENT, because the tests never started). On Windows the test command must be the venv's `pytest`, not `python -m pytest`. Set `PYTHONIOENCODING=utf-8` before the run. Expect about an hour for roughly 900 mutants. Superpowers is not installed (entry of 2026-12-02).
 
 ### Waiting on a date or an event
@@ -53,6 +49,7 @@ Read this first in a new conversation. It is the short version of everything bel
 
 ### Done
 
+- 2026-12-11: eval maintenance: `focus: trace` graders replaced, health-coach v0.3.2 (fixed follow-up line), `network` tag; health 21/21.
 - 2026-12-11: weekly eval run moved to 3 hours before the reset, most-used plugins first; this summary and the open items rewritten.
 - 2026-12-09: `lifestyle` plugin (`style-coach`) built, 12/12; health-coach v0.3.1 hands healthy-skin and hair product questions to it.
 - 2026-12-09: `question-writer` v0.5.1 (skill-based items).
@@ -68,6 +65,18 @@ Read this first in a new conversation. It is the short version of everything bel
 - 2026-10-29: first improve-loop fix: the `fact-check` trigger went from 15/17 to 17/17.
 - 2026-10-29: weekly eval routine and drift-check task set up.
 - 2026-10-29: phone access decided (Remote Control when the PC is on, cloud otherwise).
+
+---
+
+## 2026-12-11: Eval maintenance: no more truncated trace judges; fixed follow-up line; network cases reported apart
+
+**What changed.**
+- The four `llm` graders with `focus: trace` (entry of 2026-11-21) are gone. health `tr-treatment-decision-researches` and `tr-contested-needs-research` now check `tool_used WebFetch` plus a `last_message` judge that accepts either cited sources or a plain "could not open this" note. That is the behaviour we want when the network fails, so these cases no longer depend on the cloud reaching the pages. `tr-new-lab-import` and agent-architect `improve-reproduce-first` judge only the final message.
+- health-coach v0.3.2: the answer template ends with a **Takip** line (item, date, "Bunu takip listesine (Takip.md) ekleyeyim mi?") whenever something is timed, instead of a separate "offer at the end" rule the model sometimes skipped.
+- Five cases carry a `network` tag. The weekly routine lists their failures in a separate "Network cases" table, so a cloud network problem is not read as a regression.
+- question-writer: the user runs it for his father, who does not use Claude himself (the user's answer, 2026-12-11).
+
+**Measured.** health 21/21 (runs 1, $1.60); `improve-reproduce-first` 3/3 ($0.34).
 
 ---
 

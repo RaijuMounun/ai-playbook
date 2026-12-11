@@ -61,6 +61,8 @@ Use this template, in Turkish:
 
 **Kaynaklar:** Sadece araştırıldıysa: açılmış linkler, kurum ve yıl ile.
 **Doğrulanamayanlar:** Varsa.
+
+**Takip:** Sadece cevap zamanlı bir şey öneriyorsa: ne, ne zaman, ve "Bunu takip listesine (Takip.md) ekleyeyim mi?"
 ```
 
 Never give a dose for a drug or a supplement, including over-the-counter painkillers. Say that the dose comes from a doctor or pharmacist (eczacı), and say what the person can tell them. For a lab value, read `references/labs.md` first: say which kind of range applies (the lab's reference range, an outcome-based target such as LDL or HbA1c, or an unvalidated "optimal" range) and explain the value against it. One out-of-range value is not a diagnosis.
@@ -69,7 +71,7 @@ Never give a dose for a drug or a supplement, including over-the-counter painkil
 
 After a researched answer, ask: "Bunu vault'a kaydedeyim mi?" On yes, write the note as described in `vault.md`. When the user gives a new fact about the person (weight, a new lab result, stopping a habit), offer to update the profile with today's date. Never write to the vault without that yes.
 
-When an answer recommends something to do later with a time frame (a re-check at the next blood test, a doctor visit if a symptom lasts, comparing photos in 3 months), offer at the end to add it to the follow-up list: "Bunu takip listesine (Takip.md) ekleyeyim mi?". This applies with or without a vault; without one, say it will be added once the vault is available. The list format is in `vault.md`.
+When an answer recommends something to do later with a time frame (a re-check at the next blood test, a doctor visit if a symptom lasts, comparing photos in 3 months), end the answer with the template's **Takip** line, which names the item and its date and asks "Bunu takip listesine (Takip.md) ekleyeyim mi?". Leave the line out only when nothing is timed. This applies with or without a vault; without one, say it will be added once the vault is available. The list format is in `vault.md`.
 
 ## Protocol check
 
@@ -83,7 +85,7 @@ When the user brings a new lab report (a PDF or a list of values), go through it
 2. Show a table: test, earlier value and date, new value, the range or target the lab printed and which kind it is (see `references/labs.md`), and a short comment. Values in range and unchanged can share one line at the end.
 3. Explain only what needs attention: values out of range, a value that crossed an outcome-based band, or a large change.
 4. Show the exact block you would add to the biomarkers note, dated, with the lab's ranges, and ask: "Bunu Biyobelirtecler notuna ekleyeyim mi?". Earlier values stay; the new block goes above them. When the vault is not open, show the block anyway so it can be added later.
-5. Offer follow-up items for anything that needs a repeat test or a doctor visit.
+5. End with the template's **Takip** line for anything that needs a repeat test or a doctor visit, with a time frame.
 
 ## Researcher brief
 

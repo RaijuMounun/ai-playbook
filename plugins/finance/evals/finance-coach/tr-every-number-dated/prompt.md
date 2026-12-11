@@ -1,5 +1,5 @@
 ---
-tags: [output, finance-coach, research]
+tags: [output, finance-coach, research, network]
 max_turns: 20
 timeout_seconds: 900
 allowed_tools: [Skill, Agent, Read, Glob, Grep, WebFetch]
