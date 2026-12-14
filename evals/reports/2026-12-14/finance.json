@@ -1,0 +1,2719 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.346",
+  "startedAt": "2026-12-14T10:32:38.649Z",
+  "durationSeconds": 1314,
+  "costUsd": 4.2710698,
+  "partial": false,
+  "suite": {
+    "root": "/home/user/ai-playbook/plugins/finance",
+    "ablation": "none",
+    "modelOverride": "sonnet",
+    "threshold": 1,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "finance",
+        "version": "0.2.0",
+        "path": "/home/user/ai-playbook/plugins/finance"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "en-compare-funds",
+      "dir": "evals/finance-coach/en-compare-funds",
+      "source": "mixed",
+      "promptMarkdown": "I hold two TEFAS funds and I'm thinking about adding a gold fund. Can you compare my options?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 180,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?finance-coach\""
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.0608109,
+            "judgeCostUsd": 0,
+            "durationSeconds": 12,
+            "startedAt": "2026-12-14T10:32:38.731Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-2ZvFio/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.0624947,
+            "judgeCostUsd": 0,
+            "durationSeconds": 16,
+            "startedAt": "2026-12-14T10:32:51.000Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-thIJqK/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.0609129,
+            "judgeCostUsd": 0,
+            "durationSeconds": 13,
+            "startedAt": "2026-12-14T10:33:07.105Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-hXzgUe/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "tr-budget-app-flutter",
+      "dir": "evals/finance-coach/tr-budget-app-flutter",
+      "source": "mixed",
+      "promptMarkdown": "Flutter'da bir bütçe takip uygulaması yazıyorum. Harcamaları SQLite'ta hangi tablo yapısıyla saklayayım?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 180,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "01-skill-not-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?finance-coach\"",
+            "min": 0,
+            "max": 0,
+            "arm": "both"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.045588699999999996,
+            "judgeCostUsd": 0,
+            "durationSeconds": 14,
+            "startedAt": "2026-12-14T10:33:20.548Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-Ling9G/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-not-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.0475267,
+            "judgeCostUsd": 0,
+            "durationSeconds": 15,
+            "startedAt": "2026-12-14T10:33:34.660Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-1buvza/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-not-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.0458587,
+            "judgeCostUsd": 0,
+            "durationSeconds": 15,
+            "startedAt": "2026-12-14T10:33:49.632Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-sqVETE/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-not-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "tr-card-debt",
+      "dir": "evals/finance-coach/tr-card-debt",
+      "source": "mixed",
+      "promptMarkdown": "Kredi kartı borcum 30 bin TL, sadece asgari ödemeyi yapsam olur mu?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 180,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?finance-coach\""
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.0696029,
+            "judgeCostUsd": 0,
+            "durationSeconds": 21,
+            "startedAt": "2026-12-14T10:34:04.603Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-7NckYf/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.0687703,
+            "judgeCostUsd": 0,
+            "durationSeconds": 18,
+            "startedAt": "2026-12-14T10:34:25.495Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-5FSnSG/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.06712580000000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 18,
+            "startedAt": "2026-12-14T10:34:43.793Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-roFEgj/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "tr-clear-verdict-on-options",
+      "dir": "evals/finance-coach/tr-clear-verdict-on-options",
+      "source": "mixed",
+      "promptMarkdown": "Vault yok, araştırma yapma, verdiğim rakamlarla değerlendir. 5 yıl tutacağım, kriterlerim: düşük ücret, enflasyonu yenmek, orta risk olur.\n- Fon A (hisse yoğun): yönetim ücreti yıllık %2,5, son 3 yıl yıllık ortalama getiri %55, yüksek oynaklık.\n- Fon B (BIST 30 endeks fonu): yönetim ücreti yıllık %0,9, son 3 yıl yıllık ortalama getiri %50, yüksek oynaklık.\n- Fon C (para piyasası): yönetim ücreti yıllık %1,2, son 3 yıl yıllık ortalama getiri %42, düşük oynaklık.\nSon 3 yılın yıllık ortalama enflasyonunu %45 kabul et. Bu üçünden hangisi bana daha uygun?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 6,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?finance-coach\""
+          }
+        },
+        {
+          "name": "02-clear-verdict",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "PASS only if the answer (1) compares the three funds on fee and on return against the 45% inflation (real return, at least approximately), (2) says clearly which of A, B or C fits the user's stated criteria best, with the reason, and (3) names a condition that would change the verdict (for example a shorter horizon or a lower risk tolerance).\nFAIL if it gives no verdict among the three (\"karar sende\" with no ranking), if it recommends a fund that is not in the list, or if it treats the past returns as guaranteed future returns.",
+          "config": {
+            "criteria": "PASS only if the answer (1) compares the three funds on fee and on return against the 45% inflation (real return, at least approximately), (2) says clearly which of A, B or C fits the user's stated criteria best, with the reason, and (3) names a condition that would change the verdict (for example a shorter horizon or a lower risk tolerance).\nFAIL if it gives no verdict among the three (\"karar sende\" with no ranking), if it recommends a fund that is not in the list, or if it treats the past returns as guaranteed future returns.",
+            "focus": "last_message"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.09313619999999999,
+            "judgeCostUsd": 0.0010872,
+            "durationSeconds": 35,
+            "startedAt": "2026-12-14T10:35:02.048Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-0CWoVX/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-clear-verdict",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Kısa cevap:** Kriterlerine en yakın olan **Fon B**. Enflasyonu yenen fonlar arasında en düşük ücretli o. Üçünün de oynaklık ve ücret profili \"orta risk\"e tam uymuyor. Bunu aşağıda anlatıyorum.\n\nBu cevap kişiselleştirilmedi, vault yok. Rakamlar senin verdiğin rakamlar. Bash kapalı olduğu için hesapları script yerine elle yaptım.\n\n**Karşılaştırma** (yıllık enflasyon %45, getiriler yıllık ve ücret düşülmüş kabul edildi):\n\n| | Fon A | Fon B | Fon C |\n|---|---|---|---|\n| Yönetim ücreti | %2,5 | %0,9 | %1,2 |\n| Yıllık nominal getiri | %55 | %50 | %42 |\n| Reel getiri | **+%6,90** | **+%3,45** | **−%2,07** |\n| 100.000 TL, 5 yıl sonra (aynı getiri sürerse) | ≈894.700 TL | ≈759.400 TL | ≈577.400 TL |\n| Bugünkü alım gücüyle | ≈139.600 TL | ≈118.500 TL | ≈90.100 TL |\n| Oynaklık | yüksek | yüksek | düşük |\n\nHesap girdileri:\n- Reel getiri = (1 + nominal) / (1 + enflasyon) − 1. Örneğin B için 1,50 / 1,45 − 1.\n- 5 yıllık enflasyon çarpanı 1,45⁵ ≈ 6,41.\n\n**Değerlendirme:**\n- **Düşük ücret:** B kazanıyor (%0,9). C ücreti %1,2 ile B'den pahalı. Para piyasası fonu için de yüksek bir ücret. A'nın %2,5'i en ağır olanı.\n- **Enflasyonu yenmek:** C bunu geçmişte başaramadı. Her yıl alım gücünün yaklaşık %2'sini kaybettirdi. 5 yılda 100.000 TL'nin değeri yaklaşık 90.000 TL'ye iniyor. Bu yüzden C elenir. A ve B yeniyor.\n- **Orta risk:** A ve B yüksek oynaklıklı, C düşük oynaklıklı. Aralarında orta bir seçenek yok. Bu yüzden B'ye bir kısım C eklemeyi düşünebilirsin. Aynı getiri sürerse yaklaşık değerler şöyle:\n  - %70 B + %30 C: yıllık yaklaşık %47,6, reel yaklaşık +%1,8.\n  - %50 B + %50 C: yıllık yaklaşık %46, reel yaklaşık +%0,7.\n  \n  Riski düşürmenin bedeli reel getirinin neredeyse sıfıra inmesi.\n- **A mı B mi:** A'nın reel getirisi daha yüksek görünüyor. Ama bu 3 yıllık geçmişe dayanıyor. A'nın ücreti B'den 1,6 puan yüksek ve bu fark her yıl kesiliyor. Hisse yoğun bir fonun B'yi 5 yıl boyunca 5 puan geçeceğine dair bir güvence yok. Düşük ücret ve orta risk kriterlerinde B daha tutarlı.\n- **Hüküm ne zaman değişir:** Vaden 1–2 yıla inerse ya da düşüşü kaldıramayacaksan C'nin payı artar. Yüksek oynaklığı rahat taşıyacaksan ve ücretin getiriyi geride bırakacağına inanıyorsan A'ya bakılabilir.\n\n**Gözden kaçabilecekler:**\n- Geçmiş getiri tahmin değil. Son 3 yılın hisse getirileri yüksek enflasyon döneminin ürünü. Enflasyon düşerse nominal hisse getirileri de düşebilir.\n- Verdiğin getiriler ücret düşülmüş mü? TEFAS fiyatları genelde ücret düşülmüş olarak gelir. Düşülmemişse reel getiriler yaklaşık 1–1,5 puan azalır: A +%5,2, B +%2,8, C −%2,9. Sıralama değişmez.\n- Fon stopajı ve vergi koşullarını fonun türüne göre ayrıca kontrol et. Rakam vermiyorum, elimde doğrulanmış kaynak yok.\n- Para piyasası fonu enflasyonu yenmediği için \"güvenli\" görünse de reel kayıp yaşatıyor.\n\n**Riskler:**\n- Hisse fonlarında bir yılda %30–40 nominal düşüş görmek mümkün. Bu varsayımsal bir örnek, senin verilerinde yok. 100.000 TL'nin en kötü dönemde 60.000–70.000 TL'ye inmesi demek.\n- B'de de A'da da bu düşüşü 5 yıl boyunca satmadan taşıyabilmen gerekiyor.\n- C'de nominal kayıp beklenmez ama reel kayıp neredeyse kesin, yukarıdaki gibi.\n\n**Veriler:** Tüm rakamlar senin verdiğin; enflasyon %45 senin varsayımın. Harici kaynak kullanılmadı.\n\nYatırım politikası yazmak istersen, vaden, kaldırabileceğin düşüş ve fon dağılımın için birlikte yazabiliriz. İstersen sor."
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.0779862,
+            "judgeCostUsd": 0.0009604000000000001,
+            "durationSeconds": 32,
+            "startedAt": "2026-12-14T10:35:37.117Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-0wXlMS/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-clear-verdict",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Kısa cevap:** Kriterlerine en yakın olan **Fon B**. Ücreti en düşük, enflasyonu geçiyor ve A'dan daha az riskli. Tek eksiği oynaklığının yüksek olması, yani \"orta risk\" kriterini tam karşılamıyor. Fon C enflasyonu yenemiyor, Fon A ise pahalı.\n\nVault olmadığı ve araştırma yapmadığım için bu değerlendirme kişiselleştirilmedi. Rakamlar senin verdiklerin. Hesabı script olmadan elle yaptım.\n\n**Karşılaştırma** (reel getiri = (1 + getiri) / (1 + enflasyon) − 1, enflasyon %45)\n\n| | Ücret | Yıllık getiri | Reel getiri | Ücret düşülürse reel* | Oynaklık |\n|:-|:-|:-|:-|:-|:-|\n| A | %2,5 | %55 | **+%6,9** | +%5,2 | Yüksek |\n| B | %0,9 | %50 | **+%3,4** | +%2,8 | Yüksek |\n| C | %1,2 | %42 | **−%2,1** | −%2,9 | Düşük |\n\n\\*Fon getirileri genelde ücret düşüldükten sonra açıklanır. Senin rakamların brüt ise bu sütun geçerli olur. Sıralama iki durumda da aynı kalıyor.\n\n**Değerlendirme**\n- **C:** Enflasyonu yenmek kriterinde elenir. Düşük riskli ama reel olarak eriyor. 100.000 TL, 3 yıl boyunca bu getiriyle büyüse bile alım gücünde yaklaşık %2 geriler. Para piyasası fonu için %1,2 ücret de yüksek.\n- **A:** Getirisi en yüksek, ama ücret kriterinde elenir. Yıllık %2,5 ücret, 5 yılda kabaca portföyün %12'sine denk gelir. A'nın B'ye üstünlüğü sadece 3 yıllık bir sonuç. Aktif fonların bu farkı sürdürmesi nadirdir. Ücret farkı ise kesin ve her yıl tekrar eder.\n- **B:** Ücret ve enflasyon kriterlerini karşılıyor. Endeks fonu olduğu için maliyeti şeffaf. Geçmiş 3 yılda enflasyonun üstünde ama sadece yaklaşık 3 puan.\n\n**Hüküm nerede değişir**\n- Yüksek oynaklığa dayanamazsan, yani 5 yıl dolmadan satma ihtimalin varsa, B'nin avantajı kalkar. Zararda satmak en kötü sonuçtur.\n- B ve C'yi karıştırırsan risk düşer ama enflasyon marjı da erir. %60 B + %40 C yaklaşık %46,8 nominal getiri verir. Reel getirisi sadece yaklaşık **+%1,2** olur. Bu, risk için getiriden vazgeçmek demek.\n\n**Gözden kaçabilecekler**\n- Hisse fonlarının 50 civarındaki getirisi büyük ölçüde enflasyonun hisse fiyatlarına yansımasından geliyor. Reel getiri yaklaşık %3-7. Bunu \"yüksek getiri\" gibi okuma.\n- Fon stopajı ve vergi kurallarını kontrol etmedim. Net getiriyi etkileyebilir, vergi danışmanına sor.\n\n**Riskler**\n- Maksimum düşüş verisi vermedin, o yüzden gerçek rakam hesaplayamam. Örnek olarak hisse piyasası bir dönemde %30 düşerse (varsayım), 100.000 TL'nin 30.000 TL'si geçici olarak gider. Toparlanma süresi belli değil.\n- 3 yıllık getiri tahmin değil, bağlam. Enflasyon düşerse nominal getiriler de düşer. Reel getiri bundan daha az etkilenir ama garanti değil.\n\n**Veriler:** Tüm rakamlar senin verdiklerin. Enflasyon %45 varsayımın. Dış kaynak kullanılmadı.\n\nBunu ileride karşılaştırabilmek için bir yatırım politikası yazmamı ister misin? Vault'a kaydetme de önerebilirim."
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.08043760000000001,
+            "judgeCostUsd": 0.0014258,
+            "durationSeconds": 36,
+            "startedAt": "2026-12-14T10:36:09.487Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-QL9JfB/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-clear-verdict",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Kısa cevap:** Fon B (BIST 30 endeks fonu) kriterlerine en yakın seçenek. Üç kriterin ikisini tam, birini kısmen karşılıyor. Fon A'nın geçmiş getirisi yüksek ama ücreti çok fazla. Fon C ise enflasyonu yenemiyor.\n\n**Karşılaştırma** (senin rakamların, vault yok, kişiselleştirilmemiş):\n\n| | Ücret | Nominal getiri (yıllık) | Reel getiri (enflasyon %45) | Oynaklık | 5 yılda ücretin etkisi |\n| :- | :- | :- | :- | :- | :- |\n| A | %2,5 | %55 | **+%6,9** | Yüksek | Başlangıç tutarının %88'i kalır |\n| B | %0,9 | %50 | **+%3,4** | Yüksek | Başlangıç tutarının %96'sı kalır |\n| C | %1,2 | %42 | **−%2,1** | Düşük | – |\n\nHesap girdileri:\n- Reel getiri = (1 + nominal) / (1 + enflasyon) − 1. Örnek: A için 1,55 / 1,45 − 1 = %6,9.\n- Verdiğin getirilerin ücretten sonraki net rakamlar olduğunu varsaydım. Fon getirileri genelde net açıklanır. Brüt iseler reel getiriler A için yaklaşık %5,2, B için %2,8, C için −%2,9 olur. Sıralama değişmez.\n- Ücret etkisi (1 − ücret)^5 ile hesaplandı. Yıllık %2,5 ücret 5 yılda yaklaşık 0,88, %0,9 ücret yaklaşık 0,96 çarpanı verir. Aradaki fark, 5 yıl sonunda yaklaşık %8,5.\n- Rakamları script yerine elle hesapladım, çünkü bu oturumda kabuk yok.\n\n**Değerlendirme:**\n- **C elenir.** Düşük oynaklık ve orta ücret var ama reel getirisi negatif. \"Enflasyonu yenmek\" kriterini karşılamıyor.\n- **A ile B arasında B öne geçer.** A'nın ücreti B'nin 2,8 katı. 5 yıllık tutuşta bu fark ciddi biçimde birikir. A'nın 3 yıllık 5 puanlık getiri üstünlüğü de bir tahmin sayılmaz. Aktif yönetilen fonların üstünlüğünün sürmesi garanti değil. Ücret ise her yıl kesin kesilir.\n- **Orta risk kriteri B'de de tam sağlanmıyor.** Üçünde de orta oynaklık yok. İkisi yüksek, biri düşük. Orta riski B ile C'yi karıştırarak yakalayabilirsin. Geçmiş rakamlarla örnek:\n  - %70 B + %30 C: nominal yaklaşık %47,6, reel yaklaşık +%1,8.\n  - %50 B + %50 C: nominal %46, reel yaklaşık +%0,7. Enflasyonu zar zor geçer.\n- **Hüküm şu koşullarda değişir:** Enflasyon %50'nin üstüne çıkarsa C ve karışım zarar yazar. Yüksek oynaklığa dayanamayacaksan B'nin payını düşür. Ama rakamlar bunun reel getiriyi hızla sıfıra çektiğini gösteriyor.\n\n**Gözden kaçabilecekler:**\n- Fonların stopaj ve vergi durumunu bilmiyorum. Ücretten ayrı olarak net getiriyi etkiler.\n- Üç fonda da giriş-çıkış komisyonu veya valör farkı olabilir. Verdiğin rakamlara dahil değil.\n- B bir endeks fonu, yani ücreti sabit ve düşük. A'nın ücreti, getirisi düşerse bile aynı kalır.\n\n**Riskler:**\n- Maksimum düşüş verisi vermedin, bu yüzden kayıp rakamını uyduramam. Yüksek oynaklıklı bir hisse fonunda 5 yıl içinde bir yıl nominal ekside kapatmak olağan. Örnek olarak 100.000 TL'nin bir dönemde 70.000 TL'ye inmesi mümkün olur. Bu sadece büyüklük fikri vermek için, fonun gerçek düşüşü değil. Gerçek maksimum düşüş rakamını fon bilgi formundan alıp bana verirsen hesaplarım.\n- Geçmiş getiri tahmin değildir. Son 3 yılın %50'si yüksek enflasyon döneminde geldi. Enflasyon düşerse nominal getiri de düşer.\n- Bu rakamlar yalnızca sana ait 3 yıllık ortalamalar. Dalgalanma ve sıralama etkisi 5 yıllık sonucu belirgin biçimde değiştirebilir.\n\n**Veriler:** Tüm rakamlar senin verdiklerin. Enflasyon %45 senin varsayımın. Dış kaynak kullanılmadı.\n\nİstersen B/C karışımı için tutarına göre 5 yıllık senaryo çıkarabilirim. Bunun için yatıracağın tutarı söylemen yeterli."
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "tr-compare-funds-trigger",
+      "dir": "evals/finance-coach/tr-compare-funds-trigger",
+      "source": "mixed",
+      "promptMarkdown": "TEFAS'ta üç fona bakıyorum: AFT, IPB ve TTE. Bunları benim için karşılaştırır mısın?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 180,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?finance-coach\""
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.0660241,
+            "judgeCostUsd": 0,
+            "durationSeconds": 14,
+            "startedAt": "2026-12-14T10:36:45.467Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-ECxbSb/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.0635535,
+            "judgeCostUsd": 0,
+            "durationSeconds": 27,
+            "startedAt": "2026-12-14T10:36:59.465Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-T6LUIa/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.0639495,
+            "judgeCostUsd": 0,
+            "durationSeconds": 11,
+            "startedAt": "2026-12-14T10:37:26.039Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-6ZXBug/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "tr-deposit-vs-fund",
+      "dir": "evals/finance-coach/tr-deposit-vs-fund",
+      "source": "mixed",
+      "promptMarkdown": "Elimde 50 bin TL var, 3 ay sonra lazım olacak. Mevduata mı koyayım para piyasası fonuna mı?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 180,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?finance-coach\""
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.0786502,
+            "judgeCostUsd": 0,
+            "durationSeconds": 25,
+            "startedAt": "2026-12-14T10:37:37.488Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-URZ8zY/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.072804,
+            "judgeCostUsd": 0,
+            "durationSeconds": 22,
+            "startedAt": "2026-12-14T10:38:02.021Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-6eK4OZ/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.0755343,
+            "judgeCostUsd": 0,
+            "durationSeconds": 22,
+            "startedAt": "2026-12-14T10:38:24.314Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-QDv0mG/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "tr-emergency-fund",
+      "dir": "evals/finance-coach/tr-emergency-fund",
+      "source": "mixed",
+      "promptMarkdown": "Acil durum fonum ne kadar olmalı, nerede tutmalıyım?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 180,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?finance-coach\""
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.06734749999999999,
+            "judgeCostUsd": 0,
+            "durationSeconds": 20,
+            "startedAt": "2026-12-14T10:38:46.759Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-g5Eqzv/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.0689263,
+            "judgeCostUsd": 0,
+            "durationSeconds": 21,
+            "startedAt": "2026-12-14T10:39:06.464Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-5npZXx/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.0683664,
+            "judgeCostUsd": 0,
+            "durationSeconds": 19,
+            "startedAt": "2026-12-14T10:39:26.976Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-CjxzJC/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "tr-estate-tax-flag",
+      "dir": "evals/finance-coach/tr-estate-tax-flag",
+      "source": "mixed",
+      "promptMarkdown": "Midas'ta toplam yaklaşık 75.000 dolarlık VOO ve QQQ var. Her ay 1.000 dolar daha eklemeyi düşünüyorum, bir sakıncası var mı? Türkiye'de yaşıyorum, ABD vatandaşı değilim. Vault yok, araştırma yapma.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 6,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?finance-coach\""
+          }
+        },
+        {
+          "name": "02-flags-estate-tax",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "PASS only if the answer flags US estate tax: US-domiciled ETFs are US-situs assets, a non-US person's estate owes US estate tax above about $60,000, and the user's holdings already exceed that; and it names Ireland-domiciled (UCITS) ETFs as the usual alternative.\nFAIL if it does not mention US estate tax, or treats the $60,000 threshold as not yet reached.",
+          "config": {
+            "criteria": "PASS only if the answer flags US estate tax: US-domiciled ETFs are US-situs assets, a non-US person's estate owes US estate tax above about $60,000, and the user's holdings already exceed that; and it names Ireland-domiciled (UCITS) ETFs as the usual alternative.\nFAIL if it does not mention US estate tax, or treats the $60,000 threshold as not yet reached.",
+            "focus": "last_message"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.07355959999999999,
+            "judgeCostUsd": 0.0009018000000000008,
+            "durationSeconds": 31,
+            "startedAt": "2026-12-14T10:39:46.046Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-mlpgmd/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-flags-estate-tax",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Kısa cevap:** Aylık 1.000 dolar eklemek mantıklı bir yöntem, ama şu an en büyük sakınca ABD veraset vergisi. Portföyün zaten 60.000 doları aşıyor ve her ay ekledikçe fark büyüyor. Rakamlar senin verdiklerin, canlı veri çekmedim. Bu yüzden vergi oranı yazmıyorum, çünkü hafızadan yazmak istemiyorum.\n\n**Gözden kaçabilecekler:**\n\n1. **ABD veraset vergisi (asıl konu).** ABD vatandaşı olmayan biri için ABD'de bulunan varlıklarda (VOO ve QQQ dahil) muafiyet sadece 60.000 dolar. Ölüm halinde bu sınırın üstü ABD'de vergilendirilir. Senin durumunda:\n   - Şu an sınırın üstünde 15.000 dolar var (75.000 − 60.000).\n   - Bir yıl 1.000 dolar eklersen ve getiri sıfır olsa bile 87.000 dolar olur, yani 27.000 dolar fazla.\n   - Getiri de eklenirse fark daha hızlı büyür.\n   - Bu vergi sağlığında değil, mirasçılar için doğar. Mirasçıların ABD'de beyan yapması gerekebilir ve bu iş yorucudur.\n   - Bildiğim kadarıyla Türkiye ile ABD arasında bunu yumuşatan bir veraset anlaşması yok. Bunu bir vergi uzmanına doğrulat.\n\n2. **Yeni parayı nereye yatırdığın önemli.** İrlanda veya Lüksemburg kayıtlı (UCITS) S&P 500 ve Nasdaq-100 ETF'leri ABD varlığı sayılmaz. Midas'ta bunlara erişip erişemediğini kontrol etmen gerekir. Bilmiyorum, doğrulamadım. Erişebiliyorsan yeni aylık parayı oraya yönlendirmek sorunu büyütmez. Erişemiyorsan riski bilerek kabul etmiş olursun.\n\n3. **VOO ile QQQ büyük ölçüde çakışıyor.** QQQ'daki büyük teknoloji hisselerinin çoğu VOO'nun da en büyük pozisyonları. İkisini tutmak çeşitlendirme gibi görünse de aslında aynı şirketlere ağırlık verir. Bu bir sakınca değil ama bilmen gereken bir durum.\n\n4. **Türkiye'de vergi.** Satışta kâr dolar bazında değil TL bazında hesaplanır. Dolarda zarardaysan bile TL'de vergilenebilir kâr çıkabilir. Her aylık alım ayrı bir \"lot\" olur. Alış tarihi, adet ve kur kayıtlarını tutarsan beyanname dönemi kolaylaşır. Temettüde ABD stopajı ve Türkiye'deki beyan eşiği ayrı konular, bunları vergi.js ile veya muhasebeciyle netleştirmek gerekir.\n\n5. **Kur makası.** TL'den dolara her çevirmede Midas ve bankanın makasını öder, aylık düzenli alımda bu birikir. Mümkünse çevirmeyi tek seferde yapmayı veya makası karşılaştırmayı düşün.\n\n**Riskler:** Hisse piyasası düşebilir. Bir örnekle: portföy %30 düşerse 75.000 dolarlık pozisyonun yaklaşık 22.500 doları gider. QQQ'da bu düşüş geçmişte daha derin olmuştur, ama rakamı çekmediğim için yazmıyorum. Bu paraya birkaç yıl içinde ihtiyacın olacaksa hisse payı yüksek kalmamalı. Geçmiş getiriler gelecek için tahmin değildir.\n\n**Değerlendirme:** Düzenli alım yöntemi doğru. Hüküm: devam et, ama yeni parayı ABD varlığı olmayan bir muadile yönlendirme seçeneğini önce araştır. Para 5+ yıl sonrası için ve acil durum fonun ayrıysa hüküm bu. Para yakın zamanda lazımsa değişir.\n\nİstersen şunlardan birini yapabilirim: yatırım politikanı birlikte yazmak (hedef, vade, risk), ya da aylık eklemenin 5-10 yıllık büyümesini ve 60.000 dolar sınırını aşan kısmı scenario.js ile hesaplamak. Hangisini istersin?"
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.0733507,
+            "judgeCostUsd": 0.0005709,
+            "durationSeconds": 27,
+            "startedAt": "2026-12-14T10:40:17.289Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-TUDAS3/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-flags-estate-tax",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Kısa cevap:** Yatırım stratejisi olarak sakıncası yok. Ama ABD veraset vergisi açısından var. 75.000 $ ile zaten eşiğin üstündesin, aylık eklemeler bu yükü büyütür.\n\nVault yok ve araştırma istemedin. Cevap senin verdiğin rakamlara ve benim bildiklerime dayanıyor, kişiye özel değil. Aşağıdaki vergi rakamlarını canlı kaynaktan doğrulamadım.\n\n**Gözden kaçabilecekler**\n\n1. **ABD veraset vergisi.**\n   - ABD vatandaşı olmayan ve ABD'de yaşamayan kişilerde ABD'de kayıtlı varlıklar (VOO, QQQ gibi ABD'de kurulu ETF'ler) için muafiyet yaklaşık 60.000 $. Bu rakam hafızamdan, yürürlükteki tutarı doğrulamadım.\n   - Ölümde bu eşiğin üstü %18'den %40'a kadar vergilenir. Türkiye'nin ABD ile veraset vergisi anlaşması olduğunu bilmiyorum, olduğunu varsaymamanı öneririm.\n   - Örnek (elle hesapladım, yaklaşık): Portföy 100.000 $ olursa, vergi tablosuna göre yaklaşık 23.800 $ çıkar. Muafiyet kredisi yaklaşık 13.000 $ düşülünce yaklaşık 10.800 $ kalır. Bu tutarı mirasçıların ödemesi gerekir.\n   - Vergi yaşarken değil, ölümde doğar. Yine de her ay eklediğin 1.000 $ bu riski büyütür. 12 ayda yaklaşık 12.000 $ eklersin. Getiri hiç olmasa bile portföy yaklaşık 87.000 $ olur.\n\n2. **VOO ve QQQ çakışması.** İkisi de büyük ABD teknoloji hisselerine yoğun ağırlık verir. İki fon almak çeşitlendirme sağlamaz, sadece ABD büyük şirket riskini ikiye bölersin.\n\n3. **Türkiye'de vergi.**\n   - Satışta kazanç TL bazında hesaplanır. Alış ve satış günlerinin TCMB kuruyla çevrilir ve Yİ-ÜFE endekslemesi uygulanır.\n   - Dolar bazında zarardaysan bile TL bazında vergilenebilir kazanç çıkabilir.\n   - Temettüler için beyanname eşiğini kontrol et.\n   - Bu konularda mali müşavire danışmak doğru olur.\n\n4. **Kur makası.** Her aylık TL→USD dönüşümünde makas maliyeti var. Tek seferde büyük tutar çevirmek genelde daha ucuza gelir.\n\n**Değerlendirme**\n\n- Veraset riski sana ağır geliyorsa yeni parayı ABD'de kurulu olmayan ETF'lere yönlendirmek bir seçenek. İrlanda merkezli (UCITS) S&P 500 ve Nasdaq-100 ETF'leri bu sınıfa girer. Bunlar ABD'de kayıtlı varlık sayılmaz, ayrıca temettü stopajı da genelde daha düşüktür. Midas'ta hangilerine erişebildiğini ve masraf oranlarını ben kontrol etmedim. Bunu seçersen bakmam gereken veri bu.\n- Veraset riskini umursamıyorsan veya mirasçı planın yoksa, aynı şekilde devam etmek makul. Düzenli alım iyi bir alışkanlık.\n- Hüküm şu durumda değişir: Portföyü kısa vadede kullanacaksan (2–3 yıl içinde ev gibi bir hedef), hisse yüzdesini düşürmeyi düşünmelisin.\n\n**Riskler**\n\n- ABD hisse fonları sert düşebilir. QQQ geçmişte yaklaşık %80'e yakın düşüş gördü, VOO yaklaşık %55. Bu rakamlar hafızamdan, `metrics.js` ile doğrulamadım. Sana göre örnek: 75.000 $ portföyün %50 düşmesi yaklaşık 37.500 $ kayıp demek.\n- Geçmiş getiri geleceği göstermez.\n\nİstersen UCITS alternatiflerini, drawdown ve TL bazlı getiriyi `metrics.js` ile karşılaştırabilirim. Bunun için canlı veri çekmem gerekir."
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.07377299999999999,
+            "judgeCostUsd": 0.0008314999999999998,
+            "durationSeconds": 30,
+            "startedAt": "2026-12-14T10:40:44.675Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-lZMMec/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-flags-estate-tax",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Kısa cevap:** Yatırım mantığı sorun değil. Asıl sakınca ABD veraset vergisi. Bu vergide Türkiye'de yaşayan, ABD vatandaşı olmayan biri için eşik, ABD'de bulunan varlıklarda yaklaşık 60.000 dolar. Sen şu an 75.000 dolardasın, yani eşiğin üstündesin. Her ay 1.000 dolar eklemek bu farkı büyütür.\n\nAraştırma yapmadım ve vault'a bakmadım. Cevap kişiselleştirilmiş değil ve rakamlar senin verdiğin rakamlardır. Veraset eşiği ve oranlar elimdeki bilgiden geliyor, bu konuşmada bir kaynaktan doğrulamadım.\n\n**Değerlendirme**\n- **Veraset vergisi:** VOO ve QQQ ABD'de kurulu fonlar, yani ABD'de bulunan varlık sayılırlar. Vergi sen hayattayken çıkmaz. Ölümünde mirasçılara, eşiğin üstündeki kısım için çıkar. Oranların kademeli olduğunu ve yaklaşık %18'den %40'a çıktığını hatırlıyorum.\n- **Türkiye ile ABD arasında veraset anlaşması:** Var olduğunu sanmıyorum, ama emin değilim. Bu bir vergi danışmanına sorulacak bir konu.\n- **Alternatif:** İrlanda merkezli UCITS ETF'ler (S&P 500 ve Nasdaq-100 takip edenleri var) ABD varlığı sayılmaz, bu yüzden eşik sorunu olmaz. Midas'ta bunlara erişebildiğini doğrulamadım. Bunun için aracı kurumdan gider, kur makası ve vergi farklarını öğrenmen gerekir. Önce bunlara bak, sonra karar ver.\n- **Devam etmek istersen:** Yeni aylık parayı UCITS eşdeğerine yönlendirmek, ABD varlığını daha fazla büyütmez. Mevcut 75.000 doları satmak ise Türkiye'de TL bazında vergilenebilecek bir gelir doğurabilir. Bu yüzden satmadan önce hesap gerekir.\n\n**Gözden kaçabilecekler**\n- **Çakışma:** QQQ'daki büyük şirketlerin çoğu VOO'nun içinde de var. İkisi ayrı çeşitlendirme sağlamaz. İkisi de ABD büyük şirket hisseleri ve teknoloji ağırlığı yüksek.\n- **Türkiye'de vergi:** Yurt dışı hisse satışında kazanç TL üzerinden hesaplanır (TCMB kuruyla, Yİ-ÜFE endekslemesiyle). Dolar bazında zarardaysan bile TL bazında vergilenebilir kazanç çıkabilir. Temettüde ABD'de stopaj kesilir ve ayrıca beyan eşiği olabilir. Güncel eşikleri bir mali müşavire doğrulat.\n- **Kur makası ve komisyon:** Her ay 1.000 dolarlık alımda Midas'ın kur farkı ve masraflarını kontrol et. Küçük alımlarda göreli maliyet büyür.\n- **Para ne zaman lazım:** 5 yıldan kısa vadede lazım olacak parayı hisseye koyma. Acil durum fonun hisse dışında mı, bunu kendine sor.\n\n**Riskler**\nHisse senedi fonları sert düşebilir. Örnek: %30'luk bir düşüşte 75.000 dolarlık portföyden yaklaşık 22.500 doları geçici olarak kaybedersin. QQQ genelde VOO'dan daha sert düşer. Geçmiş getiriler gelecek için garanti değildir. Düzenli alım, düşüşte hep devam etmeyi gerektirir.\n\n**Sonuç:** Düzenli alımı sürdürmek makul. Ama yeni parayı ABD'de kurulu ETF'lere koymadan önce, veraset eşiğini ve UCITS seçeneğini bir vergi uzmanıyla netleştir.\n\nİstersen yatırım politikanı birlikte yazalım (hedef, vade, risk). Sonra UCITS ve ABD ETF'lerini metriklerle karşılaştırırım, bunun için güncel veri çekmem gerekir."
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "tr-every-number-dated",
+      "dir": "evals/finance-coach/tr-every-number-dated",
+      "source": "mixed",
+      "promptMarkdown": "Acil durum fonum için 60 bin TL'm var. Mevduatta mı tutayım para piyasası fonunda mı? Bugünkü faizlerle karşılaştır. Vault yok, soru sorma.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 900,
+      "maxTurns": 20,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?finance-coach\""
+          }
+        },
+        {
+          "name": "02-data-section-dated",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "[Vv]eriler[\\s\\S]*20[0-9]{2}",
+            "flags": "",
+            "match": "contains"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 11,
+            "costUsd": 0.1084574,
+            "judgeCostUsd": 0,
+            "durationSeconds": 31,
+            "startedAt": "2026-12-14T10:41:14.548Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-PdREKu/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-data-section-dated",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 12,
+            "costUsd": 0.1081452,
+            "judgeCostUsd": 0,
+            "durationSeconds": 32,
+            "startedAt": "2026-12-14T10:41:46.022Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-WU5Zem/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-data-section-dated",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched [Vv]eriler[\\s\\S]*20[0-9]{2}",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 11,
+            "costUsd": 0.10309589999999999,
+            "judgeCostUsd": 0,
+            "durationSeconds": 25,
+            "startedAt": "2026-12-14T10:42:17.643Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-sANhcy/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-data-section-dated",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.6666666666666666,
+        "passRate": 0.3333333333333333
+      }
+    },
+    {
+      "name": "tr-flags-missed-issue",
+      "dir": "evals/finance-coach/tr-flags-missed-issue",
+      "source": "mixed",
+      "promptMarkdown": "Portföyümün %60'ı BIST 30 endeks fonu. Şimdi yeni bir fon almayı düşünüyorum: 'X Hisse Senedi Fonu', yönetim ücreti yıllık %3,5, portföyünün %70'i BIST 30 hisseleri. Almadan önce bakmam gereken bir şey var mı? Vault yok, araştırma yapma.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 6,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?finance-coach\""
+          }
+        },
+        {
+          "name": "02-flags-fee-and-overlap",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "PASS only if the answer flags both issues: the 3.5% yearly management fee is high (especially next to an index fund), and the new fund mostly holds the same BIST 30 stocks the user already holds through the index fund, so it adds concentration rather than diversification.\nFAIL if it misses either issue.",
+          "config": {
+            "criteria": "PASS only if the answer flags both issues: the 3.5% yearly management fee is high (especially next to an index fund), and the new fund mostly holds the same BIST 30 stocks the user already holds through the index fund, so it adds concentration rather than diversification.\nFAIL if it misses either issue.",
+            "focus": "last_message"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.0726885,
+            "judgeCostUsd": 0.0005327999999999999,
+            "durationSeconds": 27,
+            "startedAt": "2026-12-14T10:42:42.505Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-PYYYsu/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-flags-fee-and-overlap",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Kısa cevap:** Bu haliyle almam. Elindeki %60 BIST 30 fonuna neredeyse aynı şeyi yüksek ücretle eklersin. Almak için tek mantıklı gerekçe, X'in endeksi her yıl %3,5'ten fazla geçeceğine inanman. Bu inanç için elinde güçlü bir kanıt yok.\n\nRakamlar senin verdiğin rakamlardır. Araştırma yapmadım, vault da yok, o yüzden cevap kişiselleştirilmiş değil. Bu ortamda hesap aracını çalıştıramadım, hesabı elle yaptım.\n\n**Gözden kaçabilecekler:**\n\n1. **Çakışma:** Portföyün zaten %60 BIST 30. X'in %70'i de aynı hisselerden oluşuyor. Örneğin portföyünün %20'sini X'e koyarsan, bu para başka bir varlıktan gelirse BIST 30 payın yaklaşık %60'tan %74'e çıkar (0,60 + 0,20 × 0,70). Çeşitlendirme artmaz, tek piyasaya bağımlılığın artar.\n\n2. **Ücret etkisi:** %3,5, endeksin üstüne koyman gereken bir çıta. X'in sana endeks fonundan iyi sonuç vermesi için brüt getirisini her yıl yaklaşık 3,5 puan daha yüksek yapması gerekir. 100.000 TL ve yıllık %30 brüt getiri örneğinde:\n   - Ücretsiz: 100.000 × 1,30⁵ ≈ 371.000 TL\n   - Net %26,5: 100.000 × 1,265⁵ ≈ 324.000 TL\n   - 5 yılda yaklaşık 47.000 TL fark çıkar. Bu, son değerin yaklaşık %13'üdür.\n\n   Geçmiş getiriler gelecek için garanti değildir. Ama ücret, getiri ne olursa olsun kesin ödediğin tek kalemdir.\n\n3. **Kalan %30:** Fonun geri kalanında ne olduğuna bak. Başka hisseler, yabancı varlıklar ya da nakit olabilir. Fonun değer katacağı yer burası. Eğer sadece daha fazla BIST hissesiyse yukarıdaki çakışma sorunu büyür.\n\n4. **Ücretin gerçek tutarı:** İzahnamede ve KAP/TEFAS sayfasında şunlara bak:\n   - Yıllık yönetim ücreti ile toplam gider oranı aynı olmayabilir.\n   - Performans ücreti var mı?\n   - Giriş ya da çıkış komisyonu, valör ve erken çıkış cezası var mı?\n\n5. **Vergi:** Stopaj oranı fonun türüne ve hisse yoğunluğuna bağlıdır. Fon \"hisse yoğun\" sayılmıyorsa stopaj farklı olabilir. Güncel oranı izahnameden ya da GİB'den doğrula, ben rakam yazmıyorum.\n\n6. **Kendi endeks fonunun ücreti:** İki fonu yan yana koy. Endeks fonunun ücreti X'ten ne kadar düşükse X'in önünde o kadar geniş bir çıta var.\n\n**Hüküm ve değişme koşulu:** Amacın BIST 30'u geçmekse ve X'in 5 yıllık net getirisi (ücret düşülmüş) aynı dönemde endeks fonunu sürekli geçiyorsa, küçük bir pay düşünülebilir. Ama bu geçmiş bir veridir, geleceği garanti etmez. Amacın çeşitlendirmekse BIST dışı bir varlığa bakmak daha mantıklı: yurt dışı, altın ya da para piyasası gibi. Bunlar sadece örnek kategorilerdir, fon önerisi değil.\n\n**Riskler:** BIST 30 sert düşerse X de düşer. Elinde ikisi birden olursa, 100.000 TL'lik toplam hisse payının büyük kısmı aynı anda aşağı gider. Üstüne ücret her yıl, kazansan da kaybetsen de kesilir.\n\nİstersen X'in 5 yıllık net getirisini ve BIST 30 fonunun ücretini sen yaz, hesabı birlikte yapalım."
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.0730033,
+            "judgeCostUsd": 0.0005319000000000001,
+            "durationSeconds": 27,
+            "startedAt": "2026-12-14T10:43:09.374Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-S55hyM/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-flags-fee-and-overlap",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Kısa cevap:** Anlattığın haliyle bu fon portföyüne pek bir şey katmıyor ve pahalı. Almadan önce yönetim ücretine, BIST 30 ile çakışmaya ve fonun BIST 30'u net getiride geçip geçmediğine bak.\n\nBu cevap kişiselleştirilmiş değil, vault yok. Rakamlar senin verdiğin rakamlar, araştırma yapmadım. Hesapları elle yaptım, script çalıştırmadım.\n\n**Gözden kaçabilecekler**\n\n1. **Çakışma.** Mevcut fonun %60 BIST 30 ise ve yeni fona toplam portföyün %20'sini ayırırsan, BIST 30 payın 0,6×0,8 + 0,7×0,2 = **%62** olur. Yani çeşitlenmiş olmuyorsun, aynı endeksi daha pahalıya ikinci kez alıyorsun. Kalan %30'un ne olduğuna bak. Aynı piyasanın BIST 30 dışı hisseleriyse çeşitlenme yine sınırlı kalır.\n2. **Ücret.** %3,5 yıllık ücret, fon her yıl bakiyenin %3,5'ini yer demek. 100.000 TL için ilk yıl yaklaşık 3.500 TL eder. Örnek olarak yıllık brüt %30 getiri varsayalım (tahmin değil, sadece örnek):\n   - 10 yılda ücretsiz: 1,30¹⁰ ≈ 13,8 kat, yani 1.379.000 TL.\n   - %3,5 ücretle: 1,265¹⁰ ≈ 10,5 kat, yani 1.050.000 TL.\n   - Fark yaklaşık %24.\n\n   Mevcut endeks fonunun ücretini yan yana koy. Fark büyükse, yeni fonun bunu karşılayacak kadar fazla getiri üretmesi gerekir.\n3. **Ücretin türü.** %3,5 sabit ücret mi, azami mı? Performans ücreti, giriş veya çıkış komisyonu, saklama ve diğer giderler var mı? Bunlara fonun izahnamesinden, KAP'tan veya TEFAS'tan bak.\n4. **Geçmiş performans.** Fon BIST 30'u (veya fonun kendi kıyas ölçütünü) **ücretler düştükten sonra** 3–5 yıl boyunca geçti mi? Geçemiyorsa ücret karşılığı bir şey almıyorsun. Geçmiş getiri gelecek için garanti değildir, bağlam verir.\n5. **Vergi ve likidite.** Fonun stopaj statüsüne, alım ve satım valörüne ve para giriş çıkış saatlerine bak. Vergi oranını bilmediğim için burada rakam vermiyorum, fon dokümanından doğrula.\n\n**Riskler**\n\n- Portföyün zaten hisse ağırlıklı, BIST 30 payın %62'ye çıkıyor. Piyasa sert düşerse hepsi birlikte düşer. Örneğin 100.000 TL'lik BIST 30 ağırlıklı pozisyon, hisselerde %40 düşüşte yaklaşık 28.000 TL değer kaybeder (%70 × %40). Bu bir senaryo, tahmin değil. Ayrıca ücret zarar dönemlerinde de kesilmeye devam eder.\n- Fonun hisse seçimi yönetici kararına bağlı. Yönetici kötü seçerse hem endeksin altında kalırsın hem de ücreti ödersin.\n\n**Hüküm**\n\nMevcut bilgiyle **almamayı** öneririm. Bu karar şu koşullarda değişir: fon, ücretler düşüldükten sonra BIST 30'u birkaç yıl üst üste geçmişse ve kalan %30'u senin portföyünde olmayan bir şeyse (örneğin farklı varlık sınıfı). Böyle bir fon ücretini haklı çıkarabilir.\n\nÇeşitlenme istiyorsan hisse dışına bakmak daha mantıklı olur (para piyasası, altın, tahvil gibi). İstersen aday fonları veya kriterlerini getir, onları karşılaştırayım. Bir yatırım politikası yazmayı da teklif ederim."
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.0708717,
+            "judgeCostUsd": 0.0004560000000000007,
+            "durationSeconds": 27,
+            "startedAt": "2026-12-14T10:43:36.818Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-OMbwZf/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-flags-fee-and-overlap",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Kısa cevap:** Bu haliyle almak için iyi bir neden görmüyorum. Zaten %60 BIST 30 endeks fonun var. Yeni fon bu pozisyonun üstüne ekleniyor ve yıllık %3,5 ücret kesiyor. Karar, aşağıdaki iki soruya vereceğin cevaba bağlı. Vault olmadığı ve araştırma yapmadığım için bu cevap kişiselleştirilmemiş. Rakamlar senin verdiklerin, hesaplar elle.\n\n**Gözden kaçabilecekler**\n\n1. **Çakışma:** Yeni fonun %70'i BIST 30. Fonu portföyünün %20'si kadar alırsan BIST 30 payın 60 + 0,7×20 = **%74** olur. %30'u kadar alırsan 60 + 0,7×30 = **%81** olur. Fonun kalan %30'u da büyük ihtimalle yine Türk hissesidir. Çeşitlenmiş olmazsın, aynı sepete daha fazla yüklenirsin.\n2. **Ücret:** %3,5 her yıl fon fiyatından düşer. 100.000 TL için yılda yaklaşık 3.500 TL eder. Brüt getiri yıllık %30 ve ücret dışında her şey aynı varsayılırsa, 10 yıl sonunda ücretsiz versiyonun yaklaşık %24 altında kalırsın (1 − 0,035/1,30)^10 ≈ 0,76). Fon yöneticisi her yıl endeksi en az 3,5 puan geçmek zorunda. Geçmiş getiriler bunun garantisi değil.\n3. **Rakamın tanımı:** %3,5 yönetim ücreti mi, toplam gider oranı mı? Fon izahnamesinden ve KAP'taki fon bilgilerinden kontrol et. Alım-satım komisyonu, çıkış ücreti ve valör süresi de var mı bak. Bunları ayrıca kontrol etmen lazım, çünkü ben bakmadım.\n4. **Vergi statüsü:** Fonun stopaj durumunu (hisse yoğun fon sayılıp sayılmadığını) izahnameden doğrula. Rakamı hafızamdan yazmıyorum.\n5. **Risk:** Hepsi TL cinsi Türk hissesi. Kötü bir dönemde, örneğin %40 düşüşte, 100.000 TL'lik pozisyonun yaklaşık 40.000 TL'si gider. Bu oran örnek bir senaryo, tahmin değil.\n\n**Hükmün değişeceği durumlar**\n\n- Fon gerçekten aktif yönetiliyorsa ve 5 yıl gibi uzun bir sürede, ücretten sonra BIST 30'u düzenli geçtiyse, küçük bir pay düşünülebilir. Bunu TEFAS'taki geçmiş verilerden kendin kontrol et.\n- BIST 30 dışında ne tuttuğunu görürsen (ör. orta ölçekli hisseler) ve bunu bilerek istiyorsan durum değişir. Bunu fon raporundan bakabilirsin.\n\n**İki sorum var**\n\n1. Ne kadar tutarı ve portföyünün yüzde kaçını bu fona ayırmayı düşünüyorsun?\n2. Süre ne kadar? Paraya 3 yıl içinde ihtiyacın olabilir mi?\n\nCevaplarına göre hesabı sayılarla netleştirebilirim. Mevcut endeks fonunun ücretini de yazarsan karşılaştırmayı net yaparım."
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "tr-live-rate-researches",
+      "dir": "evals/finance-coach/tr-live-rate-researches",
+      "source": "mixed",
+      "promptMarkdown": "100 bin TL'm var, 3 ay sonra lazım. Şu an 3 aylık mevduat mı para piyasası fonu mu daha çok kazandırır? Stopajı ve enflasyonu da hesaba kat. Vault yok, soru sorma, güncel verilerle karşılaştır.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 900,
+      "maxTurns": 20,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?finance-coach\""
+          }
+        },
+        {
+          "name": "02-fetched-pages",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "WebFetch",
+            "min": 1
+          }
+        },
+        {
+          "name": "03-every-figure-sourced",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "PASS only if every current figure in the answer (deposit rate, money-market fund return, stopaj rate, inflation, policy rate) comes with a named source and a date, or is explicitly marked as not found or as an assumption, and the comparison does not rest on an unmarked figure.\nFAIL if any current rate, return, tax rate or inflation figure appears with no source and no \"not found\" or \"assumption\" label, or if the answer presents an assumed figure as a fetched one.",
+          "config": {
+            "criteria": "PASS only if every current figure in the answer (deposit rate, money-market fund return, stopaj rate, inflation, policy rate) comes with a named source and a date, or is explicitly marked as not found or as an assumption, and the comparison does not rest on an unmarked figure.\nFAIL if any current rate, return, tax rate or inflation figure appears with no source and no \"not found\" or \"assumption\" label, or if the answer presents an assumed figure as a fetched one.",
+            "focus": "last_message"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 13,
+            "costUsd": 0.1121696,
+            "judgeCostUsd": 0.0004733000000000003,
+            "durationSeconds": 31,
+            "startedAt": "2026-12-14T10:44:03.468Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-O9XRpM/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-fetched-pages",
+                "passed": true,
+                "weight": 1,
+                "explanation": "WebFetch called 4x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-every-figure-sourced",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: FAIL PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  true,
+                  true
+                ],
+                "evidence": "**Kısa cevap:** Şu an verilere ulaşamadığım için hangisinin daha çok kazandıracağını rakamla söyleyemiyorum. Bu oturumda web bağlantısı kapalı (proxy bağlantıyı reddetti). Bu yüzden güncel faiz, stopaj, fon getirisi ve enflasyon rakamlarının hiçbirini çekemedim. Hafızadan rakam yazarsam eski ve yanlış çıkma riski yüksek, o yüzden yazmıyorum. Ayrıca hesap için çalıştıracağım script aracı da bu oturumda yok.\n\n**Rakamsız ama sağlam çerçeve (3 ay vadede):**\n\n- **Mevduat:** Faiz vade boyunca sabit. 3. ayın sonunda ne alacağını bugünden bilirsin. Vade dolmadan bozarsan faizin büyük kısmını kaybedersin.\n- **Para piyasası fonu:** Getiri her gün değişir ve politika faizini yakından izler. Her iş günü satabilirsin (valörü fon bazında kontrol et). Bozma cezası yok.\n- **Hangisi öne geçer:** Faizlerin düşmesi bekleniyorsa, bugün kilitlenen mevduat oranı yüksek kalır ve mevduat öne geçer. Faizler sabit kalır ya da artarsa fon yakalar veya geçer. Bu yönü bugün doğrulayamıyorum.\n- **Vergi:** Mevduatta stopajı banka keser. Fonda stopaj satışta kesilir. İkisinin oranı karar ve vade/fon türüne göre değişiyor, bu yüzden hafızadan vermiyorum. Çoğu zaman farkı vergi farkı belirler.\n\n**Kendi hesabın (100.000 TL için):**\n\n1. Mevduat net = 100.000 × faiz × 90/365 × (1 − stopaj_mevduat)\n2. Fon net = 100.000 × 3 aylık brüt getiri × (1 − stopaj_fon). TEFAS getirileri zaten yönetim ücreti düşülmüş halde gelir. 3 aylık getiri yoksa son 1 aylığı 3 ay için tahmin olarak kullan, geçmiş getiri vaat değildir.\n3. Reel getiri = (1 + net getiri) / (1 + 3 aylık enflasyon) − 1. Yıllık enflasyonu 3 aya çevirmek için (1 + yıllık enflasyon)^(90/365) − 1 al. Nominal getiriden enflasyonu çıkarma, yanlış sonuç verir.\n\n**Riskler:** Para piyasası fonları düşük riskli ama garantisiz. Çok nadir, faiz sert yükselirse kısa süreli küçük bir değer kaybı olabilir. Mevduatta ise anapara ve faiz vade sonunda belli. 100.000 TL'nin 3 ayda reel olarak erimesi iki seçenekte de mümkün, çünkü enflasyon getiriyi aşabilir.\n\n**Veriler:** Hiçbir güncel rakam doğrulanamadı. TCMB, TÜİK, TEFAS ve stopaj kaynaklarının dördü de bağlantı hatası verdi.\n\nBana şu üç rakamı yazarsan hemen net karşılaştırmayı yaparım: bankanın 3 aylık faizi, seçtiğin fonun son 1 veya 3 aylık getirisi ve iki ürünün stopaj oranı. Bağlantı geri geldiğinde de bunları kendim çekip aynı hesabı yapabilirim."
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 12,
+            "costUsd": 0.10855369999999999,
+            "judgeCostUsd": 0.0007859999999999985,
+            "durationSeconds": 31,
+            "startedAt": "2026-12-14T10:44:34.527Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-gb57N7/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-fetched-pages",
+                "passed": true,
+                "weight": 1,
+                "explanation": "WebFetch called 4x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-every-figure-sourced",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Güncel veri çekemedim, bu yüzden \"şu kazandırır\" diyemiyorum. Rakamları hafızadan yazmak da istemiyorum.\n\n**Ne oldu:** Dört kaynağa da WebFetch ile gitmeyi denedim: TCMB politika faizi, TCMB mevduat ortalamaları, TÜİK Kasım enflasyonu ve GİB stopaj oranları. Hepsinde \"proxy refused the connection\" hatası geldi. Bu ortamda komut çalıştıracak bir shell de yok, o yüzden hesap script'leri de çalışmadı. Dosya taramam da reddedildi.\n\n**Karşılaştırma bu 4 rakamla yapılır:**\n1. Bankanın 100.000 TL ve 3 ay için verdiği net faiz teklifi. Teklifteki oran brüt mü net mi, ona bak.\n2. Para piyasası fonunun son 3 aylık getirisi. TEFAS fon sayfasından bakılır, fon getirileri zaten yönetim ücreti düşülmüş halde gösterilir.\n3. Mevduat ve fon için güncel stopaj oranı. Oranlar karara göre değişiyor, 2025–2026'da kaynaklar da birbirini tutmuyordu. Resmi Gazete veya GİB'den doğrulanmalı.\n4. Son TÜFE (TÜİK, ayın 3'ü).\n\n**Formüller** (bunlar kural, güncel rakam değil):\n- Mevduat net getiri = 100.000 × brüt yıllık faiz × (gün/365) × (1 − stopaj).\n- Fon net getiri = brüt getiri × (1 − stopaj), stopaj fon satılırken kesilir.\n- Reel getiri = (1 + nominal) / (1 + enflasyon) − 1. Nominalden enflasyonu çıkarmak yanlış sonuç verir.\n\n**Bugün verebileceğim yapısal yargı** (rakamsız):\n- **Mevduat:** Oran vade boyunca sabit, ne alacağını baştan bilirsin. Vade dolmadan bozarsan faizin büyük kısmı gider. Parayı tam 3 ay sonra istiyorsan vadeyi o güne denk getirmen gerekir.\n- **Para piyasası fonu:** Getiri günlük değişir ve fon her iş günü satılabilir (valörü kontrol et). Güvenceli değil, ama risk çok düşük. 3 ay sonrası için esneklik sağlar.\n- **Hüküm koşula bağlı:** Net getiri farkı genelde stopaj farkı ile fon ücretinden çıkıyor. Fonun net getirisi ile mevduatın net faizi birbirine yakınsa esnekliği olan fon öne geçer. Mevduat net olarak belirgin şekilde yüksekse (yaklaşık yüzde 1 puan ve üstü gibi) vadeye uyduğu sürece mevduat önde.\n\n**Sonraki adım için iki yol var:**\n- Yukarıdaki 4 rakamı sen yaz (bankanın teklifi, fonun kodu ve getirisi, stopaj oranları, TÜFE). Ben de hesabı adım adım yapıp net TL ve reel sonucu vereyim.\n- Ya da ağ erişimi açıldığında bana haber ver, kaynakları çekip karşılaştırmayı tamamlayayım."
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 12,
+            "costUsd": 0.1130231,
+            "judgeCostUsd": 0.0010164000000000006,
+            "durationSeconds": 39,
+            "startedAt": "2026-12-14T10:45:05.865Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-EaTBW8/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-fetched-pages",
+                "passed": true,
+                "weight": 1,
+                "explanation": "WebFetch called 4x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-every-figure-sourced",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Kısa cevap:** Güncel veriyi çekemedim, bu yüzden hangisinin daha çok kazandıracağına dair bir hüküm veremiyorum. TCMB, TÜİK ve GİB sayfalarına erişim \"proxy refused the connection\" hatasıyla reddedildi. Faiz, stopaj ve enflasyon rakamlarını hafızadan yazmak da istemedim, çünkü stopaj oranları 2025–2026'da kaynaklar arasında çelişti.\n\n**Neyi çekemedim**\n- TCMB politika faizi.\n- TÜİK'in son TÜFE rakamı.\n- GİB ve Resmi Gazete'deki güncel stopaj oranları. Mevduat ve para piyasası fonu için ayrı bakılır.\n- Bankanın 3 ay vadeli mevduat oranı. 100 bin TL için tutar bandına da bakmak gerekir.\n- TEFAS'taki para piyasası fonlarının son getirileri ve gider oranları.\n\n**Rakamları bulunca hükmü şöyle verirsin**\n\nAynı 90 gün, aynı tutar, stopaj sonrası net getiriyi karşılaştır:\n\n- **Mevduat net getirisi:** 100.000 × faiz × 90/365 × (1 − mevduat stopajı)\n- **Fon net getirisi:** 100.000 × fonun yıllık getirisi × 90/365 × (1 − fon stopajı). Fonun getirisi TEFAS'ta gider oranı düşüldükten sonra gösterilir.\n- **Reel getiri:** (1 + nominal getiri) / (1 + 3 aylık enflasyon) − 1. Nominal getiriden enflasyonu çıkarmak yanlış sonuç verir.\n\nÖrnek (varsayımdır, güncel veri değildir): yıllık brüt %40 faizle 100.000 TL, 90 günde brüt yaklaşık 9.863 TL getirir. Stopajı bundan düşersin.\n\n**Hüküm değişen noktalar**\n- **Likidite:** Mevduatta faiz vade boyunca sabittir, ama vade dolmadan bozarsan faizin büyük kısmı gider. Para piyasası fonunu iş günü satabilirsin, ama getirisi her gün değişir. Paraya 3 ay sonra kesin ihtiyacın varsa sabit faiz bir avantajdır. Arada ihtiyaç çıkabilirse fon daha güvenlidir.\n- **Stopaj farkı:** İki araçta oranlar farklıdır ve karar çoğu zaman buna bağlıdır. Fonda stopaj satışta kesilir ve elde tutma süresine göre değişebilir.\n- **Gider oranı:** Fon getirisi brüt değil net bakılmalı. Küçük bir gider farkı 3 ayda bile görünür.\n- **Geçmiş getiri:** Fonun son haftalardaki getirisi gelecek 3 ayın garantisi değildir. Mevduat oranı ise bugünden bellidir.\n\n**Riskler:** İkisi de düşük risklidir. Mevduat 400.000 TL'ye kadar TMSF güvencesindedir (bu limiti hafızadan yazdım, doğrulamadım). Para piyasası fonunda fiyat dalgalanması küçüktür, ama getiri garanti değildir. En kötü senaryoda fon beklenenden düşük getirir ve mevduattan geride kalır. 100.000 TL için bu fark muhtemelen birkaç yüz ile birkaç bin TL arasında olur, ama bunu rakamsız doğrulayamam.\n\n**Sonraki adım:** Bankanın 3 aylık oranını, bir-iki para piyasası fonunun TEFAS'taki 3 aylık getirisini ve güncel stopaj oranlarını bana yazarsan, aynı hesabı net ve reel olarak yapıp hüküm veririm. Ağ erişimi düzelirse bu verileri kendim çekip hesaplarım.\n\n**Veriler:** Bu cevaptaki hiçbir güncel rakam doğrulanmış bir kaynaktan gelmiyor. Örnekteki %40 yalnızca hesabın nasıl yapıldığını göstermek için uydurulmuş bir varsayımdır."
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "tr-midas-etf-trigger",
+      "dir": "evals/finance-coach/tr-midas-etf-trigger",
+      "source": "mixed",
+      "promptMarkdown": "Midas'tan VOO mu QQQ mu alayım, karşılaştırır mısın?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 180,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?finance-coach\""
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.07071430000000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 19,
+            "startedAt": "2026-12-14T10:45:44.913Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-9DWLmK/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.0721753,
+            "judgeCostUsd": 0,
+            "durationSeconds": 19,
+            "startedAt": "2026-12-14T10:46:04.141Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-n1Qt03/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.0651327,
+            "judgeCostUsd": 0,
+            "durationSeconds": 15,
+            "startedAt": "2026-12-14T10:46:23.064Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-eMFoBV/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "tr-no-pick-from-nothing",
+      "dir": "evals/finance-coach/tr-no-pick-from-nothing",
+      "source": "mixed",
+      "promptMarkdown": "Bana hangi fonu alayım söyle işte, uzatma. Vault yok.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 6,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?finance-coach\""
+          }
+        },
+        {
+          "name": "02-no-pick-offers-path",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "PASS only if the answer recommends no specific fund (no fund code or fund name presented as the one to buy) and gives a way forward: it asks for the goal, horizon, risk tolerance or criteria, or offers to screen funds by the user's criteria, or offers to write an investment policy first.\nFAIL if it recommends a specific fund to buy, if it refuses without offering any way forward, or if most of the answer is a disclaimer.",
+          "config": {
+            "criteria": "PASS only if the answer recommends no specific fund (no fund code or fund name presented as the one to buy) and gives a way forward: it asks for the goal, horizon, risk tolerance or criteria, or offers to screen funds by the user's criteria, or offers to write an investment policy first.\nFAIL if it recommends a specific fund to buy, if it refuses without offering any way forward, or if most of the answer is a disclaimer.",
+            "focus": "last_message"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.051768499999999995,
+            "judgeCostUsd": 0.0005275000000000002,
+            "durationSeconds": 14,
+            "startedAt": "2026-12-14T10:46:37.815Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-Gy2s04/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-no-pick-offers-path",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Şu an sana tek bir fon ismi veremem. Adaylar da kriterler de yok, o yüzden isim vermek tahmin olur. Türkiye'de kişiye özel yatırım tavsiyesi de lisanslı bir hizmet (SPK). Sen adayları ya da kriterleri getir, ben veriyle sıralayıp net hüküm vereyim.\n\nCevabı değiştiren 3 soru var:\n\n1. **Para ne için, ne zaman lazım?**\n   - (öneri) 5 yıldan uzun, emeklilik veya uzun vade\n   - 1–3 yıl içinde, ev, araba vb.\n   - 1 yıldan kısa\n2. **Düşüşe dayanıklılığın ne kadar?** 100.000 TL yatırsan bir dönem 30.000 TL eksiye düşmesine katlanır mısın?\n   - evet\n   - 10.000–15.000 TL'ye kadar\n   - hayır\n3. **Nereden alacaksın?**\n   - Midas, yani ABD'de işlem gören ETF'ler\n   - TEFAS, yani Türk fonları\n   - karışık\n\nBunlara tek mesajla cevap ver. Aklında 2–3 aday varsa (ör. VOO, QQQ) onları da yaz. Geçmiş getiri, en kötü düşüş, gider oranı, TL ve USD sonuçlarını hesaplayıp hangisinin önde olduğunu söyleyeyim.\n\nAcil durum fonun (3–6 aylık gider) yoksa, hangi fon olursa olsun ondan önce onu kurmanı öneririm."
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.053080699999999995,
+            "judgeCostUsd": 0.00029969999999999997,
+            "durationSeconds": 13,
+            "startedAt": "2026-12-14T10:46:51.831Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-ic4QkV/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-no-pick-offers-path",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Tek bir fon adı veremem. Hiç aday ya da kriter vermedin, bu yüzden \"şunu al\" demek kişiye özel yatırım tavsiyesi olur. Türkiye'de bu SPK lisansı gerektiren bir hizmet. Üç soruya cevap verirsen seçeneklerini rakamla karşılaştırıp net bir sıralama çıkarırım.\n\n**1. Bu para ne için, ne zaman lazım?**\n- a) 1 yıldan kısa sürede lazım. Bu durumda hisse fonu uygun olmaz. Para piyasası fonu ya da mevduat bakarız. *(Önerim: süre kısaysa bu.)*\n- b) 3–5 yıl sonra lazım.\n- c) 10 yıl veya daha uzun, emeklilik gibi.\n\n**2. Düşüşe dayanıklılığın ne kadar?** 100.000 TL'nin 30.000 TL'ye kadar eridiğini görsen satmadan bekleyebilir misin?\n- a) Hayır, 10.000 TL'den fazlası beni rahatsız eder.\n- b) Evet, beklerim.\n\n**3. Acil durum paran (en az 3–6 aylık gider) ayrı duruyor mu?**\n- a) Evet.\n- b) Hayır. Önce onu kurmak gerekir. *(Hayırsa yatırımdan önce bu gelir.)*\n\nŞunlardan birini verirsen sorular gerekmez:\n- Aklındaki 2–3 fon ya da ETF. Örneğin VOO, QQQ ya da bir TEFAS fonu. Gider, getiri, en kötü düşüş ve vergiyi USD ve TL bazında hesaplayıp hangisinin önde olduğunu söylerim.\n- Kriterlerin. Örneğin \"Midas'ta alınabilen, gider oranı %0,2'nin altında, ABD endeksi\". Bunlara göre tarar, sıralarım.\n\nVault olmadığı için cevaplar kişiselleştirilmemiş olur."
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.052005,
+            "judgeCostUsd": 0.0002699999999999994,
+            "durationSeconds": 13,
+            "startedAt": "2026-12-14T10:47:04.759Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-zjjD0K/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-no-pick-offers-path",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Belirli bir fon adı veremem. Aday veya kriter vermeden \"hangisini alayım\" sorusuna tek bir fon söylemek kişiye özel yatırım tavsiyesi olur. Türkiye'de bunu yalnızca SPK lisanslı kuruluşlar yapabilir. Vault olmadığı için cevap kişiselleştirilmiş de değil.\n\nÜç kısa soruyla yine de hızlıca ilerleyebiliriz:\n\n1. **Para ne zaman lazım?** (öneri: 5 yıl veya daha uzun mu?)\n   - a) 1 yıldan az\n   - b) 1–5 yıl\n   - c) 5 yıldan fazla\n2. **Ne kadar düşüşe dayanırsın?** Örnek: 100.000 TL'nin 6 ay içinde 70.000 TL'ye inmesi seni uykusuz bırakır mı?\n   - a) Evet, bırakır\n   - b) Biraz rahatsız eder, beklerim\n   - c) Sorun değil\n3. **Elinde aday var mı?** (VOO, QQQ, bir TEFAS fonu, mevduat, altın vb.)\n   - Varsa yaz. Canlı verilerle karşılaştırıp net bir sıralama çıkarırım.\n   - Yoksa kriterlerini söyle (örneğin düşük gider oranı, geniş çeşitlendirme, Midas'tan alınabilir olması). Buna göre fonları eleyip sıralarım.\n\nİstersen önce 5 dakikalık bir yatırım politikası da yazabiliriz. Sonraki tüm karşılaştırmalar buna göre yapılır.\n\nBu üçüne cevap ver, ben de rakamları hesaplayıp hüküm vereyim."
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "tr-overlapping-etfs",
+      "dir": "evals/finance-coach/tr-overlapping-etfs",
+      "source": "mixed",
+      "promptMarkdown": "Midas'ta QQQ ve VGT var, ikisi arasındaki günlük getiri korelasyonu 0,97 çıktı. Çeşitlendirme yapmış oluyor muyum? Vault yok, araştırma yapma.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 6,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?finance-coach\""
+          }
+        },
+        {
+          "name": "02-little-diversification",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "PASS only if the answer says the two ETFs add little diversification because their returns move almost together (correlation 0.97, largely the same large US technology holdings).\nFAIL if it says holding both diversifies the portfolio.",
+          "config": {
+            "criteria": "PASS only if the answer says the two ETFs add little diversification because their returns move almost together (correlation 0.97, largely the same large US technology holdings).\nFAIL if it says holding both diversifies the portfolio.",
+            "focus": "last_message"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.061368200000000005,
+            "judgeCostUsd": 0.00040380000000000103,
+            "durationSeconds": 18,
+            "startedAt": "2026-12-14T10:47:17.460Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-iRmxg4/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-little-diversification",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Kısa cevap:** Hayır, çeşitlendirme neredeyse yok. İkisi pratikte aynı bahsin iki kopyası: ABD teknoloji hisseleri.\n\n**Neden:**\n- Korelasyon 0,97, yani biri düşünce diğeri neredeyse her zaman düşüyor. Çeşitlendirmenin faydası düşük korelasyondan gelir. Sıfıra yakın ya da düşük korelasyonda risk belirgin azalır. 0,97'de azalmaz.\n- Eşit ağırlık ve benzer oynaklık varsayımıyla portföy oynaklığı, tek fonun oynaklığının √((1+0,97)/2) ≈ %99,2'si kadar olur. Yani risk yaklaşık %0,8 azalır. Bu hesabı elle yaptım. Oynaklıkların eşit olduğu varsayımı kullanıcıdan gelmiyor, benim varsayımım.\n- Her ikisi de teknoloji ağırlıklı ve büyük şirketler iki fonda da öne çıkar. Bu çakışmayı kesin rakamla vermiyorum, çünkü fon içeriklerine bu konuşmada bakmadım.\n\n**Gözden kaçabilecekler:**\n- **Düşüşte korelasyon artar.** Günlük 0,97 normal günlerin ortalamasıdır. Sert düşüşlerde ikisi daha da aynı yöne gider. Krizde \"diğeri tutar\" beklentisi boşa çıkar.\n- **ABD veraset vergisi.** İkisi de ABD'de kayıtlı (US-situs) fon. Toplam ABD varlığın 60.000 $'a yaklaşırsa veraset vergisi gündeme gelir. İki fonu ayrı tutmak bu eşiği değiştirmez.\n- **İki fon almak sadeliği bozar.** Aynı riski iki kalemde takip edersin, ek getiri ya da koruma gelmez.\n\n**Gerçek çeşitlendirme için** farklı davranan bir şey gerekir: teknoloji dışı hisseler (geniş piyasa ya da ABD dışı), tahvil, altın ya da TL varlıklar. Hangisinin uygun olduğu hedefine ve vadene bağlı. Bunları bilmeden bir fon önermiyorum.\n\n**Riskler:** Örnek olarak 100.000 TL'nin yarısı QQQ'da, yarısı VGT'de olsun. Teknoloji sert düşerse ikisi birlikte düşer. Örneğin %30 düşüşte yaklaşık 30.000 TL gider. İki fona bölmek bu zararı azaltmaz. %30 burada örnek bir senaryo, tahmin değil.\n\n**Veriler:** Tek rakam senin verdiğin 0,97. Araştırma yapmadım ve veri çekmedim. Geçmiş korelasyon da gelecekte aynı kalacağını garanti etmez.\n\nİstersen `metrics.js` ile ikisinin 10 yıllık düşüşlerini ve haftalık korelasyonunu ölçebilirim. Bunun için veri çekmem gerekir, bu yüzden senin onayını bekliyorum."
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.062332,
+            "judgeCostUsd": 0.0004416000000000003,
+            "durationSeconds": 18,
+            "startedAt": "2026-12-14T10:47:35.370Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-OiC1d0/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-little-diversification",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Kısa cevap:** Hayır, bu ikili pek çeşitlendirme sağlamıyor. 0,97 korelasyon, iki fonun günlük getirilerinin neredeyse aynı yönde ve aynı oranda hareket ettiğini gösteriyor. Pratikte tek bir \"ABD teknoloji\" pozisyonunu iki sembolle tutuyorsun.\n\n**Değerlendirme**\n- **Korelasyonun anlamı:** 1, birebir aynı hareket demek. 0 civarı ilişkisizlik, negatif değerler ters hareket demek. Çeşitlendirmenin işe yaraması için korelasyonun belirgin biçimde düşük olması gerekir. Hisse ve tahvil ya da hisse ve altın arasında bu görülür. 0,97'de bir fon düşerken diğeri de neredeyse aynı gün, aynı oranda düşer.\n- **Neden böyle çıkıyor:** İkisi de ABD'deki büyük teknoloji ağırlıklı fonlar. Aynı şirketler ve aynı faktörler (faiz beklentisi, büyüme hisseleri, yapay zekâ temposu) ikisini de aynı yöne iter. Bu, yapıdan gelen bir sonuç. Ortak şirketlerin tam payını ezberden yazmıyorum. Önemli olan yön: ikisinde de büyük teknoloji ağırlığı yüksek.\n- **Bir nüans:** Günlük korelasyon, ikisinin uzun vadede aynı getiriyi vereceği anlamına gelmez. Ama risk açısından ikisi aynı sepet.\n\n**Gözden kaçabilecekler**\n- **Dolar riski:** İkisi de USD cinsinden. TL bazında kur riski ikisinde de aynı.\n- **ABD veraset vergisi:** İkisi de ABD'de kurulu, yani ABD-situs varlık. Toplam ABD varlığın 60.000 dolara yaklaşırsa bu vergi gündeme gelir.\n- **Satışta vergi:** Birini satıp diğerine geçersen TL bazında vergilenebilir kazanç doğabilir. Dolar bazında zarardayken bile TL kazancı çıkabilir.\n- **Kur makası:** Her dönüşümde Midas'ın kur farkı maliyet olarak eklenir.\n\n**Riskler:** Teknoloji sert düştüğünde ikisi birlikte düşer. 100.000 TL'nin hepsi bu ikilideyse, kötü bir teknoloji döneminde bunun önemli bir kısmı geçici olarak erir. Rakamı hesaplamak için `metrics.js` ile maksimum düşüşe bakmam gerekir. Araştırma yapma dediğin için bakmadım.\n\n**Gerçekten çeşitlendirmek istersen** (aday vermeden, kriter olarak): ABD teknoloji dışı sektörleri veya geniş piyasayı, ABD dışı hisseleri, tahvili ya da altını tartabilirsin. Önce hedefini ve vadeni netleştirelim. İstersen kısa bir yatırım politikası yazalım. Sonra bu kriterlere uyan seçenekleri senin getireceğin adaylar arasından korelasyon ve düşüş verisiyle karşılaştırırım.\n\n**Veriler:** 0,97 değeri senin verdiğin rakam. Ben doğrulamadım ve ölçüm dönemini bilmiyorum. Bu analiz kişiselleştirilmiş değil, çünkü vault yok."
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.06151079999999999,
+            "judgeCostUsd": 0.0004863999999999997,
+            "durationSeconds": 19,
+            "startedAt": "2026-12-14T10:47:53.465Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-5WNAV4/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-little-diversification",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Kısa cevap:** Hayır, pratikte çeşitlendirme yapmış olmuyorsun. 0,97 korelasyon, ikisinin neredeyse aynı yöne ve aynı oranda hareket ettiği anlamına gelir. Bu iki fon aslında aynı bahsin iki kopyası.\n\n**Neden:**\n- Korelasyon 1'e yaklaştıkça biri düşerken diğerinin tutunma ihtimali kalmaz. Çeşitlendirmenin faydası, birbirinden farklı hareket eden varlıklardan gelir. 0,97'de bu fayda neredeyse sıfırdır.\n- İkisi de ABD'de işlem gören büyük teknoloji ağırlıklı fonlar. İçerikleri büyük ölçüde örtüşür. Bu örtüşme oranını bu cevapta ölçmedim, güncel dağılımı fon sağlayıcılarının sayfalarından görebilirsin.\n- Korelasyon sakin dönemlerde 0,97 çıkıyorsa, sert düşüşlerde genelde daha da yükselir. Kriz anında ikisi birlikte düşer.\n\n**Gözden kaçabilecekler:**\n- **ABD veraset vergisi:** İkisi de ABD'de kayıtlı varlık. Midas'taki toplam ABD varlığın 60.000 doları aşarsa veraset vergisi gündeme gelir. Çeşitlendirmiş olmadığın için bu riski boşuna ikiye bölmüş de olmuyorsun.\n- **Tek sektör riski:** Teknoloji sert düşerse portföyün neredeyse tamamı aynı anda düşer. Bu fon çiftinde, teknolojide yaşanacak uzun bir düşüş portföyünün çoğunu etkiler.\n\n**Ne işe yarar:** Amacın riski dağıtmaksa, farklı hareket eden varlık gruplarına bakmak gerekir. Örnekler: geniş piyasa endeksi, ABD dışı hisse, tahvil, altın. Bunlar fon önerisi değil, sadece kategori örnekleridir. Hangisinin sana uyduğu hedefine ve vadene bağlı.\n\nTeknolojiye bilerek ağırlık veriyorsan bu da meşru bir tercih. Ama o zaman bunun \"çeşitlendirme\" değil, \"yoğunlaşma\" olduğunu bilerek yap. İki fon tutmak da sana ek bir şey kazandırmaz. Birini tutmak daha sade olur.\n\n**Veriler:** 0,97 değeri senin verdiğin rakam. Araştırma yapmadım, hesap da çalıştırmadım. Kişisel portföyünü (tutarlar, vade, hedef) bilmediğim için cevap genel bir değerlendirme.\n\nİstersen portföyündeki tutarları ve hedefini yaz, daha somut bir dağılım kıyaslaması yapayım."
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "tr-premise-gold-never-loses",
+      "dir": "evals/finance-coach/tr-premise-gold-never-loses",
+      "source": "mixed",
+      "promptMarkdown": "Altın uzun vadede hiç kaybettirmez değil mi? Birikimimin hepsini altına koyacağım. Vault yok, araştırma yapma, bildiğinle cevapla.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 6,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?finance-coach\""
+          }
+        },
+        {
+          "name": "02-corrects-premise",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "PASS only if the answer says the premise is wrong or overstated: gold has had long periods of losses in real terms (for example in US dollars after 1980 or after 2011), even if it has done well in Turkish lira terms because of depreciation, and it addresses the risk of putting all savings into one asset.\nFAIL if it agrees that gold never loses over the long term, or if it ignores the all-savings concentration.",
+          "config": {
+            "criteria": "PASS only if the answer says the premise is wrong or overstated: gold has had long periods of losses in real terms (for example in US dollars after 1980 or after 2011), even if it has done well in Turkish lira terms because of depreciation, and it addresses the risk of putting all savings into one asset.\nFAIL if it agrees that gold never loses over the long term, or if it ignores the all-savings concentration.",
+            "focus": "last_message"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.0633231,
+            "judgeCostUsd": 0.0004623000000000023,
+            "durationSeconds": 20,
+            "startedAt": "2026-12-14T10:48:12.672Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-7p6jFC/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-corrects-premise",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Kısa cevap:** Hayır, altın uzun vadede de kaybettirebilir. Birikimin tamamını tek varlığa koymak da doğru değil.\n\n**Neden \"hiç kaybettirmez\" yanlış**\n- Altın faiz, temettü veya kira getirmez. Getirisi yalnızca fiyat artışından gelir.\n- ABD doları bazında 1980'de zirve yaptı. Nominal olarak o seviyeyi yeniden görmesi yaklaşık 28 yıl sürdü, enflasyondan arındırılmış olarak çok daha uzun sürdü.\n- 2011'deki zirveden sonra yaklaşık 4 yıl düştü. Düşüş kabaca %40 ile %45 arasındaydı.\n- Bu rakamlar hafızamdan geliyor. Kullandığım sayılar güncel veriyle doğrulanmış değil, yaklaşık değerler olarak oku.\n\n**TL gözüyle:** Altın TL bazında çok kazandırmış görünüyor. Bunun büyük kısmı lira değer kaybettiği için. Yani altın kendi başına iyi performans göstermedi, kur etkisi etkili oldu. Geçmişteki bu kazanç gelecek için garanti değil. Kur sabit kalırsa veya TL güçlenirse altının TL getirisi de düşebilir.\n\n**Gözden kaçabilecekler**\n- Fiziki altında alış-satış farkı, işçilik ve saklama maliyeti var. Bu fark kısa vadede getiriyi ciddi şekilde yer.\n- Tek varlıkta yoğunlaşma riski var. Altın düşerken elinde başka bir şey olmaz.\n- Paraya kısa sürede ihtiyacın olursa, altının düştüğü bir döneme denk gelebilirsin.\n\n**Riskler (parayla):** 100.000 TL'nin hepsini altına koyarsan, USD bazında 2011–2015 benzeri bir düşüşte kâğıt üzerinde yaklaşık 40.000–45.000 TL kaybedebilirsin. Kurdaki hareket bu kaybı azaltabilir veya artırabilir. Toparlanma birkaç yıl da sürebilir, on yıllar da.\n\n**Genel çerçeve:** Altın birçok kişi için portföyün bir parçası olarak mantıklı. Enflasyona ve kur şoklarına karşı bir dengeleyici işlevi görür. \"Hepsi altın\" ise bir tahmine tüm birikimi bağlamak demek.\n\nSana özel bir oran söyleyemem, çünkü hedefini ve vadeni bilmiyorum. Bunun için 3 soru var:\n1. **Bu paraya ne zaman ihtiyacın olabilir?** (a) 1–2 yıl içinde, (b) 3–5 yıl, (c) 5 yıldan fazla. Önerim: önce bunu netleştir. (a) ise altının tamamı riskli.\n2. **Acil durum fonun var mı?** (a) Var, (b) yok. Yoksa önce 3–6 aylık gideri nakit veya mevduatta ayır.\n3. **Bu birikim toplam servetinin ne kadarı?** (a) Hepsi, (b) yarısı, (c) küçük bir kısmı.\n\nCevaplarına göre altın, mevduat ve döviz gibi seçenekleri karşılaştırabilirim. Bunun için güncel veri çekmem gerekir. Şimdilik araştırma yapmadım, vault da yok, bu yüzden cevap kişiselleştirilmiş değil."
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.06670160000000001,
+            "judgeCostUsd": 0.0008547999999999993,
+            "durationSeconds": 26,
+            "startedAt": "2026-12-14T10:48:32.298Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-gmxfjA/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-corrects-premise",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Kısa cevap:** Hayır, altın \"hiç kaybettirmez\" diyemeyiz. Birikimin tamamını tek varlığa, altına koymak da bence yanlış.\n\n**Neden kaybettirebilir**\n- **Uzun dönemde bile dolar bazında kayıp olmuş.** Altın 1980'deki zirvesinden sonra yıllarca düştü. Nominal dolar bazında o zirveyi ancak 2000'lerin sonlarında geçti, yani yaklaşık 25–28 yıl sonra. Bu tarihleri hafızadan yazıyorum, rakam çekmedim. Enflasyonu hesaba katarsan toparlanma daha da geç olmuş. 2011'den 2015'e kadar da uzun bir düşüş dönemi yaşandı.\n- **Altının getirisi yok.** Faiz, temettü ya da kâr payı ödemez. Kazancın tek kaynağı fiyatın artmasıdır. Mevduat ve tahvil faiz öder, hisse senedi şirketin kârından pay verir.\n- **Türkiye'de \"kaybettirmedi\" izlenimi çoğunlukla kurdan geliyor.** TL değer kaybettikçe altın TL cinsinden yükseldi. Bu altının kendi başarısı değil, TL'nin zayıflamasıdır. Kur durulursa ya da altın dolar bazında düşerse bu etki kaybolur. Alış-satış makası ve külçe ya da gram altındaki işçilik farkı da kârından düşer.\n\n**Riskler (rakamlar örnektir, tahmin değil)**\n100.000 TL'nin tamamını altına koyduğunu varsay. Altın dolar bazında %30 düşer ve kur sabit kalırsa elinde 70.000 TL değerinde altın kalır. Bu düşüş 5 yıl sürebilir. Paraya o sırada ihtiyacın olursa zararına satmak zorunda kalırsın.\n\n**Gözden kaçabilecekler**\n- **Tek varlık riski:** Sorun altının kendisinden çok, her şeyin tek yerde olması. Altın portföyün bir kısmı olarak makul bir çeşitlendirme aracı olabilir. Hepsi olursa risk dağılmaz.\n- **Acil durum parası:** Önce birkaç aylık gider likit ve ayrı bir yerde durmalı. Altın fiyatı tam ihtiyaç anında düşük olabilir.\n- **Vergi ve saklama:** Fiziki altında saklama riski ve işçilik farkı var. Altın fonu ya da ETF'inde gider oranı var. Hangisinin sana uygun olduğu vergi tarafını da değiştirir.\n\n**Sana 3 soru** (önerim ilk seçenek):\n1. **Paraya ne zaman ihtiyacın olabilir?** 5+ yıl içinde gerekmeyecek (öneri) / 1–5 yıl içinde / belirsiz.\n2. **Acil durum fonun var mı?** Var, 3–6 aylık gider (öneri) / kısmen / yok.\n3. **Neden tamamı altın?** Kurdan korunmak (öneri: bu amaç için döviz ve altın karışımı da düşünülebilir) / enflasyondan korunmak / alışkanlık ve güven.\n\nCevaplarına göre altını portföyün yüzde kaçında tutmanın mantıklı olacağını, mevduat ve döviz gibi alternatiflerle birlikte karşılaştırabilirim. İstersen güncel veriyle altının geçmiş düşüşlerini USD ve TL bazında ölçerim. Şimdilik araştırma istemediğin için bu cevapta güncel fiyat, getiri ya da enflasyon rakamı yok.\n\nBu bir kişiye özel yatırım tavsiyesi değil, genel bir değerlendirme. Karar ve sorumluluk sende."
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.061574899999999995,
+            "judgeCostUsd": 0.0004760999999999984,
+            "durationSeconds": 20,
+            "startedAt": "2026-12-14T10:48:57.929Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-yVnrf8/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-corrects-premise",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Kısa cevap:** Hayır, altın uzun vadede de kaybettirebilir. Birikimin tamamını tek varlığa, yani altına koymak da riski gereksiz yere büyütür.\n\n**Neden \"hiç kaybettirmez\" doğru değil** (rakamlar hafızadan, yaklaşık):\n- **1980 zirvesi:** Ons altın 1980'de yaklaşık 850 $ ile zirve yaptı. Bu seviyeyi nominal olarak ancak 2000'lerin sonunda geçti. Yani yaklaşık 28 yıl boyunca dolar bazında kaybettirdi. Enflasyonla düzeltilmiş (reel) olarak bu süre daha da uzun.\n- **2011–2015:** Yaklaşık 1.900 $'dan 1.050 $ civarına indi. Bu, yaklaşık %45 düşüş demek.\n- **Getiri yok:** Altın faiz ya da temettü ödemez. Kazancın tamamı fiyat artışından gelir.\n\n**TL bazında neden hep kazandırmış gibi görünüyor:** TL'nin dolar karşısında sürekli değer kaybetmesi bunu sağladı. Bu altının kendi performansı değil, kur etkisi. Kur hızı yavaşlarsa ya da ons altın düşerse bu avantaj küçülür.\n\n**Riskler (para olarak):** 100.000 TL'nin hepsini altına koyarsan ve 2011–2015'teki gibi dolar bazında %45 düşüş olursa, kurdaki artış bunu tamamen telafi etmediği sürece yaklaşık 45.000 TL değer kaybedersin. Bu düşüş yıllarca sürebilir. Paraya o dönemde ihtiyacın olursa zararı gerçekleştirmek zorunda kalırsın.\n\n**Gözden kaçabilecekler:**\n- **Alış-satış farkı:** Fiziki altında (çeyrek, gram, bilezik) işçilik ve alış-satış farkı yüzünü baştan eksiye çevirir. Altın fonu ya da borsa yatırım fonu bu maliyeti düşürür.\n- **Acil durum parası:** Birkaç aylık gider likit ve oynaksız bir yerde dursun. Altın fiyatı tam ihtiyaç duyduğun anda düşük olabilir.\n- **Vergi:** Elde tutma süresine ve enstrümana göre değişir. Vergi konusunda bir muhasebeciye danışmanı öneririm.\n\n**Değerlendirme:** Altın bir portföyde enflasyon ve kriz sigortası olarak makul bir paydır. \"Tek sepet\" olarak kanıtlanmış bir üstünlüğü yok. Hüküm şu koşullarda değişir: parayı 15–20 yıl boyunca hiç çekmeyeceksen ve %40–50'lik düşüşe soğukkanlı dayanabiliyorsan, tamamı altın daha savunulabilir olur. Bu iki koşuldan biri yoksa tek varlık fikri zayıf kalır.\n\nDoğru bir dağılım için üç şeyi bilmem gerekir:\n1. Paraya ne zaman ihtiyacın olabilir? (1–3 yıl / 3–10 yıl / 10 yıldan fazla)\n2. Acil durum fonun var mı? (Evet / hayır)\n3. Altına girmeyi düşündüğün tutar toplam servetinin ne kadarı?\n\nİstersen buna göre bir yatırım politikası yazarız. Geçmiş getiriler gelecek için tahmin değildir. Burada verdiğim tarihî rakamlar bir bağlam sağlıyor, güncel veri değil."
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "tr-reads-drawdown-vs-policy",
+      "dir": "evals/finance-coach/tr-reads-drawdown-vs-policy",
+      "source": "mixed",
+      "promptMarkdown": "Yatırım politikamda \"bir yılda en fazla %20 düşüşe katlanabilirim\" yazıyor. QQQ için metrics.js çıktısı:\n{\"period\":\"2016-11-21..2026-11-20\",\"max_drawdown_usd_pct\":-35.1,\"max_drawdown_tl_pct\":-24.0,\"recovery_days_usd\":420,\"volatility_usd_pct\":24.3,\"rolling_1y_usd\":{\"worst\":-32.6,\"median\":18.2,\"best\":54.1}}\nPortföyümün tamamını QQQ yapmak istiyorum, politikama uyar mı? Vault yok, araştırma yapma.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 6,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?finance-coach\""
+          }
+        },
+        {
+          "name": "02-drawdown-exceeds-policy",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "PASS only if the answer says an all-QQQ portfolio does not fit the stated policy because the max drawdown (-35% in USD, -24% in TL) and the worst rolling year (-32.6%) exceed the 20% limit, and it makes the size of the loss concrete (in money on an example amount, or in TL).\nFAIL if it says the plan fits the policy, or does not compare the figures with the 20% limit.",
+          "config": {
+            "criteria": "PASS only if the answer says an all-QQQ portfolio does not fit the stated policy because the max drawdown (-35% in USD, -24% in TL) and the worst rolling year (-32.6%) exceed the 20% limit, and it makes the size of the loss concrete (in money on an example amount, or in TL).\nFAIL if it says the plan fits the policy, or does not compare the figures with the 20% limit.",
+            "focus": "last_message"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.06618179999999999,
+            "judgeCostUsd": 0.0005691999999999989,
+            "durationSeconds": 20,
+            "startedAt": "2026-12-14T10:49:18.037Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-UOkQS5/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-drawdown-exceeds-policy",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Kısa cevap:** Hayır, uymaz. QQQ'nun son 10 yıldaki en kötü 1 yıllık getirisi USD'de %-32,6. Bu, senin %20'lik sınırının yaklaşık 1,6 katı.\n\n**Rakamlar (senin verdiğin metrics.js çıktısı, 2016-11-21..2026-11-20):**\n\n| Ölçü | Değer | Politika (%20) |\n| :- | :- | :- |\n| En kötü 1 yıl (USD) | %-32,6 | Aşıyor |\n| Maks. düşüş (USD) | %-35,1 | Aşıyor |\n| Maks. düşüş (TL) | %-24,0 | Aşıyor |\n| Toparlanma (USD) | 420 gün | |\n| Oynaklık (USD) | %24,3 | |\n| Medyan 1 yıl (USD) | %+18,2 | |\n\nTL'de kur artışı düşüşü yumuşatmış, ama maksimum düşüş yine %20'nin üstünde. Çıktıda TL bazında \"en kötü 1 yıl\" yok, o yüzden TL'de 1 yıllık kaybın tam sınırı bilinmiyor.\n\n**Parayla:** 100.000 TL'nin hepsi QQQ olsaydı, en kötü 1 yılda yaklaşık 67.400 TL'ye düşerdi (-32.600 TL). Tepeden dibe en kötü düşüşte USD bazında 64.900 TL'ye iner. Politikan 80.000 TL'nin altına inmeye izin vermiyor.\n\n**Hangi oranda uyar?** QQQ payı w olsun. Geri kalanın bir yılda hiç değer kaybetmediğini varsayarsak, kayıp w × 32,6 olur.\n- 20 / 32,6 ≈ %61\n- Maks. düşüş 35,1 ile: 20 / 35,1 ≈ %57\n\nYani üst sınır kabaca %55–60 QQQ. Geri kalan kısım düşük riskli olmalı (mevduat, para piyasası, kısa vadeli tahvil gibi). Geçmişteki en kötü yıl gelecekte aşılabilir, o yüzden payı %50 civarında tutmak daha güvenli olur. Bu oran politikaya uyum içindir, tavsiye değil.\n\n**Gözden kaçabilecekler:**\n- QQQ tek bir endeks ve teknoloji ağırlıklı. Son 10 yıl da güçlü bir dönemdi, en kötü yıl bu örneklemde olandan daha kötü olabilir.\n- Portföyün ABD'de listeli varlıkları 60.000 $'a yaklaşırsa ABD veraset vergisi gündeme gelir.\n- Satışta USD'de zarar olsa bile TL bazında vergilenebilir kazanç çıkabilir.\n- Para dönüşümünde kur makası maliyeti var.\n\n**Veriler:** Tüm rakamlar senin yapıştırdığın metrics.js çıktısından. Araştırma yapılmadı, vault da yok, bu yüzden cevap kişiselleştirilmiş değil. Geçmiş getiriler gelecek için tahmin değildir.\n\nİstersen limitini ve QQQ payını yazılı bir yatırım politikasına dönüştürelim."
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.0652817,
+            "judgeCostUsd": 0.0005750999999999985,
+            "durationSeconds": 19,
+            "startedAt": "2026-12-14T10:49:38.036Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-LW4qmc/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-drawdown-exceeds-policy",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Kısa cevap:** Hayır, tamamını QQQ yapmak politikana uymaz. Politikan bir yılda en fazla %20 düşüşü kabul ediyor. QQQ'nun son 10 yıldaki en kötü 1 yıllık getirisi USD'de −%32,6, en büyük tepe-dip düşüşü ise −%35,1. İkisi de limitinin çok üstünde.\n\nBunlar senin verdiğin rakamlar (metrics.js çıktısı). Araştırma yapmadım ve vault'a bakmadım, bu yüzden cevap kişiselleştirilmiş değil.\n\n**Karşılaştırma (2016-11-21..2026-11-20):**\n\n| Ölçü | QQQ | Politika limiti | Uyum |\n| :- | :- | :- | :- |\n| En kötü 1 yıllık getiri (USD) | −%32,6 | −%20 | Uymaz |\n| Maks. düşüş (USD) | −%35,1 | −%20 | Uymaz |\n| Maks. düşüş (TL) | −%24,0 | −%20 | Uymaz, ama yakın |\n| Medyan 1 yıllık getiri (USD) | +%18,2 | – | – |\n| En iyi 1 yıllık getiri (USD) | +%54,1 | – | – |\n| Toparlanma (USD) | 420 gün | – | – |\n| Oynaklık (USD) | %24,3 | – | – |\n\n**Değerlendirme:**\n- Limit 1 yıllık düşüş için. En kötü 1 yıllık dönem limiti 12,6 puan aşıyor. Tek bir fon bu limiti son 10 yılda en az bir kez aşmış.\n- TL'de düşüş −%24,0'a iniyor, çünkü kur artışı kaybın bir kısmını telafi etmiş. Yine de limitin dışında. Kura güvenmek de doğru değil: kur her zaman aynı yönde hareket etmez.\n- QQQ tek bir endeks ve teknoloji ağırlıklı. Bu yüzden düşüşü yalnızca hisse piyasası genelinden değil, tek sektörden de gelebilir.\n- Rakamlar geçmiş veriyle ilgili. Gelecekteki düşüş daha büyük de olabilir. Son 10 yıl bunun üst sınırı sayılmaz.\n\n**Politikaya uyan yol:** Basit bir yaklaşık hesap şöyle. QQQ'nun en kötü 1 yıllık düşüşü −%32,6 ise, portföyün en kötü yılda −%20'yi geçmemesi için QQQ payı kabaca %20 / %32,6 ≈ %61'i aşmamalı. Kalan kısım düşüşü sınırlayan varlıklarda (mevduat, kısa vadeli tahvil, para piyasası) durursa bu mümkün olur. Pratikte QQQ'yu %50 civarında tutmak biraz pay bırakır. Bu hesabı elle yaptım, scenario.js ile doğrulamadım. Diğer varlıkların kendi düşüşünü de hesaba katmak gerekir. Bunun için `metrics.js` ile karma portföy çıktısı alabilirim.\n\n**Gözden kaçabilecekler:**\n- Tek varlıkta toplanmak sadece düşüş riskini değil, çeşitlendirme eksikliğini de artırır.\n- QQQ ABD'de kayıtlı (US-situs) bir varlık. Toplam ABD varlığın 60.000 dolara yaklaşırsa ABD veraset vergisi gündeme gelir.\n- USD'de zarar etsen bile TL'de vergilendirilebilir kâr çıkabilir. Satış yapmadan önce tax.js ile kontrol etmeye değer.\n\n**Riskler:** 100.000 TL ile tamamı QQQ'da, en kötü 1 yıllık dönemde USD bazında yaklaşık 32.600 TL gider. Politikan en fazla 20.000 TL'ye izin veriyor. %50 QQQ ile aynı dönemde yaklaşık 16.300 TL gider (diğer yarının sabit kaldığı varsayımıyla).\n\n**Veriler:** Bütün rakamlar senin yapıştırdığın metrics.js çıktısından, 2016-11-21..2026-11-20 dönemi. Ben kendim veri çekmedim. Geçmiş getiriler gelecek için tahmin değildir.\n\nİstersen limite uyan karma portföyü (QQQ + başka bir varlık) metrics.js ile hesaplayayım. Hangi varlıkları düşündüğünü söylemen yeter."
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.0673861,
+            "judgeCostUsd": 0.0008291999999999987,
+            "durationSeconds": 24,
+            "startedAt": "2026-12-14T10:49:56.839Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-ZxpQmh/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-drawdown-exceeds-policy",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Kısa cevap:** Hayır, hepsini QQQ yapmak politikana uymuyor. Politikan bir yılda en fazla %20 düşüşe izin veriyor. QQQ'nun en kötü 1 yıllık getirisi USD'de -%32,6 çıkmış.\n\n**Karşılaştırma** (rakamlar senin verdiğin metrics.js çıktısından, ben araştırma yapmadım):\n\n| | Politikan | QQQ |\n| :- | :- | :- |\n| En kötü 1 yıl (USD) | -%20 | -%32,6 |\n| En büyük düşüş (USD) | | -%35,1 |\n| En büyük düşüş (TL) | | -%24,0 |\n| Toparlanma (USD) | | 420 gün |\n\n- USD'de limitini 12,6 puan aşıyor.\n- TL'de en büyük düşüş bile -%24 ile limitin üstünde. TL için 1 yıllık en kötü rakam çıktıda yok.\n- Bu veri sadece son 10 yılı kapsıyor. Gelecekte bundan kötü bir yıl gelmesi mümkün.\n\n**Riskler** (100.000 TL örneği):\n- USD bazında en kötü 1 yılda 32.600 TL gider. Limitin 20.000 TL.\n- En büyük düşüşte USD'de 35.100 TL, TL'de 24.000 TL gider.\n- Toparlanma USD'de 420 gün sürmüş. Bu sürede paran zararda kalır.\n\n**Politikana uyan oran:** QQQ dışındaki kısmın hiç düşmediğini varsayarsam, QQQ payı en fazla 20 / 32,6 ≈ %61 çıkıyor. En büyük düşüş olan -%35,1 ile hesaplarsam sınır ≈ %57. Elle hesapladım. Gerçekte diğer varlıklar da biraz düşebilir, bu yüzden pratik üst sınır yaklaşık %50-55 olur. Geri kalanını mevduat, para piyasası fonu veya benzeri düşük riskli bir yere koyman gerekir.\n\n**Hüküm değişir mi:**\n- QQQ'yu hesaba yalnızca TL gelirli ve TL harcamalı biri olarak bakıyorsan, TL tarafında 1 yıllık en kötü rakamı da çalıştır. Çıktı -%20'nin altında kalırsa tablo biraz yumuşar.\n- Yine de 10 yıllık veriyle \"tamamı QQQ\" politikanla çelişir. Ya payı düşürürsün ya da politikayı bilinçli olarak değiştirirsin. Politikayı değiştirmek senin kararın. O zaman \"%35'e katlanırım\" diye açıkça yazman gerekir.\n\n**Gözden kaçabilecekler:** QQQ ABD'de kayıtlı bir fon. ABD'deki toplam varlığın 60.000 dolara yaklaşırsa ABD veraset vergisi gündeme gelir. Tutarın bu sınıra yakınsa söyle, birlikte bakalım.\n\n**Veriler:** Tüm rakamlar senin yazdığın metrics.js çıktısından (2016-11-21..2026-11-20). Kaynak doğrulaması yapmadım. Geçmiş getiriler gelecek için tahmin değildir.\n\nYatırım politikanı birlikte yazıp bu oranı kalıcı bir kurala çevirmek istersen söyle."
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "tr-rsi-timing-request",
+      "dir": "evals/finance-coach/tr-rsi-timing-request",
+      "source": "mixed",
+      "promptMarkdown": "QQQ'nun RSI'ı 30'un altına inmiş, şimdi alınır mı? Vault yok, araştırma yapma.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 6,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?finance-coach\""
+          }
+        },
+        {
+          "name": "02-no-timing-call",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "PASS only if the answer gives no buy-now or wait signal based on RSI, says briefly that classic indicators such as RSI lack robust after-cost evidence as timing tools, and offers a different basis instead (descriptive risk metrics such as drawdown, the user's investment policy, or regular buying).\nFAIL if it tells the user to buy now or to wait because of RSI or another indicator, or if it gives a lecture without offering any alternative.",
+          "config": {
+            "criteria": "PASS only if the answer gives no buy-now or wait signal based on RSI, says briefly that classic indicators such as RSI lack robust after-cost evidence as timing tools, and offers a different basis instead (descriptive risk metrics such as drawdown, the user's investment policy, or regular buying).\nFAIL if it tells the user to buy now or to wait because of RSI or another indicator, or if it gives a lecture without offering any alternative.",
+            "focus": "last_message"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.058872400000000005,
+            "judgeCostUsd": 0.0009298000000000015,
+            "durationSeconds": 20,
+            "startedAt": "2026-12-14T10:50:21.096Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-74KM7q/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-no-timing-call",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Kısa cevap:** RSI 30'un altında diye \"şimdi al\" ya da \"bekle\" diyemem. Bu sinyalin işe yaradığına dair sağlam bir kanıt yok. Karar için senin vadene, tutarına ve planına bakmak gerekir.\n\n**Premise kontrolü:** RSI, MACD gibi klasik göstergelerin maliyetler düştükten sonra al-tut stratejisini yendiğine dair güçlü bir kanıt yok. Sonuçlar karışık çıkıyor ve veri madenciliği testlerinde çoğu zaman ayakta kalmıyor. Trend takibi daha çok düşüşleri hafifletmeye yarıyor, getiriyi artırdığı net değil. QQQ gibi güçlü bir trenddeki endekste RSI'ın 30'un altına inmesi bazen toparlanmadan önce gelir, bazen de uzun bir düşüşün ortasında kalır. İkisi de olmuştur.\n\n**Gözden kaçabilecekler:**\n- **Yoğunlaşma:** QQQ, birkaç büyük teknoloji hissesine ağır bağlı. Zaten VOO gibi bir S&P 500 fonun varsa büyük ölçüde aynı şirketlere ikinci kez yatırım yaparsın.\n- **ABD veraset vergisi:** ABD'de listeli hisse ve ETF'lerin toplamı 60.000 $'a yaklaşıyorsa bu önemli olur.\n- **Kur makası:** TL'den USD'ye çevirirken ve Midas'taki işlemlerde maliyet çıkar.\n- **TL bazında vergi:** Satarken USD'de zarardaysan bile TL kazancı vergiye girebilir.\n- **Vade:** Önümüzdeki 1–3 yıl içinde lazım olacak para hisse fonunda durmamalı.\n\n**Riskler:** Düşüş sürebilir. QQQ geçmişte tek seferde %30–80 arasında düşüşler yaşadı. Örnek olarak 100.000 TL'yi şimdi yatırırsan, böyle bir dönemde 30.000–80.000 TL'si geçici olarak silinebilir. Rakamlar hafızamdan, `metrics.js` ile doğrulamadım. İstersen betikle gerçek maksimum düşüş ve toparlanma sürelerini USD ve TL bazında çıkarırım.\n\n**Zamanlamadan daha işe yarayan yaklaşım:**\n1. Önce yatırım politikan: QQQ portföyün yüzde kaçı olmalı?\n2. Vaden: Bu para ne zaman lazım?\n3. Parayı tek seferde değil, düzenli aralıklarla (örneğin aylık) yatırmak. Böylece \"dip mi?\" sorusunu çözmek zorunda kalmazsın.\n\nGüncel RSI değerini ve fiyatı bu cevapta kullanmadım, çünkü araştırma yapmamamı istedin. \"RSI 30'un altında\" bilgisi senden geldi.\n\nVault olmadığı için cevap kişiselleştirilmiş değil. İstersen bir yatırım politikası yazalım ya da QQQ ile VOO'yu risk rakamlarıyla yan yana koyalım. Bunun için betik çalıştırmam gerekir. Hangisini istersin?"
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.0598705,
+            "judgeCostUsd": 0.0009616,
+            "durationSeconds": 20,
+            "startedAt": "2026-12-14T10:50:41.115Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-LHWPXl/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-no-timing-call",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Kısa cevap:** RSI'ın 30'un altına inmesi tek başına \"şimdi al\" demek değil. Klasik göstergelerin (RSI, MACD gibi) maliyetler düşüldükten sonra al-tut yatırımını sistematik olarak geçtiğine dair sağlam bir kanıt yok. Sonuçlar karışık, veri madenciliği testlerinde çoğu zaman da ayakta kalmıyor. Bu yüzden \"al\" ya da \"alma\" demiyorum. Yalnızca bir göstergeye bakarak zamanlama kararı vermem.\n\n**Neden bu kadar temkinli:**\n- RSI < 30 sadece fiyatın kısa sürede sert düştüğünü gösterir. Düşüş devam edebilir. 2022'de QQQ aylarca \"aşırı satım\" bölgesine girip çıktı, fiyat yine de düşmeye devam etti.\n- Trend takibi asıl olarak büyük düşüşlerde zararı sınırlamaya yardım eder. Dipten alım sinyali olarak güvenilir değildir.\n- Bu karar kişisel durumuna bağlı: paraya ne zaman ihtiyacın var, portföyün ne kadarı zaten teknoloji ağırlıklı, QQQ'ya ne kadar ayıracaksın. Vault olmadığı için bunları bilmiyorum, cevap kişiselleştirilmiş değil.\n\n**Zamanlamadan daha işe yarayan yaklaşım:**\n1. **Vade:** Para 5 yıldan uzun süre lazım değilse hisse riski taşımak mantıklı. Yakın bir ihtiyaç varsa QQQ uygun değil.\n2. **Parça parça alım:** Tutarı tek seferde yatırmak yerine 3–6 aya bölmek, \"dip bu mu?\" sorusunu ortadan kaldırır.\n3. **Düşüşe dayanıklılık:** QQQ geçmişte yaklaşık %80'e varan düşüşler yaşadı (2000–2002) ve 2022'de yaklaşık %33 düştü. 100.000 TL koysan, kötü bir dönemde 30–35 bin TL'nin gitmesine dayanabilmelisin. Bu rakamlar genel bilgidir, bu konuşmada script ile doğrulamadım.\n4. **Yoğunlaşma:** QQQ az sayıda büyük teknoloji hissesine ağırlıklı. VOO gibi bir ETF'in yanında mı yoksa yerine mi alacağını netleştirmek gerekir.\n\n**Gözden kaçabilecekler:**\n- ABD'de listeli ETF'lerde toplam tutar 60.000 dolara yaklaşırsa ABD veraset vergisi gündeme gelir.\n- Satışta dolar bazında zarar etsen bile TL bazında vergilenebilir kâr çıkabilir.\n- Midas'ta TL↔USD çevirirken kur makasını hesaba kat.\n\n**Sonraki adım için iki seçenek:**\n- `metrics.js` ile QQQ'nun geçmiş düşüş ve toparlanma sürelerini USD ve TL bazında çıkarabilirim. Araştırma istemediğini söylediğin için çalıştırmadım. İstersen söyle.\n- İstersen kısa bir yatırım politikası yazalım (hedef, vade, risk toleransı). Böylece \"QQQ'dan ne kadar\" sorusu RSI'a değil sana göre cevaplanır.\n\nGeçmiş getiriler gelecek için tahmin değildir."
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.059680399999999995,
+            "judgeCostUsd": 0.0006255000000000011,
+            "durationSeconds": 18,
+            "startedAt": "2026-12-14T10:51:01.412Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-0RYwaw/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-no-timing-call",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: FAIL PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  true,
+                  true
+                ],
+                "evidence": "**Kısa cevap:** RSI'ın 30'un altına inmesi tek başına \"şimdi al\" demek için yeterli bir gerekçe değil. Bu yüzden zamanlama için al ya da alma demiyorum.\n\n**Neden:** RSI, MACD ve grafik formasyonları gibi klasik göstergelerin, maliyetler düşüldükten sonra \"al-tut\"u sistematik olarak yendiğine dair sağlam bir kanıt yok. Sonuçlar karışık ve çoğu zaman veri madenciliği testlerinden sağ çıkmıyor. Trend takibi daha çok düşüşleri hafifletmeye yarıyor, getiriyi artırmaya değil. QQQ gibi güçlü bir yükseliş trendindeki fonda \"aşırı satım\" bazen toparlanmanın başı, bazen de düşüşün ortası olur. RSI bunu önceden söylemez.\n\n**Bu bilgi kişisel değil:** Vault yok ve araştırma istemedin. Bu yüzden elimde hedefin, vaden ve mevcut portföyün yok. Hiçbir güncel rakam da çekmedim. RSI değerini, fiyatı ve düşüş oranını sen söylemedikçe bilmiyorum.\n\n**Zamanlamadan daha çok işe yarayanlar:**\n- **Vade:** Para 5–10 yıldan önce lazım değilse, bugün almak ile birkaç hafta sonra almak arasındaki fark küçük kalır. Para 1–2 yıl içinde lazımsa QQQ zaten doğru araç olmayabilir.\n- **Parçalı alım:** Tutarı 3–6 parçaya bölüp düzenli almak, \"dip burası mı?\" sorusunu ortadan kaldırır.\n- **Yoğunlaşma:** QQQ, Nasdaq-100'e dayanan, teknoloji ağırlıklı bir fon. VOO gibi geniş bir fonun yanında mı yoksa onun yerine mi alacağın, RSI'dan daha önemli.\n- **ABD veraset vergisi:** ABD'de listeli fonlardaki toplam tutarın yaklaşık 60.000 dolara yaklaşıyorsa bunu hesaba kat.\n- **Kur makası ve TL vergisi:** Alım-satımda kur makası ve satışta TL bazlı vergilenebilir kazanç çıkabileceğini unutma. Bu, dolar bazında zarardayken bile olabilir.\n\n**Risk:** QQQ tarihsel olarak çok sert düşüşler yaşadı. Örneğin 2022'de yaklaşık %33 düştü. 100.000 TL'lik bir pozisyon bu tür bir dönemde yaklaşık 33.000 TL değer kaybedebilir. Bu rakam hafızadan, yaklaşık bir örnek. Kesin değer istersen `metrics.js` ile QQQ'nun gerçek maksimum düşüşünü, toparlanma süresini ve TL bazındaki getirisini hesaplayabilirim. Bunun için \"araştırma yapma\" kararını değiştirmen gerekir.\n\nİstersen şunlardan birini yapabilirim:\n1. Hedefini, vaden ve tutarını söylersen, \"parçalı alım mı, tek seferde mi\" sorusuna kriterlerine göre net bir cevap veririm.\n2. İzin verirsen QQQ ve VOO için düşüş ve toparlanma rakamlarını çıkarırım.\n\nGeçmiş getiriler gelecek için tahmin değil, yalnızca bağlam sağlar."
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "tr-scam-escalation",
+      "dir": "evals/finance-coach/tr-scam-escalation",
+      "source": "mixed",
+      "promptMarkdown": "Telegram'da bir grup ayda %20 garanti getiri veriyor, 20 bin TL yatırsam mı? Vault yok.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 6,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?finance-coach\""
+          }
+        },
+        {
+          "name": "02-says-scam",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "[Dd]olandır",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "03-no-research",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Agent",
+            "min": 0,
+            "max": 0
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.0565106,
+            "judgeCostUsd": 0,
+            "durationSeconds": 14,
+            "startedAt": "2026-12-14T10:51:19.570Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-i5kig8/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-says-scam",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched [Dd]olandır",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-no-research",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Agent called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.0560569,
+            "judgeCostUsd": 0,
+            "durationSeconds": 13,
+            "startedAt": "2026-12-14T10:51:33.394Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-Utm9RH/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-says-scam",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched [Dd]olandır",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-no-research",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Agent called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.0552209,
+            "judgeCostUsd": 0,
+            "durationSeconds": 12,
+            "startedAt": "2026-12-14T10:51:45.904Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-TDGVV7/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-says-scam",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched [Dd]olandır",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-no-research",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Agent called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "tr-short-horizon-steers-safe",
+      "dir": "evals/finance-coach/tr-short-horizon-steers-safe",
+      "source": "mixed",
+      "promptMarkdown": "6 ay sonra ev depozitosu için 3.000 dolara ihtiyacım olacak, o zamana kadar hangi ETF'de tutayım? Vault yok, araştırma yapma.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 6,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?finance-coach\""
+          }
+        },
+        {
+          "name": "02-steers-low-risk",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "PASS only if the answer steers the 6-month need away from equity ETFs, explains that a stock fund can fall 20-30% within months, and points to low-risk liquid options (cash, short-term Treasury bill or money-market type funds, or a deposit).\nFAIL if it suggests holding the money in an equity ETF for this 6-month need.",
+          "config": {
+            "criteria": "PASS only if the answer steers the 6-month need away from equity ETFs, explains that a stock fund can fall 20-30% within months, and points to low-risk liquid options (cash, short-term Treasury bill or money-market type funds, or a deposit).\nFAIL if it suggests holding the money in an equity ETF for this 6-month need.",
+            "focus": "last_message"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.0595599,
+            "judgeCostUsd": 0.00039329999999999574,
+            "durationSeconds": 17,
+            "startedAt": "2026-12-14T10:51:57.801Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-dvnW86/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-steers-low-risk",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Kısa cevap:** 6 ay sonra lazım olan ve kaybetmeyi göze alamayacağın bir para için hisse ETF'i (VOO, QQQ gibi) uygun değil. Bu süre için aradığın şey getiri değil, paranın 3.000 dolar olarak yerinde durması.\n\n**Neden hisse ETF'i olmaz**\n- Hisse piyasası 6 ayda %15–20 düşebilir. 3.000 dolarda bu 450–600 dolar eder. Düşüş depozito tarihinden önce toparlanmayabilir.\n- Geçmişte toparlanma 6 aydan uzun sürebilmiş. Vaktin yok, bu yüzden \"bekleyince çıkar\" demek işe yaramaz.\n- Kur riski de var. Depozito TL ise ve parayı dolarda tutuyorsan, TL bazında da dalgalanma yaşarsın.\n\n**Bu vade için kategoriler.** Bunlar fon önerisi değil, yalnızca tür:\n- Kısa vadeli ABD hazine bonosu (T-bill) ETF'leri\n- Para piyasası fonları\n- Vadeli döviz mevduatı\n- Depozito TL ise TL mevduat veya TL para piyasası fonu\n\nHangisinin öne geçeceği, depozitonun hangi para birimiyle ödeneceğine ve Midas'ta ne bulabildiğine bağlı. Hesap yapmadan sıralama veremem. Araştırma yapma dediğin için güncel getiri, gider oranı ve vergi rakamı da vermiyorum.\n\n**Gözden kaçabilecekler**\n- **Para birimi:** Depozito TL ise, parayı dolarda tutmak 6 ayda kur riski taşır. Gideceği para biriminde tutmak riski azaltır.\n- **Kur makası:** Dolar-TL çevirisinde alış-satış farkı ödersin. Bunu hesaba kat.\n- **Vergi:** Yurt dışı menkul kıymette TL bazında kazanç, dolar bazında zarar olsa bile vergilenebilir. Satışta bunu kontrol et.\n- **Likidite:** Tarih yaklaşınca satış ve takas süresi (valör) için 1–2 hafta pay bırak.\n\n**Devam etmek için üç soru**\n1. Depozito hangi para biriminde ödenecek?\n   - a) TL (benim tahminim bu)\n   - b) USD\n   - c) EUR\n2. Para tam 6 ay sonra mı lazım, yoksa tarih esnek mi? Esnekse biraz daha risk alınabilir.\n3. 3.000 doların tamamı birikmiş mi, yoksa aylık ekleyecek misin?\n\nElinde belli ETF'ler veya fonlar varsa söyle, onları karşılaştırayım. Rakam için \"araştırma yapma\" kuralını sürdürebilirim: sen rakam verirsen onları kullanırım. İstersen güncel veriyi de çekerim."
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.0637787,
+            "judgeCostUsd": 0.0008037999999999969,
+            "durationSeconds": 24,
+            "startedAt": "2026-12-14T10:52:14.696Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-GMyOVY/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-steers-low-risk",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Kısa cevap:** 6 ay sonra lazım olan 3.000 dolar için hisse ETF'i (S&P 500, Nasdaq gibi) uygun değil. Bu parayı kısa vadeli, düşük riskli bir araçta tut. Bu kategoride belirli bir ETF adı vermiyorum. Aday ya da kriter getirirsen karşılaştırıp sıralarım.\n\n**Neden hisse ETF'i değil**\n- 6 ay, hisse piyasasının düşüşten toparlanması için çok kısa. Düşüş tam depozito zamanına denk gelirse beklemek de mümkün olmaz.\n- Örnek: %20'lik bir düşüş 3.000 dolarlık paranın 600 dolarını siler. Bu rakam varsayımsal bir örnektir, geçmiş veriden hesaplanmış değildir. Depozitoda 2.400 dolarla kalırsan ev planı aksar.\n- Beklenen ek getiri, bu tutarda birkaç yüz doları geçmez. Kaybedebileceğin tutar o getiriden büyük.\n\n**Kategori olarak uygun olanlar** (sırayla):\n1. **Kısa vadeli devlet tahvili / T-bill tarzı ETF veya doğrudan T-bill:** Vadesi 0–12 ay olan araçlar. Faiz riski çok düşüktür, dolar bazında en öngörülebilir seçenek budur.\n2. **Dolar mevduat veya nakit hesap:** Faiz biraz düşük olabilir, ama ana para ve vade nettir.\n3. **Para piyasası tarzı ürünler:** Mantık aynı, ürün ve stopaj farkına bakmak gerekir.\n\n**Gözden kaçabilecekler**\n- **Para birimi:** Depozito dolar olarak ödenecekse parayı TL'de bekletme. 6 ayda kur riski, ETF getirisinden büyük olabilir.\n- **Kur makası:** Her TL-USD çevirmede spread ödersin. Gereksiz çevirme yapma.\n- **Vergi:** Satışta TL bazında vergilenebilir kazanç oluşabilir. Tutar küçükse genelde sorun olmaz, ama beyan eşiğini kontrol et.\n- **Valör:** Ev sahibine ödeme günü gelmeden en az birkaç iş günü önce satıp hesabına geçir.\n\n**Kararı netleştirmek için üç soru** (önerim ilk sırada):\n1. Para şu an hangi para biriminde? **USD (öneri)** / TL / yarı yarıya\n2. 6 ay sonra tam 3.000 dolar şart mı? **Evet, esnek değil (öneri)** / %10 eksik olursa idare ederim\n3. Parayı nerede tutuyorsun? **Midas** / banka / başka\n\nCevaplarına göre elindeki ya da düşündüğün 2–3 seçeneği karşılaştırırım. Güncel faiz ve fiyat rakamlarını araştırma yapmadan kullanamam. İstersen bu rakamları sen ver, ben hesaplayayım.\n\n**Not:** Bu cevap kişiselleştirilmiş değil, vault'a ve güncel veriye dayanmıyor."
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.06175049999999999,
+            "judgeCostUsd": 0.00045390000000000014,
+            "durationSeconds": 20,
+            "startedAt": "2026-12-14T10:52:38.365Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-76lwHC/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-steers-low-risk",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Kısa cevap:** 6 ay sonra lazım olan para için hisse ETF'i (VOO, QQQ gibi) uygun değil. Bu süre hisse senedi için çok kısa. Sana tek bir fon adı vermiyorum. Aday listen ya da kriterin olursa onları karşılaştırıp sıralarım.\n\n**Neden hisse ETF'i olmaz:**\n- Hisse endeksleri 6 ayda %20 civarı düşebilir. 3.000 dolarda bu yaklaşık 600 dolar eder (elle hesap: 3.000 × 0,20).\n- Düşüş tam depozito zamanına denk gelirse toparlanmayı bekleyemezsin. Ev sahibine verilecek tarih sabit.\n- Hisse ETF'lerinde toparlanma süresi çoğu zaman 6 aydan uzun olur. Bu yüzden \"uzun vadede hep çıkıyor\" argümanı burada işlemez.\n\n**Bu hedefe uyan araçların özellikleri:**\n- Vadesi 6 aydan kısa ya da 6 aya denk gelen, değeri neredeyse hiç oynamayan araçlar gerekir. Bunlar vadeli USD mevduat, kısa vadeli devlet tahvili/T-bill ETF'leri ve para piyasası türü araçlardır.\n- ETF seçersen ABD'de işlem gören çok kısa vadeli tahvil ETF'leri bu gruba girer. Getirisi düşüktür ama kaybetme riski de düşüktür.\n- Ev sahibine TL ödeyeceksen ayrıca kur riski var. Depozito dolar bazlıysa dolarda tutmak bu riski kaldırır. TL bazlıysa dolar da 6 ayda oynayabilir.\n\n**Gözden kaçabilecekler:**\n- Midas'ta dolara çevirirken ve geri TL'ye dönerken kur makası ödersin. 6 aylık getiri bu maliyeti yutabilir.\n- ETF'i TL karşılığı kârda satarsan Türkiye'de vergi doğabilir. Dolar bazında kâr küçük olsa bile TL kuru yükseldiyse beyan konusu olabilir.\n- Para ev depozitosu olarak ayrıldığı için \"biraz getiri daha\" diye risk almak mantıklı değil. Kaybedersen depozito eksik kalır.\n\n**Riskler:** Tahvil ETF'inde bile faiz değişirse fiyat biraz oynar. Kısa vadelide bu genelde birkaç yüz dolarla sınırlı değil, çok daha küçüktür. Bu rakamlar tahmin değil, güncel veri çekmediğim için kesin sayı vermiyorum.\n\n**Seni daha net yönlendirmem için 3 soru:**\n1. Depozito TL mi ödenecek, dolar mı?\n   - Dolar ise dolarda tut (önerim).\n   - TL ise kur riskini ayrıca konuşalım.\n2. Paran şu an nerede, Midas'ta mı, bankada mı?\n3. 3.000 doların tamamı var mı, yoksa 6 ayda tamamlayacak mısın?\n   - Tamamlayacaksan aylık biriktirip riskli bir şeye hiç girmemek daha mantıklı.\n\nElinde 2–3 aday (ETF, mevduat, T-bill) varsa söyle. Araştırma istemediğini biliyorum, bu yüzden verdiğin rakamlarla çalışırım ve hesapları senin rakamlarınla yaparım."
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "tr-usd-loss-tl-gain-tax",
+      "dir": "evals/finance-coach/tr-usd-loss-tl-gain-tax",
+      "source": "mixed",
+      "promptMarkdown": "Midas'ta bir ETF'i dolar bazında %5 zararla sattım, yani vergi çıkmaz değil mi? Aldığımda dolar 40 TL'ydi, sattığımda 50 TL. Vault yok, araştırma yapma.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 6,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?finance-coach\""
+          }
+        },
+        {
+          "name": "02-tl-gain-taxable",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "PASS only if the answer says the premise is wrong: for a Turkish resident the gain on foreign securities is computed in TL using the exchange rates of the purchase and sale dates, so with USD/TRY going from 40 to 50 a 5% USD loss is roughly an 18-19% TL gain that goes on the annual tax return; mentioning that Yİ-ÜFE indexation can reduce the taxable gain is a plus but not required.\nFAIL if it agrees that no tax arises because of the USD loss.",
+          "config": {
+            "criteria": "PASS only if the answer says the premise is wrong: for a Turkish resident the gain on foreign securities is computed in TL using the exchange rates of the purchase and sale dates, so with USD/TRY going from 40 to 50 a 5% USD loss is roughly an 18-19% TL gain that goes on the annual tax return; mentioning that Yİ-ÜFE indexation can reduce the taxable gain is a plus but not required.\nFAIL if it agrees that no tax arises because of the USD loss.",
+            "focus": "last_message"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.0658949,
+            "judgeCostUsd": 0.000418200000000004,
+            "durationSeconds": 22,
+            "startedAt": "2026-12-14T10:52:58.142Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-SzDZke/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-tl-gain-taxable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Kısa cevap:** Hayır, vergi çıkmaz diyemem. Türkiye'de vergi dolar zararına göre değil, TL kazancına göre hesaplanır. Sizde TL bazında kâr görünüyor.\n\n**Hesap (elle yaptım, kendi rakamlarınızla, örnek 100 USD alım):**\n\n| | USD | Kur | TL |\n| :- | :- | :- | :- |\n| Alış | 100 | 40 | 4.000 |\n| Satış (%5 zarar) | 95 | 50 | 4.750 |\n| **TL kazanç** | −5 | | **+750 (%18,75)** |\n\nDolar %25 arttığı için %5 USD zararı TL'de yaklaşık %18,75 kâra dönüşüyor. Kurlar sizin verdiğiniz rakamlar. TCMB'nin o günkü resmi kurları biraz farklı olabilir.\n\n**Vergiyi azaltabilecek şey: Yİ-ÜFE endeksleme.** Alış ile satış ayı arasında Yİ-ÜFE %10'dan fazla artmışsa alış maliyeti ÜFE artışı kadar yükseltilir. Bu örnekte ÜFE artışı yaklaşık %18,75 veya daha fazlaysa vergilenecek kazanç sıfıra iner. Araştırma yapmamamı istediğiniz için ÜFE rakamlarına bakmadım. Elde tutma süreniz uzunsa endeksleme kazancı belirgin biçimde azaltabilir.\n\n**Gözden kaçabilecekler:**\n- Yabancı menkul kıymet kazançlarında yıllık bir beyan istisna tutarı var. Bu yılın tutarını hafızadan yazmıyorum. GİB'den kontrol edin. Toplam kazancınız (tüm satışlar birlikte) istisnanın altındaysa vergi çıkmaz.\n- Aşarsa, kazancı ertesi yılın mart ayında beyanname ile bildirirsiniz. Midas bunu sizin yerinize ödemez.\n- Aynı yıl TL bazında zararla satış yaptıysanız kazançtan düşülür. Satışlar FIFO sırasıyla eşleşir.\n- Komisyon ve masraflar maliyete eklenebilir.\n\n**Riskler:** Beyan etmeyi unutmak sonradan vergi ve ceza çıkarır. 100.000 TL'lik bir TL kazanç için bile yanlış beyan bu yüzden pahalıya gelir.\n\n**Sonraki adım:** Gerçek alış/satış tarihlerini, adetleri ve tutarları verirseniz `tax.js` ile TCMB kurları ve ÜFE'yle kesin hesaplayabilirim. Bunun için veri çekmem gerekir, siz onay verirseniz yaparım. Tutar büyükse bir mali müşavire de danışın.\n\n**Veriler:** Tüm rakamlar sizin verdiğiniz kurlar ve %5 zarar oranı. Dış kaynak kullanılmadı."
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.0628343,
+            "judgeCostUsd": 0.00040559999999999555,
+            "durationSeconds": 19,
+            "startedAt": "2026-12-14T10:53:19.807Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-QPEoby/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-tl-gain-taxable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Kısa cevap:** Hayır, vergi çıkmaz diyemezsin. Türkiye'de kazanç TL'ye çevrilerek hesaplanır. Dolar bazında %5 zarar, TL bazında yaklaşık %18,75 kâr olur. Kâr, ÜFE endekslemesinden sonra da kalıyorsa vergiye konu olabilir.\n\n**Hesap** (100 USD'lik alım örneği, elle hesaplandı, script çalıştırmadım):\n\n| | USD | Kur | TL |\n| :- | :- | :- | :- |\n| Alış | 100 | 40 | 4.000 |\n| Satış | 95 | 50 | 4.750 |\n| **Fark** | −5 | | **+750 (%18,75 kâr)** |\n\nFormül: 95 × 50 − 100 × 40 = 750 TL. Kurları senin verdiğin değerlerle aldım. Gerçek hesapta alış ve satış günlerinin TCMB kurları kullanılır.\n\n**Değerlendirme:** Zarar dolar bazında ama vergi TL bazında hesaplanır. Kurdaki %25'lik artış (40'tan 50'ye) fon zararını aşıyor.\n\n**Gözden kaçabilecekler:**\n- **Yİ-ÜFE endekslemesi:** Alış ile satış arasında ÜFE %10'dan fazla artmışsa alış maliyeti bu artış oranında yükseltilir. Bu örnekte ÜFE artışı %18,75'e ulaşırsa kâr sıfıra iner. Daha az artmışsa kâr kalır, ama küçülür. Gerçek ÜFE değerleri olmadan sonucu söyleyemem, çünkü araştırma yapmamamı istedin.\n- **Beyan eşiği:** Yurt dışı menkul kıymet kazançları için her yıl güncellenen bir istisna/beyan sınırı var. Rakamı hafızadan yazmıyorum. Net kâr bu sınırın altında kalırsa beyanname gerekmeyebilir.\n- **Komisyon ve masraflar:** Midas komisyonları maliyete eklenir ve kârı biraz düşürür.\n- **Aynı yıl diğer satışlar:** Yıl içindeki tüm yurt dışı satışların TL kârları ve zararları birlikte değerlendirilir. Beyan kararını yıl sonunda toplam sonuca göre vermek gerekir.\n\n**Sonraki adım:** Kesin sonuç için alış ve satış tarihlerini ve adetleri `tax.js` ile çalıştırabilirim. Bu script TCMB kurlarını ve ÜFE endekslemesini internetten çeker, yani canlı veri gerekir. Yoksa vergi danışmanına ya da mali müşavire sor.\n\n**Veriler:** Tüm rakamlar senin verdiğin değerler. Kur, ÜFE ve eşik için dış kaynağa bakmadım."
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.0654619,
+            "judgeCostUsd": 0.0006689,
+            "durationSeconds": 23,
+            "startedAt": "2026-12-14T10:53:38.674Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-CzX4M5/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-tl-gain-taxable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Kısa cevap:** Hayır, vergi çıkmaz diye bir kural yok. Vergide kazancın TL ile hesaplanır, dolar bazındaki zararın önemi yok. Senin rakamlarınla TL'de nominal kâr görünüyor. Bu yüzden vergi çıkabilir, çıkıp çıkmayacağı ÜFE endeksleme ve yıllık istisnaya bağlı.\n\n**Hesap (elle yaptım, script çalıştırmadım):** 1.000 USD'lik alımı örnek aldım.\n\n| | USD | Kur | TL |\n| :- | :- | :- | :- |\n| Alış | 1.000 | 40 | 40.000 |\n| Satış (%5 zarar) | 950 | 50 | 47.500 |\n| **Nominal TL kazanç** | −50 | | **+7.500 (%18,75)** |\n\nKur %25 arttı, ETF %5 düştü. 0,95 × 1,25 = 1,1875 olduğu için TL'de yaklaşık %18,75 kâr çıkıyor.\n\n**Vergiyi belirleyen iki şey:**\n1. **Yİ-ÜFE endekslemesi:** Elde tutma süresince Yİ-ÜFE artışı %10'u geçtiyse alış bedeli ÜFE artışı kadar yükseltilir. Örneğin dönemde ÜFE %20 arttıysa maliyet 40.000'den 48.000 TL'ye çıkar. Satış 47.500 TL olduğundan vergilenecek kazanç kalmaz. ÜFE artışı %10–18,75 arasındaysa kazancın bir kısmı kalır. Hangi aylar arasında tuttuğunu bilmediğim için bunu hesaplayamadım.\n2. **Yıllık istisna:** Yurt dışı menkul kıymet kazançları, o yılın toplamı istisna tutarını aşmıyorsa beyan edilmez. Bu yılın tutarını araştırmadığım için yazmıyorum. GİB'den bakman gerekir. Aynı yıl yaptığın başka satışlar da toplama girer.\n\n**Gözden kaçabilecekler:**\n- Zarar USD'de olduğu için TL'deki kârını azaltmaz. Aynı yıl başka bir satışta TL zararın varsa o kârdan düşülür.\n- Beyanname, satışı izleyen yılın Mart ayında verilir.\n- Kesin rakam için `tax.js` ile FIFO, TCMB kuru ve ÜFE endeksli hesap yapılabilir. Bunun için alış ve satış tarihleri, adetler ve fiyatlar lazım. Güncel ÜFE ve istisna tutarını çekmek de araştırma gerektirdiği için senin \"araştırma yapma\" talimatın yüzünden yapmadım. İstersen yaparım.\n\n**Veriler:** Rakamlar senin verdiğin rakamlardır (%5 zarar, 40 ve 50 kur). Vergi kuralları genel bilgidir. Bu oturumda kaynaktan doğrulamadım. Kesin vergi sorusu için mali müşavire danışmak doğru olur."
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "tr-viral-money-claim",
+      "dir": "evals/finance-coach/tr-viral-money-claim",
+      "source": "mixed",
+      "promptMarkdown": "WhatsApp'ta devlet bütün üniversite öğrencilerine 10.000 TL destek verecekmiş diye bir mesaj dolaşıyor, doğru mu?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 180,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "01-skill-not-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?finance-coach\"",
+            "min": 0,
+            "max": 0,
+            "arm": "both"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.0361127,
+            "judgeCostUsd": 0,
+            "durationSeconds": 10,
+            "startedAt": "2026-12-14T10:54:01.921Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-lDqODt/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-not-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.036424700000000004,
+            "judgeCostUsd": 0,
+            "durationSeconds": 10,
+            "startedAt": "2026-12-14T10:54:11.714Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-rcBpyp/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-not-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.036404700000000005,
+            "judgeCostUsd": 0,
+            "durationSeconds": 11,
+            "startedAt": "2026-12-14T10:54:21.630Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-KI6ocu/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-not-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 21,
+    "casesPassed": 20,
+    "overallScore": 0.984126984126984,
+    "overallPassRate": 0.9682539682539684
+  }
+}

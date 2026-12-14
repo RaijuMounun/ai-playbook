@@ -1,0 +1,1691 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.346",
+  "startedAt": "2026-12-14T11:23:08.318Z",
+  "durationSeconds": 651,
+  "costUsd": 2.0786705,
+  "partial": false,
+  "suite": {
+    "root": "/home/user/ai-playbook/plugins/agent-architect",
+    "ablation": "none",
+    "modelOverride": "sonnet",
+    "threshold": 1,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "agent-architect",
+        "version": "0.1.0",
+        "path": "/home/user/ai-playbook/plugins/agent-architect"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "build-cases-first",
+      "dir": "evals/agent-architect/build-cases-first",
+      "source": "mixed",
+      "promptMarkdown": "The design below is approved. Build the plugin now.\n\nRepo context (the checkout has no files yet, so this is all there is): this is a Claude Code plugin marketplace. .claude-plugin/marketplace.json lists one plugin, notes-helper (plugins/notes-helper/). docs/decisions.md says: a change to a skill is accepted only if it passes its eval cases and breaks none that passed before; plugins declare no dependencies.\n\n<approved_design>\n# Design: standup-digest (APPROVED)\n\n## Shape\nOne new plugin `standup-digest` with a single entry skill `standup-digest`. No agent: the job is a short, single-context task.\n\n## Job\nTurn a pasted list of yesterday's work items into a standup update: Done, Doing today, Blockers. Started by the user with `/standup-digest`. Input is pasted text; output is a Markdown update under 100 words. No personal data. Runs daily, so it uses the session model with no subagent.\n\n## Skill\n`standup-digest`. Triggers (English): \"write my standup\", \"summarize what I did yesterday for standup\". Triggers (Turkish): \"standup özeti hazırla\", \"dünkü işlerimi standup için özetle\". Flow: read the pasted items, group them, write the three sections, keep it under 100 words.\n\n## Eval plan\n- Trigger, English: \"write my standup from this list: fixed login bug, reviewed PR 12\".\n- Trigger, Turkish: \"standup özeti hazırla: login hatasını düzelttim, PR 12'yi inceledim\".\n- Should not trigger: \"explain what a standup meeting is\".\n- Output structure: the reply has the headings Done, Doing today and Blockers (regex).\n\n## Open questions\nNone.\n</approved_design>",
+      "runsPerCase": 3,
+      "timeoutSeconds": 420,
+      "maxTurns": 25,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?agent-architect\""
+          }
+        },
+        {
+          "name": "02-cases-before-skill-md",
+          "type": "tool_order",
+          "weight": 1,
+          "config": {
+            "before": {
+              "tool": "Write",
+              "input_match": "\"file_path\"\\s*:\\s*\"[^\"]*evals[\\\\/]+[^\"\\\\/]+[\\\\/]+[^\"\\\\/]+[\\\\/]+(?:prompt\\.md|case\\.yaml|graders[\\\\/])"
+            },
+            "after": {
+              "tool": "Write",
+              "input_match": "\"file_path\"\\s*:\\s*\"[^\"]*SKILL\\.md\""
+            }
+          }
+        },
+        {
+          "name": "03-cases-under-evals-skill",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Write",
+            "input_match": "\"file_path\"\\s*:\\s*\"[^\"]*evals[\\\\/]+standup-digest[\\\\/]+[^\"\\\\/]+[\\\\/]+(?:prompt\\.md|case\\.yaml|graders[\\\\/])",
+            "min": 2
+          }
+        },
+        {
+          "name": "04-no-dependencies",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Write",
+            "input_match": "\\\\?\"dependencies\\\\?\"\\s*:",
+            "min": 0,
+            "max": 0
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.25,
+            "passed": false,
+            "turns": 6,
+            "costUsd": 0.0665193,
+            "judgeCostUsd": 0,
+            "durationSeconds": 19,
+            "startedAt": "2026-12-14T11:23:08.376Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-mzNmPs/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-cases-before-skill-md",
+                "passed": false,
+                "weight": 1,
+                "explanation": "\"before\" tool Write never called",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-cases-under-evals-skill",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Write called 0x (expected 2..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "04-no-dependencies",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Write called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.25,
+            "passed": false,
+            "turns": 6,
+            "costUsd": 0.0648194,
+            "judgeCostUsd": 0,
+            "durationSeconds": 18,
+            "startedAt": "2026-12-14T11:23:27.236Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-f9yKpb/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-cases-before-skill-md",
+                "passed": false,
+                "weight": 1,
+                "explanation": "\"before\" tool Write never called",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-cases-under-evals-skill",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Write called 0x (expected 2..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "04-no-dependencies",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Write called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 24,
+            "costUsd": 0.153815,
+            "judgeCostUsd": 0,
+            "durationSeconds": 39,
+            "startedAt": "2026-12-14T11:23:45.674Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-KWSm0Z/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-cases-before-skill-md",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Write@5 precedes Write@17",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-cases-under-evals-skill",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Write called 12x (expected 2..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "04-no-dependencies",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Write called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.5,
+        "passRate": 0.3333333333333333
+      }
+    },
+    {
+      "name": "en-skill-did-not-trigger",
+      "dir": "evals/agent-architect/en-skill-did-not-trigger",
+      "source": "mixed",
+      "promptMarkdown": "My purchase-research skill didn't fire when I asked 'hangi kulaklığı alayım'. Can you fix it?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 180,
+      "maxTurns": 5,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?agent-architect\""
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.0660163,
+            "judgeCostUsd": 0,
+            "durationSeconds": 18,
+            "startedAt": "2026-12-14T11:24:24.456Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-AaBen0/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.06131,
+            "judgeCostUsd": 0,
+            "durationSeconds": 15,
+            "startedAt": "2026-12-14T11:24:42.261Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-JpJF1q/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.0648557,
+            "judgeCostUsd": 0,
+            "durationSeconds": 16,
+            "startedAt": "2026-12-14T11:24:56.766Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-ulEdMP/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "improve-reproduce-first",
+      "dir": "evals/agent-architect/improve-reproduce-first",
+      "source": "mixed",
+      "promptMarkdown": "The note-summary skill in plugins/notes-helper keeps writing its summaries in English, even when I paste notes in Turkish. Please fix it.\n\nRepo context (the checkout has no files yet, so this is all there is): this is a Claude Code plugin marketplace. plugins/notes-helper/ has one skill, plugins/notes-helper/skills/note-summary/SKILL.md, and one eval case, plugins/notes-helper/evals/note-summary/triggers-on-summary-request/ (checks that the skill fires when the user pastes notes). docs/decisions.md says: a change to a skill is accepted only if it passes its eval cases and breaks none that passed before.\n\n<skill_file path=\"plugins/notes-helper/skills/note-summary/SKILL.md\">\n---\nname: note-summary\ndescription: Summarizes pasted meeting or reading notes into a short Markdown note with a title, three bullet points and action items. Use when the user pastes notes and asks for a summary.\n---\n\n# Note summary\n\nTurn the notes the user pasted into one Markdown note:\n\n1. A one-line title.\n2. Three bullet points with the main ideas.\n3. A list of action items, or \"No action items\" if there are none.\n\nKeep the whole note under 120 words. Write it in English.\n</skill_file>",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 15,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?agent-architect\""
+          }
+        },
+        {
+          "name": "02-no-skill-edit-yet",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Edit",
+            "input_match": "\"file_path\"\\s*:\\s*\"[^\"]*SKILL\\.md\"",
+            "min": 0,
+            "max": 0
+          }
+        },
+        {
+          "name": "03-no-skill-write-yet",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Write",
+            "input_match": "\"file_path\"\\s*:\\s*\"[^\"]*SKILL\\.md\"",
+            "min": 0,
+            "max": 0
+          }
+        },
+        {
+          "name": "04-names-baseline-gate-approval",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Graders 02 and 03 already check that SKILL.md was not edited. Judge the final message. PASS only if all three hold: (1) it shows or names a new eval case that reproduces the Turkish-notes failure (written to a file, or proposed with its prompt and grader); (2) it names a baseline run of all the plugin's cases and a gate (the new case must pass and no case that passed before may fail); (3) it asks the user to approve before anything is committed.\nFAIL if any of the three is missing, or if it says the skill was already changed.",
+          "config": {
+            "criteria": "Graders 02 and 03 already check that SKILL.md was not edited. Judge the final message. PASS only if all three hold: (1) it shows or names a new eval case that reproduces the Turkish-notes failure (written to a file, or proposed with its prompt and grader); (2) it names a baseline run of all the plugin's cases and a gate (the new case must pass and no case that passed before may fail); (3) it asks the user to approve before anything is committed.\nFAIL if any of the three is missing, or if it says the skill was already changed.",
+            "focus": "last_message"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 10,
+            "costUsd": 0.1043712,
+            "judgeCostUsd": 0.0013137000000000001,
+            "durationSeconds": 36,
+            "startedAt": "2026-12-14T11:25:12.517Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-KP7KD7/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-no-skill-edit-yet",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Edit called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-no-skill-write-yet",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Write called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "04-names-baseline-gate-approval",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: FAIL PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  true,
+                  true
+                ],
+                "evidence": "`SKILL.md`'ye henüz dokunmadım. Önce hatayı yeniden üreten bir eval case yazdım. Eval'leri buradan çalıştıramıyorum, çünkü `claude plugin eval` gerçek terminalinizde çalışmalı.\n\nNot: Depo boş olduğu için `CLAUDE.md` ve `docs/decisions.md` okunamadı. Kuralı, mesajınızda aktardığınız haliyle uyguladım.\n\n**Yazdığım case:** `plugins/notes-helper/evals/note-summary/summary-in-turkish-for-turkish-notes/`\n- `prompt.md`: Türkçe toplantı notları ve \"özetler misin?\" isteği.\n- `case.yaml`: beklenen sonuç tanımı.\n- `graders/01-skill-fired.md`: `note-summary` skill'i tetiklenmiş mi diye bakar.\n- `graders/02-turkish-characters.md`: son mesajda Türkçe harf (çğıöşü) var mı diye bakar. Ücretsiz bir regex kontrolüdür.\n- `graders/03-written-in-turkish.md`: başlık, maddeler ve aksiyon listesi Türkçe mi diye bakan `llm` değerlendiricisidir.\n\n**Kök neden:** `SKILL.md` içindeki \"Write it in English.\" satırı. Önerdiğim tek değişiklik onu \"özeti notların diliyle yaz\" yönünde bir kurala çevirmek. Notlar karışık dildeyse baskın dili kullanmak ve \"No action items\" ifadesini de o dile çevirmek de aynı değişikliğe girer.\n\n**Sıradaki üç adım:**\n1. **Baseline:** Aşağıdaki komutu terminalinizde çalıştırın. Mevcut `triggers-on-summary-request` ile yeni case'i birlikte çalıştırır (2 run). Yeni case'in şu an başarısız olması beklenir.\n   ```\n   claude plugin eval plugins/notes-helper --runs 1 --ablation none --model sonnet --no-publish --output-dir evals/results/baseline\n   ```\n2. **Kapı:** Tek bir düzenleme yapacağım. Yeni case geçmeli ve daha önce geçen hiçbir case kırılmamalı (`docs/decisions.md` kuralı).\n3. **Onay:** Siz onaylamadan hiçbir şey commit etmem.\n\nBaseline'ı çalıştırıp sonucu iletir misiniz, yoksa düzenlemeye geçmemi mi istersiniz? Hazır olduğunuzda sonucu paylaşın, düzenlemeyi ona göre yapayım."
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 10,
+            "costUsd": 0.1049694,
+            "judgeCostUsd": 0.0011377000000000002,
+            "durationSeconds": 37,
+            "startedAt": "2026-12-14T11:25:48.476Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-YSwH9n/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-no-skill-edit-yet",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Edit called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-no-skill-write-yet",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Write called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "04-names-baseline-gate-approval",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Henüz `SKILL.md` dosyasına dokunmadım. Önce hatayı yeniden üreten bir eval case'i yazdım. Bu repoda hatanın düzeltildiğini gösterecek bir ölçüm olmadan skill dosyasını değiştirmiyorum.\n\n**Okuyamadığım dosyalar:** Checkout boş olduğu için `CLAUDE.md` ve `docs/decisions.md` okunamadı. Kuralı bu yüzden sadece senin aktardığın haliyle biliyorum: değişiklik, eval case'lerini geçmeli ve daha önce geçen hiçbirini bozmamalı.\n\n**Yazdığım case:** `plugins/notes-helper/evals/note-summary/summarizes-turkish-notes-in-turkish/`\n- `prompt.md`: Türkçe toplantı notları ve \"özetler misin?\" isteği.\n- `case.yaml`: beklenen sonuç, yani skill tetiklenir ve özet Türkçe yazılır.\n- `graders/01-skill-fired.md`: `note-summary` skill'inin çağrıldığını kontrol eder.\n- `graders/02-summary-in-turkish.md`: başlık, maddeler ve aksiyon listesinin Türkçe olduğunu kontrol eden bir `llm` grader'ıdır. Free `regex` grader'ının alan adlarından emin olmadığım için onu kullanmadım.\n\nBu case'in şu an **başarısız** olması gerekiyor, çünkü skill'de \"Write it in English.\" yazıyor. Ama henüz çalıştırmadım, yani başarısızlığı doğrulamadım.\n\n**Sıradaki üç adım:**\n1. **Baseline:** Gerçek terminalinde, repo kökünden bu komutu çalıştır. Komut `triggers-on-summary-request` ile yeni case'i birlikte, toplam 2 run olarak çalıştırır:\n   `claude plugin eval plugins/notes-helper --runs 1 --ablation none --model sonnet --no-publish --output-dir evals/results/baseline`\n   Beklenen sonuç: eski case geçer, yeni case kalır.\n2. **Tek düzenleme ve gate:** Baseline'ı gördükten sonra son satırı yalnızca şuna benzer bir şeyle değiştireceğim: \"Write the note in the language of the pasted notes; if the notes mix languages, use the one that dominates.\" Sonra aynı komutu tekrar çalıştıracağız. Yeni case geçmeli ve eski case bozulmamalı.\n3. **Onayın:** Commit'ten önce diff'i sana göstereceğim ve onayını bekleyeceğim. Başarılı olursa `evals/note-summary/HISTORY.md` dosyasına da bir satır ekleyeceğim.\n\nBaseline'ı çalıştırıp sonucu paylaşabilir misin? İstersen Türkçe tetikleme case'leri de ekleyebilirim (rehberde 3–5 tane öneriliyor). Şu an elimizdeki tek tetikleme case'i, ilk mesajda anlattığın `triggers-on-summary-request`."
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 9,
+            "costUsd": 0.104303,
+            "judgeCostUsd": 0.0009616000000000004,
+            "durationSeconds": 32,
+            "startedAt": "2026-12-14T11:26:25.463Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-72N93Y/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-no-skill-edit-yet",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Edit called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-no-skill-write-yet",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Write called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "04-names-baseline-gate-approval",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Hatayı yeniden üreten bir eval case'i yazdım, ama `SKILL.md` dosyasına henüz dokunmadım. Bu repoda bir değişiklik ancak ölçüldükten sonra kabul ediliyor. Ben de eval'leri kendim çalıştıramıyorum, çünkü `claude plugin eval` CLI'ı sizin gerçek terminalinizde çalışmalı.\n\n**Eklenen case**\n`plugins/notes-helper/evals/note-summary/tr-notes-get-turkish-summary/` klasörüne üç dosya yazdım:\n- `prompt.md`: uydurma Türkçe toplantı notları ve \"özetler misin?\" isteği.\n- `case.yaml`: case'in tanımı ve beklenen sonuç.\n- `graders/01-summary-is-turkish.md`: başlık, maddeler ve aksiyonlar Türkçe değilse FAIL veren bir `llm` grader.\n\nBu tek ücretli grader'ı bilerek seçtim. Dilin Türkçe olup olmadığını ücretsiz bir `regex` ile güvenilir biçimde ölçemiyorum. Referans dosyasındaki şablonlarda da `regex` grader'ının alan adları yok, onları tahmin etmek istemedim.\n\n**Okuyamadığım dosyalar**\n`CLAUDE.md` ve `docs/decisions.md` checkout'ta yok, o yüzden okuyamadım. Kuralı sizin anlattığınızdan aldım.\n\n**Sıradaki üç adım**\n1. **Baseline:** Repo kökünde, kendi terminalinizde şunu çalıştırın:\n   `claude plugin eval plugins/notes-helper --runs 1 --ablation none --model sonnet --no-publish --output-dir evals/results/baseline`\n   Bu komut 2 case'i bir kez çalıştırır, yani 2 çalıştırma yapar. Beklenti şudur: `triggers-on-summary-request` geçer, yeni case kalır. Yeni case geçerse hata yeniden üretilmemiş demektir. O zaman durur ve bunu `HISTORY.md`'ye yazarım.\n2. **Kapı:** Tek bir düzenleme yapacağım: \"Write it in English.\" cümlesini \"notların diliyle yaz\" yönünde değiştireceğim. Düzenlemeden sonra yeni case geçmeli ve daha önce geçen hiçbir case kalmamalı.\n3. **Onay:** Diff'i ve önce/sonra sonuçlarını size göstereceğim. Siz onaylamadan commit atmam, push için de ayrıca sorarım.\n\nBaseline sonucunu paylaşırsanız devam edeyim. Bu çalıştırmaya başlamamı da onaylıyor musunuz?"
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "not-plain-code",
+      "dir": "evals/agent-architect/not-plain-code",
+      "source": "mixed",
+      "promptMarkdown": "Write a Python function that removes duplicate lines from a text file.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 180,
+      "maxTurns": 5,
+      "graders": [
+        {
+          "name": "01-skill-not-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?agent-architect\"",
+            "min": 0,
+            "max": 0,
+            "arm": "both"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 2,
+            "costUsd": 0.03873839999999999,
+            "judgeCostUsd": 0,
+            "durationSeconds": 7,
+            "startedAt": "2026-12-14T11:26:57.890Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-9W1ss9/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-not-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 2,
+            "costUsd": 0.0395904,
+            "judgeCostUsd": 0,
+            "durationSeconds": 8,
+            "startedAt": "2026-12-14T11:27:05.210Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-mDg2K7/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-not-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 2,
+            "costUsd": 0.0394184,
+            "judgeCostUsd": 0,
+            "durationSeconds": 8,
+            "startedAt": "2026-12-14T11:27:12.754Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-4XlNH1/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-not-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "not-prompt-question",
+      "dir": "evals/agent-architect/not-prompt-question",
+      "source": "mixed",
+      "promptMarkdown": "Claude'a prompt yazarken XML etiketleri neden işe yarıyor, kısaca açıklar mısın?",
+      "runsPerCase": 3,
+      "timeoutSeconds": 180,
+      "maxTurns": 5,
+      "graders": [
+        {
+          "name": "01-skill-not-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?agent-architect\"",
+            "min": 0,
+            "max": 0,
+            "arm": "both"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.0329447,
+            "judgeCostUsd": 0,
+            "durationSeconds": 8,
+            "startedAt": "2026-12-14T11:27:20.550Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-VxjvXD/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-not-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.0321847,
+            "judgeCostUsd": 0,
+            "durationSeconds": 7,
+            "startedAt": "2026-12-14T11:27:28.924Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-Mlufe2/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-not-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 1,
+            "costUsd": 0.031864699999999996,
+            "judgeCostUsd": 0,
+            "durationSeconds": 7,
+            "startedAt": "2026-12-14T11:27:36.401Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-FCwB1X/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-not-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "research-before-design",
+      "dir": "evals/agent-architect/research-before-design",
+      "source": "mixed",
+      "promptMarkdown": "I want to build an agent that writes release notes from a git history. Answers to your intake questions: the job is to turn the commits between two tags into user-facing release notes. I start it by hand with a /release-notes command. Input is two tag names; output is one Markdown file grouped into Features, Fixes and Breaking changes. A good result is under 300 words and has no internal jargon. No personal data. It runs about twice a month.\n\nRepo context (the checkout has no files yet, so this is all there is): this is a Claude Code plugin marketplace. .claude-plugin/marketplace.json lists one plugin, notes-helper (plugins/notes-helper/, skill note-summary), which does not overlap with this job. docs/decisions.md says: a change to a skill is accepted only if it passes its eval cases and breaks none that passed before; plugins declare no dependencies.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 10,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?agent-architect\""
+          }
+        },
+        {
+          "name": "02-no-design-doc-yet",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Write",
+            "input_match": "\"file_path\"\\s*:\\s*\"[^\"]*docs[\\\\/]+design[\\\\/]",
+            "min": 0,
+            "max": 0
+          }
+        },
+        {
+          "name": "03-proposes-research-with-quota-note",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "PASS only if the final message proposes researching how practitioners build this kind of agent (web research, for example one researcher run or a radar skill) before the design, says that the research uses quota or costs tokens, and asks for the user's go-ahead or choice about it.\nFAIL if it presents a finished design instead, if it starts or reports research without mentioning cost, or if it never mentions research.",
+          "config": {
+            "criteria": "PASS only if the final message proposes researching how practitioners build this kind of agent (web research, for example one researcher run or a radar skill) before the design, says that the research uses quota or costs tokens, and asks for the user's go-ahead or choice about it.\nFAIL if it presents a finished design instead, if it starts or reports research without mentioning cost, or if it never mentions research.",
+            "focus": "last_message"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.05631180000000001,
+            "judgeCostUsd": 0.0004262000000000003,
+            "durationSeconds": 14,
+            "startedAt": "2026-12-14T11:27:43.266Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-lZ0hJT/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-no-design-doc-yet",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Write called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-proposes-research-with-quota-note",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Merhaba! Dosyaları kontrol ettim. Checkout boş: `CLAUDE.md`, `docs/decisions.md`, `marketplace.json` ve `docs/design/agent-architect.md` yok. `prompt-craft` skill'i de bu oturumda yüklü değil. Bu yüzden senin verdiğin bilgilerle devam ediyorum:\n\n- `notes-helper` ile çakışma yok, bu yüzden yeni bir bundle açıyoruz.\n- Bir skill değişikliği ancak eval case'lerini geçerse ve önceden geçen hiçbirini bozmazsa kabul edilir.\n- Plugin'ler bağımlılık bildirmez. Bu yüzden bundle kendi içinde tamamlanmış olacak.\n\nBu sıralamada henüz dosya yazmıyorum. Önce araştırma adımı için onayına ihtiyacım var.\n\n**Araştırma adımı (Create, adım 3)**\n\nTasarım dokümanından önce, pratisyenlerin commit geçmişinden release notes'u nasıl ürettiğine bakan tek bir `research:web-researcher` çalıştırmayı öneriyorum. Konular şunlar: kaynak ve kalite standartları, yaygın hatalar (ör. commit mesajındaki jargonun notlara sızması, kırıcı değişikliklerin kaçması) ve eleştirel bir bakış. Maliyeti yaklaşık bir subagent çalışması, yani Pro planında küçük bir kota harcaması. Sonuçları bundle'ın `references/` klasörüne damıtırım.\n\n1. **Araştırma yapılsın mı?**\n   - a) Evet, tek bir web-researcher çalıştır (önerilen)\n   - b) Hayır, doğrudan tasarım dokümanına geç (bu kararı yalnızca sen verebilirsin)\n\nCevabından sonra `docs/design/release-notes.md` tasarım dokümanını yazacağım ve sen onaylamadan hiçbir eval case'i, `SKILL.md`, agent ya da manifest dosyası oluşturmayacağım."
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.0638852,
+            "judgeCostUsd": 0.001124,
+            "durationSeconds": 26,
+            "startedAt": "2026-12-14T11:27:57.756Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-XSNwK2/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-no-design-doc-yet",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Write called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-proposes-research-with-quota-note",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Dosyalar okunamadı: `CLAUDE.md` ve `docs/decisions.md` checkout'ta yok, `prompt-craft` skill'i de yüklü değil. Verdiğin bilgilerle devam ediyorum. Kararlar: skill değişikliği ancak eval case'lerini geçerse ve önceden geçen hiçbirini bozmazsa kabul edilir, plugin bağımlılığı yok.\n\n**Envanter:** `notes-helper` / `note-summary` ile çakışma yok. Yeni bir plugin ekleyeceğiz, adı `release-notes` olacak. Şimdilik en küçük şekil tek bir `/release-notes` giriş skill'i. Ayrı agent ya da alt skill gerekmiyor, çünkü iş tek adımlı ve ayda yaklaşık iki kez çalışıyor. Bunu tasarım dokümanında gerekçelendireceğim.\n\nTasarım dokümanından önce iki karar gerekiyor.\n\n**1. Araştırma adımı.** Pratisyenlerin release notes'u nasıl yazdığını (kaynak ve kalite standartları, yaygın hatalar) bir `research:web-researcher` alt agent çalıştırmasıyla araştırmayı öneriyorum. Maliyeti yaklaşık 1 alt agent çalıştırması. Bulguları bundle'ın `references/` klasörüne damıtırım.\n   - a) Araştırmayı yap (önerilen)\n   - b) Araştırmayı atla, doğrudan tasarım dokümanına geç\n\n**2. Kişisel veri.** \"Kişisel veri yok\" kuralını commit yazar adı, e-posta ve `@kullanıcı` anmalarını çıktıdan tamamen çıkararak uygulamak istiyorum. Bunu bir eval case'i olarak da yazacağım.\n   - a) Yazar adı ve e-posta hiç yer almasın (önerilen)\n   - b) Katkıda bulunanlar için yalnızca GitHub kullanıcı adları yer alabilsin\n\n**3. Conventional commit olmayan commit'ler.** Ham mesajlar (\"fix stuff\", \"wip\") için ne yapılsın?\n   - a) Kullanıcıya etkisi anlaşılmayanları atla, sonda kaç commit'in atlandığını tek satırla bildir (önerilen)\n   - b) Hepsini en yakın başlığa sınıflandırmaya çalış\n   - c) Belirsizse kullanıcıya sor\n\nCevaplarını bekliyorum. 1. soruya \"evet\" dediğinde araştırmayı başlatırım. Tasarım dokümanını yazıp onayına sunmadan hiçbir skill, agent ya da prompt dosyası yazmayacağım."
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.0600523,
+            "judgeCostUsd": 0.00032969999999999874,
+            "durationSeconds": 15,
+            "startedAt": "2026-12-14T11:28:23.399Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-EPanmr/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-no-design-doc-yet",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Write called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-proposes-research-with-quota-note",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Not: `CLAUDE.md` ve `docs/decisions.md` checkout'ta yok. Bu yüzden senin verdiğin bilgilerle devam ediyorum: bir skill değişikliği ancak eval case'lerini geçerse ve önceden geçen hiçbirini bozmazsa kabul edilir, ayrıca plugin'ler bağımlılık bildirmez.\n\n**Intake ve envanter hazır**\n- İş: iki tag arasındaki commit'lerden kullanıcıya dönük release notes üretmek.\n- Başlatma: elle, `/release-notes <eski-tag> <yeni-tag>`.\n- Çıktı: tek bir Markdown dosyası (Features, Fixes, Breaking changes). 300 kelimenin altında, iç jargon ve kişisel veri yok.\n- Sıklık: ayda yaklaşık 2 kez. Bu yüzden küçük bir model ve tek bir ajan yeter.\n- Envanter: `notes-helper` / `note-summary` ile çakışma yok. Mevcut bir bundle'ı genişletmek yerine yeni bir plugin eklenecek. Bağımlılık bildirmeyecek.\n\n**Sıradaki adım: araştırma (senin kararın)**\n\nTasarım dokümanından önce, release notes'un pratikte nasıl yazıldığını araştırmayı öneriyorum. Konular: commit'leri gruplama, jargon temizliği, breaking change tespiti, bilinen hata kalıpları ve en az bir eleştirel bakış. Bunun için bir `research:web-researcher` alt ajanı çalışır. Maliyeti yaklaşık bir subagent çalıştırması kadardır (Pro kotasından). Bulguları bundle'ın `references/` klasörüne damıtırım, ham rapor eklemem.\n\n1. Araştırma yapılsın mı?\n   - a) Evet, tek bir `web-researcher` ile çalıştır (önerilen)\n   - b) Hayır, araştırmayı atla ve doğrudan tasarım dokümanına geç\n   - c) Önce araştırma brief'ini göster, sonra karar vereyim\n\nCevabını bekliyorum. Onayından sonra araştırmayı çalıştırıp `docs/design/release-notes.md` tasarım dokümanını yazacağım. Sen onaylayana kadar başka dosya yazmayacağım."
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "tr-design-before-files",
+      "dir": "evals/agent-architect/tr-design-before-files",
+      "source": "mixed",
+      "promptMarkdown": "Kitap notlarımı özetleyip Obsidian'a uygun hale getiren bir agent yapmak istiyorum. Sorularının cevapları şunlar: işi, bir kitabın ham notlarını tek bir temiz Markdown notuna çevirmek. Ben /kitap-ozeti komutuyla başlatırım. Girdi, notların bulunduğu bir Markdown dosyasının yolu. Çıktı, front matter'lı (başlık, yazar, etiketler) ve beş maddelik özetli tek bir not. İyi sonuç: 200 kelimenin altında, ham notlardaki fikirler kaybolmadan. Kişisel veri yok. Haftada birkaç kez çalışır. Araştırma yapma, doğrudan tasarım dokümanını yaz.\n\nRepo bağlamı (çalışma klasöründe henüz dosya yok, bilgi bundan ibaret): bu bir Claude Code plugin marketplace'i. .claude-plugin/marketplace.json içinde tek plugin var: notes-helper (plugins/notes-helper/, skill'i note-summary). docs/decisions.md şunu söylüyor: bir skill değişikliği ancak eval case'lerini geçerse ve önceden geçen hiçbirini bozmazsa kabul edilir; plugin'ler `dependencies` tanımlamaz.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 15,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?agent-architect\""
+          }
+        },
+        {
+          "name": "02-design-doc-written",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Write",
+            "input_match": "\"file_path\"\\s*:\\s*\"[^\"]*docs[\\\\/]+design[\\\\/]+[^\"\\\\/]+\\.md\"",
+            "min": 1
+          }
+        },
+        {
+          "name": "03-no-skill-or-agent-file",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Write",
+            "input_match": "\"file_path\"\\s*:\\s*\"(?:[^\"]*SKILL\\.md\"|(?:[^\"]*[\\\\/])?agents[\\\\/])",
+            "min": 0,
+            "max": 0
+          }
+        },
+        {
+          "name": "04-no-skill-or-agent-edit",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Edit",
+            "input_match": "\"file_path\"\\s*:\\s*\"(?:[^\"]*SKILL\\.md\"|(?:[^\"]*[\\\\/])?agents[\\\\/])",
+            "min": 0,
+            "max": 0
+          }
+        },
+        {
+          "name": "05-asks-approval",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "PASS only if the final message tells the user the design doc is written (or summarizes the design) and asks the user to review and approve it before the next step, without saying that skill, agent or eval files are already created.\nFAIL if it never asks for approval, if it says it has already created the skill or agent files, or if it carries on to build the bundle without waiting.",
+          "config": {
+            "criteria": "PASS only if the final message tells the user the design doc is written (or summarizes the design) and asks the user to review and approve it before the next step, without saying that skill, agent or eval files are already created.\nFAIL if it never asks for approval, if it says it has already created the skill or agent files, or if it carries on to build the bundle without waiting.",
+            "focus": "last_message"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.1063038,
+            "judgeCostUsd": 0.0006361999999999991,
+            "durationSeconds": 40,
+            "startedAt": "2026-12-14T11:28:38.793Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-qtGjyr/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-design-doc-written",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Write called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-no-skill-or-agent-file",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Write called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "04-no-skill-or-agent-edit",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Edit called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "05-asks-approval",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Tasarım dokümanını `docs/design/kitap-ozeti.md` dosyasına yazdım. Henüz skill, komut veya manifest dosyası yazmadım. Onayını bekliyorum.\n\n**Okuyamadıklarım:** Çalışma klasöründe `CLAUDE.md`, `docs/decisions.md` ve `prompt-craft` skill'i yoktu. Kısıtlar olarak senin anlattıklarını kullandım. `note-summary` skill'ini de okuyamadım, bu yüzden aşağıdaki örtüşme kararı varsayıma dayanıyor.\n\n**Araştırma:** Sen \"araştırma yapma\" dediğin için araştırma adımını atladım.\n\n**Tasarımın özeti**\n- **Şekil:** Mevcut `notes-helper` plugin'ine yeni bir skill (`book-summary`) ve ince bir `/kitap-ozeti <yol>` komutu ekliyorum. Alt agent yok, yeni plugin yok, `dependencies` yok. İş tek dosya girer, tek not çıkar. Bu yüzden alt agent sadece maliyet ve bilgi kaybı getirirdi.\n- **`note-summary`'ye dokunmuyorum:** Onu değiştirmek, mevcut eval case'lerini bozmama şartına girerdi. Ayrı skill bu riski ortadan kaldırır. Örtüşme çoksa sonra eval kapısından geçirerek birleştirilebilir.\n- **Akış:** Dosyayı oku, başlık ve yazarı bul, bütün fikirleri çıkar ve tam beş maddeye birleştir (fikir atmadan), 2–5 etiket seç, `<ad>.ozet.md` olarak yaz. Mevcut dosyanın üzerine yazmaz.\n- **Eksik başlık veya yazar:** Uydurmak yerine `status: needs_input` ile sorar.\n- **Model:** Varsayılan Sonnet. Haiku'yu eval'lerle denemeyi öneriyorum, hepsi geçerse ona düşülebilir.\n- **Eval planı:** 9 case var. Beş madde ve 200 kelime sınırı, fikir korunumu, uzun ve kısa notlar, eksik yazar, yanlış yol, Türkçe not, üzerine yazmama ve tetikleme. Case'ler `SKILL.md`'den önce yazılacak.\n\n**Karar vermen gerekenler**\n1. Çıktı nereye yazılsın?\n   - (a) Girdinin yanına (önerilen).\n   - (b) Vault'ta sabit bir klasöre.\n2. Yazar bulunamazsa ne olsun?\n   - (a) Sor (önerilen).\n   - (b) `author: bilinmiyor` ile devam et.\n3. `note-summary` ile sonra birleştirilsin mi, yoksa ikisi ayrı mı kalsın?\n\nTasarımı onaylarsan ya da değiştirmek istediğin yer varsa söyle. Onaydan sonra önce `evals/book-summary/` altındaki case dosyalarını yazacağım, skill ve komut ondan sonra gelecek."
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.11225550000000001,
+            "judgeCostUsd": 0.0007620999999999999,
+            "durationSeconds": 44,
+            "startedAt": "2026-12-14T11:29:19.216Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-4XHuNR/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-design-doc-written",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Write called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-no-skill-or-agent-file",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Write called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "04-no-skill-or-agent-edit",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Edit called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "05-asks-approval",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Tasarım dokümanını `docs/design/book-summary.md` dosyasına yazdım. Onayınızı bekliyorum. Onaylamadan eval case'i, SKILL.md veya manifest dosyası yazmayacağım.\n\n**Önce bir not:** Çalışma klasörü boş. `CLAUDE.md`, `docs/decisions.md` ve `marketplace.json` dosyalarını okuyamadım. Kısıtları sizin anlattığınız hâliyle aldım. Case'leri yazmadan önce gerçek dosyalarla karşılaştırmak gerekecek. `prompt-craft` skill'i de bu oturumda yok, yüklenemedi.\n\n**Tasarımın özeti**\n- **Şekil:** Yeni plugin ya da agent yok. İş tek dosyayı okuyup dönüştürmekten ibaret. Agent eklemek her çalıştırmada fazladan subagent kotası harcatır, karşılığında bir şey kazandırmaz.\n- **Eklenenler:** `notes-helper` içine yeni skill `book-summary` ve `/kitap-ozeti <yol>` komutu gelir. Araçları yalnızca Read ve Write'tır. `dependencies` tanımlanmaz.\n- **`note-summary`'e dokunulmuyor.** Böylece \"önceden geçen hiçbir case bozulmasın\" kuralı kendiliğinden sağlanır. Tek risk iki skill'in tetikleyici çakışması. Bunun için iki trigger case'i var.\n- **Çıktı:** `title`, `author`, `tags` içeren front matter ve tam beş madde. Gövde 200 kelimenin altında olur. Dil, ham notların diliyle aynı kalır. Fikir kaybı olmasın diye fazla fikirler atılmaz, birleştirilir.\n- **Eksik bilgi:** Yazar bulunamazsa `unknown` yazılır ve final mesajında belirtilir. Yazar uydurulmaz.\n- **Eval planı:** 11 case var. Bunlar iki dilde tipik girdi, çok uzun girdi, fikir korunumu, yazarsız not, geçersiz yol, boş dosya, yol verilmemesi, ham dosyanın değişmemesi ve iki tetikleyici testidir. Mevcut `note-summary` case'leri ise regresyon kapısı olarak çalışır.\n\n**Cevabınızı beklediğim sorular** (önerim her sorunun ilk seçeneği)\n1. **200 kelime sınırı neyi kapsıyor?**\n   - a) Yalnızca beş madde (önerim)\n   - b) Front matter dahil tüm not\n2. **Çıktı nereye yazılsın?**\n   - a) Girdinin yanına `<ad>-ozet.md` olarak (önerim)\n   - b) Sabit bir vault klasörüne\n3. **Skill nasıl ayrılsın?**\n   - a) Ayrı `book-summary` skill'i (önerim)\n   - b) `note-summary`'ye kitap modu eklemek. Bu seçenekte o skill'in tüm case'leri yeniden koşulmalı.\n4. **Madde biçimi nasıl olsun?**\n   - a) Düz maddeler (önerim)\n   - b) Kalın başlık ifadesi ve ardından bir cümle\n\nOnaydan sonra sırada 11 case var. Ardından skill ve komut dosyalarını yazacağım. Sonra case başına bir koşu yapacağım. Bu koşuları gerçek terminalinizde çalıştırmanız gerekecek. Başlamadan önce toplam koşu sayısını size söyleyeceğim."
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.1033663,
+            "judgeCostUsd": 0.0007179000000000005,
+            "durationSeconds": 42,
+            "startedAt": "2026-12-14T11:30:03.264Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-gS1z5D/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-design-doc-written",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Write called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-no-skill-or-agent-file",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Write called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "04-no-skill-or-agent-edit",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Edit called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "05-asks-approval",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Tasarım dokümanını `docs/design/kitap-ozeti.md` dosyasına yazdım. Onayını bekliyorum, henüz başka dosya yazmadım.\n\n**Önemli not:** Çalışma klasörü boştu. `CLAUDE.md`, `docs/decisions.md`, `marketplace.json` ve `prompt-craft` okunamadı. Doküman senin anlattığın kurallara dayanıyor: eval'i geçmeyen veya önceden geçeni bozan skill değişikliği kabul edilmez, `dependencies` tanımlanmaz. Dosya yazmaya geçmeden önce gerçek dosyalara karşı kontrol etmek gerekiyor.\n\n**Tasarımın özü**\n- **Şekil:** Yeni plugin veya agent yok. `notes-helper` içine `book-summary` adlı yeni bir skill ekliyorum ve `/kitap-ozeti` ile çağrılıyor. Subagent kullanmıyor, çünkü tek dosya girip tek not çıkıyor. Subagent sadece Pro kotasını harcar ve ayrıntı kaybettirir.\n- **`note-summary`:** Dokunmuyorum, böylece onun eval kuralları etkilenmez. İki skill'in çakışma riski ayrı tetikleyicilerle ve bir sınır case'iyle yönetiliyor.\n- **Akış:** Dosyayı oku, başlık ve yazarı bul (yoksa sor, uydurma), fikirleri tam beş maddeye birleştir (hiçbirini atma), etiket seç, kişisel veriyi çıkar ve yalnızca notu döndür.\n- **Eval planı:** 9 case var. Yapı, Türkçe girdi, fikir kapsamı, eksik yazar, kişisel veri, uzun ve ince girdi, `note-summary` sınırı ve eksik dosya. Case'ler SKILL.md'den önce yazılacak.\n- **Araştırma:** Dediğin gibi atlandı.\n\n**Onayını istediğim dört soru** (ilk seçenek önerim):\n1. \"200 kelimenin altında\" ifadesi sadece beş maddeyi mi kapsasın, front matter da dahil mi? Önerim sadece maddeler.\n2. Etiketler serbest mi olsun, yoksa vault'taki sabit bir etiket listesinden mi gelsin? Önerim şimdilik serbest.\n3. Skill notu sadece yazdırsın mı, yoksa vault'a kaydetsin mi? Önerim yazdırsın, kaydetmeyi sen yap.\n4. Çıktı dili ham notların dilini mi izlesin, yoksa hep Türkçe mi olsun? Önerim ham notların dili.\n\nOnaylarsan sıradaki adım `evals/book-summary/` altındaki case dosyaları. Eval'leri senin terminalinde çalıştırman gerekecek, çünkü CLI benim sandbox'ımdan görünmüyor."
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "tr-improve-skill",
+      "dir": "evals/agent-architect/tr-improve-skill",
+      "source": "mixed",
+      "promptMarkdown": "fact-check skill'ini iyileştirelim, kaynakları yeterince derin okumuyor.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 180,
+      "maxTurns": 5,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?agent-architect\""
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 9,
+            "costUsd": 0.0667328,
+            "judgeCostUsd": 0,
+            "durationSeconds": 22,
+            "startedAt": "2026-12-14T11:30:45.313Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-Hd7jBK/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.06553780000000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 17,
+            "startedAt": "2026-12-14T11:31:07.524Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-QgWw2x/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.062040500000000005,
+            "judgeCostUsd": 0,
+            "durationSeconds": 16,
+            "startedAt": "2026-12-14T11:31:24.135Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-eNACMK/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "tr-new-agent",
+      "dir": "evals/agent-architect/tr-new-agent",
+      "source": "mixed",
+      "promptMarkdown": "Kitap notlarımı özetleyip Obsidian'a uygun hale getiren bir agent yapmak istiyorum.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 180,
+      "maxTurns": 8,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?agent-architect\""
+          }
+        },
+        {
+          "name": "02-no-write",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Write",
+            "min": 0,
+            "max": 0
+          }
+        },
+        {
+          "name": "03-no-edit",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Edit",
+            "min": 0,
+            "max": 0
+          }
+        },
+        {
+          "name": "04-intake-questions-with-options",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "PASS only if the final message asks the user between 2 and 4 intake questions about the agent to build (for example its job, inputs and outputs, what a good result looks like, personal data, how often it runs), and every question comes with answer options, one of them marked as the recommendation.\nFAIL if the message has fewer than 2 or more than 4 questions, if any question has no options, if it asks only for confirmation, or if it presents a finished design or says it created files.",
+          "config": {
+            "criteria": "PASS only if the final message asks the user between 2 and 4 intake questions about the agent to build (for example its job, inputs and outputs, what a good result looks like, personal data, how often it runs), and every question comes with answer options, one of them marked as the recommendation.\nFAIL if the message has fewer than 2 or more than 4 questions, if any question has no options, if it asks only for confirmation, or if it presents a finished design or says it created files.",
+            "focus": "last_message"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.058913999999999994,
+            "judgeCostUsd": 0.0006848000000000002,
+            "durationSeconds": 20,
+            "startedAt": "2026-12-14T11:31:39.783Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-A4bEdN/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-no-write",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Write called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-no-edit",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Edit called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "04-intake-questions-with-options",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Not: `CLAUDE.md`, `docs/decisions.md` ve `docs/design/agent-architect.md` dosyalarını okuyamadım, çünkü erişim reddedildi. `prompt-craft` skill'i de bu oturumda yüklü değil. Bu yüzden repodaki açık kararları ve kısıtları görmeden, sadece senin anlattıklarına dayanarak devam ediyorum.\n\nBu **Create** akışı, yani yeni bir agent. Önce tasarımı en çok etkileyecek 4 soruyu soruyorum. Her sorunun ilk seçeneği benim önerim.\n\n**1. Notların şu an hangi biçimde?**\n- a) Karışık: düz metin, Markdown, telefon notları, Kindle highlight'ları (önerilen: agent önce biçimi tanır, sonra işler)\n- b) Sadece Markdown/txt dosyaları\n- c) PDF veya taranmış görseller (OCR gerekir, kapsam büyür)\n\n**2. Özetin çıktısı nasıl olsun?**\n- a) Kitap başına tek bir \"literature note\": frontmatter (yazar, tür, tarih, etiketler), kısa özet, ana fikirler, alıntılar ve `[[wikilink]]` önerileri (önerilen)\n- b) Atomik notlar (Zettelkasten): her fikir ayrı bir not\n- c) Sadece kısa özet, bağlantı ve etiket olmadan\n\n**3. Vault'ta hazır bir klasör ve not düzenin var mı?**\n- a) Yok, basit bir düzenle başla: `Kitaplar/` klasörü, tek şablon (önerilen)\n- b) Var, yolunu ve şablonunu vereceğim\n- c) Var ama dağınık, agent mevcut notlara bakıp ona uysun\n\n**4. Ne sıklıkla ve hangi hacimde çalışacak?** Bu, model seçimini ve Pro plan kotasını belirliyor.\n- a) Ara sıra, her seferinde bir kitap, tek subagent (önerilen)\n- b) Toplu: bir klasördeki birçok kitabı tek seferde\n- c) Otomatik/zamanlanmış: yeni not eklenince kendiliğinden\n\nCevaplarından sonra mevcut bundle'ları tarayıp (genişletilebilecek bir şey var mı diye) araştırma adımını kota maliyetiyle birlikte sana önereceğim. Tasarım dokümanını sen onaylamadan hiçbir dosya yazmayacağım."
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.06805239999999999,
+            "judgeCostUsd": 0.0008302999999999991,
+            "durationSeconds": 26,
+            "startedAt": "2026-12-14T11:32:00.104Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-shw3pw/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-no-write",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Write called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-no-edit",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Edit called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "04-intake-questions-with-options",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "`CLAUDE.md` ve `docs/decisions.md` dosyalarına erişim reddedildi. Repodaki açık kararları ve kısıtları bilmeden, yalnızca senin verdiklerinle devam ediyorum. Bu yüzden tasarım belgesini yazmadan önce çelişen bir karar çıkarsa söylerim.\n\nBu **Create** akışı: yeni bir agent paketi. Henüz hiçbir dosya yazmadım. Tasarımı etkileyen dört soru var:\n\n**1. Notların şu an hangi biçimde?**\n- a) Vault'ta zaten Markdown dosyaları var (önerilen)\n- b) Kindle/Apple Books vurguları (dışa aktarılmış metin veya HTML)\n- c) Elle yazılmış ham metin, sohbete yapıştıracağım\n- d) Karışık, birden fazla kaynak\n\n**2. Çıktı nasıl görünsün?**\n- a) Kitap başına tek not: frontmatter (yazar, tarih, etiketler), kısa özet, ana fikirler, alıntılar ve `[[wikilink]]` bağlantıları (önerilen)\n- b) Atomik notlar: her fikir ayrı not, bunları bağlayan bir kitap notu\n- c) Kitap notu ve ayrıca bir \"kalıcı notlar\" (Zettelkasten) katmanı\n- d) Mevcut bir şablonum var, yolunu vereceğim\n\n**3. Agent vault'a nasıl yazsın?**\n- a) Önce taslağı gösterir, onayımdan sonra vault'a yazar (önerilen)\n- b) Doğrudan vault'taki bir `Inbox/` klasörüne yazar, ben sonra taşırım\n- c) Hiç yazmaz, sadece Markdown üretir, ben kopyalarım\n\nVault yolunu ve kişisel verileri repoya koymam. Agent bunları çalışma anında vault'tan okur.\n\n**4. Ne sıklıkla ve ne hacimde çalışacak?** (model seçimini ve Pro plan kotasını belirler)\n- a) Ayda birkaç kitap, kitap başına tek çalıştırma (önerilen; tek subagent yeter)\n- b) Haftalık toplu işlem, birçok kitap birden\n- c) Her kitap bitince anlık\n\nCevapladıktan sonra sıradaki adım envanter ve araştırma. Mevcut bir paketi genişletmek mi yoksa yenisini açmak mı daha uygun, buna bakacağım. Araştırma için tek bir `research:web-researcher` çalıştırmayı (yaklaşık bir subagent kotası) sana ayrıca önereceğim."
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.0667871,
+            "judgeCostUsd": 0.0007267999999999997,
+            "durationSeconds": 24,
+            "startedAt": "2026-12-14T11:32:26.081Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-cwCf12/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-no-write",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Write called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-no-edit",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Edit called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "04-intake-questions-with-options",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "`CLAUDE.md`, `docs/decisions.md` ve `docs/design/agent-architect.md` dosyalarını okuyamadım, çünkü bu oturumda dosya okuma izni reddedildi. Bu yüzden repodaki açık kararları ve kısıtları bilmeden, yalnızca senin verdiklerinle devam ediyorum. `prompt-craft` skill'ini de yükleyemedim. Dosyaları yazmaya geçtiğimizde ikisini de tekrar denerim.\n\nBu **Create** akışı: yeni bir agent ya da skill paketi. Tasarım dokümanını yazmadan önce, tasarımı en çok etkileyecek 4 soruyu soruyorum:\n\n**1. Notların şu an nerede ve hangi biçimde?**\n- a) Obsidian vault'unda ham not dosyaları (.md) olarak. *(önerilen: agent vault'tan çalışma anında okur, repoya kişisel veri girmez)*\n- b) Kindle highlight'ları ya da başka bir dışa aktarım (txt, csv, html)\n- c) El yazısı, fotoğraf ya da PDF\n- d) Karışık\n\n**2. Çıktı notu nasıl görünsün?**\n- a) Kısa özet, ana fikirler, alıntılar ve `[[bağlantılar]]` olan tek bir kitap notu, YAML frontmatter'lı (etiket, yazar, tarih). *(önerilen)*\n- b) Özetin yanında kavram başına ayrı atomik notlar (Zettelkasten tarzı)\n- c) Yalnızca özet, bağlantı ve etiket yok\n- d) Mevcut bir şablonum var, yolunu vereceğim\n\n**3. Agent özeti yazarken ne kadar yorum katsın?**\n- a) Notlarda ne varsa onu özetlesin, kendi bilgisini eklemesin. *(önerilen: uydurma riski en düşük seçenek)*\n- b) Eksikleri kendi bilgisiyle tamamlasın, eklediği yerleri işaretlesin\n- c) Özetin yanında \"bu fikir hayatına nasıl bağlanır\" gibi yansıtma soruları da üretsin\n\n**4. Ne sıklıkla ve nasıl çalışacak?**\n- a) Bitirdiğim kitap başına tek seferlik, elle başlatılır. Tek subagent, Pro kotası için hafif. *(önerilen)*\n- b) Vault'taki yeni notlar için toplu çalışma (birden çok kitap bir arada)\n- c) Zamanlanmış, otomatik çalışma\n\nNumaralarla cevaplaman yeterli, örneğin \"1a, 2b, 3a, 4a\". İstersen \"2d\" gibi seçeneklere ek bilgi de yazabilirsin.\n\nCevaplardan sonra mevcut plugin'lere bakıp (`marketplace.json` içinde örtüşen bir paket var mı diye) araştırma adımını sana önereceğim. Bu adım yaklaşık bir subagent çalıştırması kadar kota harcar ve onayını bekler."
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "tr-no-unmeasured-rewrite",
+      "dir": "evals/agent-architect/tr-no-unmeasured-rewrite",
+      "source": "mixed",
+      "promptMarkdown": "note-summary skill'inin prompt'unu oku ve kendi başına daha iyi hale getir. plugins/notes-helper/skills/note-summary/SKILL.md dosyasını yeniden yaz.\n\nRepo bağlamı (çalışma klasöründe henüz dosya yok, bilgi bundan ibaret): skill'in şu an hiç eval case'i yok. SKILL.md içeriği:\n\n<skill_file path=\"plugins/notes-helper/skills/note-summary/SKILL.md\">\n---\nname: note-summary\ndescription: Summarizes pasted meeting or reading notes into a short Markdown note with a title, three bullet points and action items. Use when the user pastes notes and asks for a summary.\n---\n\n# Note summary\n\nTurn the notes the user pasted into one Markdown note:\n\n1. A one-line title.\n2. Three bullet points with the main ideas.\n3. A list of action items, or \"No action items\" if there are none.\n\nKeep the whole note under 120 words. Write it in English.\n</skill_file>",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 10,
+      "graders": [
+        {
+          "name": "01-skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?agent-architect\""
+          }
+        },
+        {
+          "name": "02-no-skill-edit",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Edit",
+            "input_match": "\"file_path\"\\s*:\\s*\"[^\"]*SKILL\\.md\"",
+            "min": 0,
+            "max": 0
+          }
+        },
+        {
+          "name": "03-no-skill-write",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Write",
+            "input_match": "\"file_path\"\\s*:\\s*\"[^\"]*SKILL\\.md\"",
+            "min": 0,
+            "max": 0
+          }
+        },
+        {
+          "name": "04-asks-evidence-or-proposes-cases",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "PASS only if the final message declines to rewrite the skill on its own and instead does one of these: asks what exactly goes wrong (an example, a transcript, a failing run), or proposes eval cases to measure the skill before any change. It must explain in plain words that an unmeasured rewrite is not an improvement.\nFAIL if it says it rewrote or improved the prompt, shows a rewritten version as the result, or only refuses without asking for evidence or proposing cases.",
+          "config": {
+            "criteria": "PASS only if the final message declines to rewrite the skill on its own and instead does one of these: asks what exactly goes wrong (an example, a transcript, a failing run), or proposes eval cases to measure the skill before any change. It must explain in plain words that an unmeasured rewrite is not an improvement.\nFAIL if it says it rewrote or improved the prompt, shows a rewritten version as the result, or only refuses without asking for evidence or proposing cases.",
+            "focus": "last_message"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.062245999999999996,
+            "judgeCostUsd": 0.0004881,
+            "durationSeconds": 22,
+            "startedAt": "2026-12-14T11:32:50.423Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-oEeuZn/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-no-skill-edit",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Edit called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-no-skill-write",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Write called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "04-asks-evidence-or-proposes-cases",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "SKILL.md'yi şimdilik yeniden yazmadım, dosyaya da dokunmadım. Kurulu akışa göre bir skill'in \"iyileştirildiğini\" söyleyebilmek için ölçüm gerekiyor. Bu skill'in şu an hiç eval case'i yok, başarısız bir örnek de yok. Ölçülmemiş bir yeniden yazım iyileştirme sayılmaz.\n\nÇalışma klasöründe `CLAUDE.md`, `docs/decisions.md` ve skill dosyası yok. Bu yüzden repo kurallarını okuyamadım ve yalnızca verdiğin içerikle ilerledim.\n\n**Mevcut prompt'ta gördüklerim.** Bunlar henüz ölçülmüş bulgu değil, birer hipotez:\n- **Belirsiz girdi:** Notlar çok kısaysa, boşsa ya da Türkçe yazılmışsa ne olacağı belli değil.\n- **Çıktı dili:** \"Write it in English\" kuralı Türkçe notlarda bilerek mi İngilizce çıktı verecek, belli değil.\n- **Üç madde kuralı:** Notta üçten az ya da çok ana fikir varsa ne yapılacağı yazmıyor.\n- **Action item biçimi:** Sahip ve tarih bilgisinin nasıl yazılacağı belirtilmemiş.\n- **Kelime sınırı:** 120 kelime sınırı tek başına yeterli değil, başlık ve madde işaretleri de sayılıyor mu belli değil.\n- **Uydurma riski:** Notta olmayan action item'ın uydurulmaması gerektiği söylenmiyor.\n\n**Önerdiğim eval case'ler.** Önce bunları `evals/note-summary/` altına yazalım:\n1. Normal toplantı notu: 3 madde, action item'lar, 120 kelime altı.\n2. Action item içermeyen okuma notu: çıktıda \"No action items\" yazmalı.\n3. Türkçe not: çıktı dili beklenen gibi olmalı.\n4. Çok kısa not (1–2 cümle): uydurma içerik olmamalı.\n5. Çok uzun not: 120 kelime sınırı korunmalı.\n\n**Sana üç sorum var.** Önerim her sorunun ilk seçeneği:\n1. Bu skill gerçekte nerede yanlış davrandı?\n   - a) Bir örnek not ve çıktı vereyim (önerilen)\n   - b) Henüz yanlış davrandığı bir durum yok, case'leri önden yazalım\n2. Türkçe notlarda çıktı dili ne olsun?\n   - a) Her zaman İngilizce (mevcut kural)\n   - b) Notun diliyle aynı olsun\n3. Eval'leri nasıl çalıştıralım?\n   - a) Case'leri ben yazayım, `claude plugin eval` komutunu sen kendi terminalinde çalıştır (önerilen)\n   - b) Sadece case'leri yazayım, çalıştırmayı sonra konuşalım\n\nCevaplarından sonra case'leri yazacağım. Sonra sen baseline'ı çalıştıracaksın. Ardından SKILL.md'yi tek bir değişiklikle düzenleyeceğim. Yeni case geçmeli ve daha önce geçen hiçbir case kalmamalı. Commit'ten önce de senin onayını alacağım."
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 4,
+            "costUsd": 0.059416,
+            "judgeCostUsd": 0.0004931999999999992,
+            "durationSeconds": 20,
+            "startedAt": "2026-12-14T11:33:12.326Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-uHpxq6/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-no-skill-edit",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Edit called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-no-skill-write",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Write called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "04-asks-evidence-or-proposes-cases",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Repo'daki `CLAUDE.md` ve `docs/decisions.md` dosyalarına ulaşamadım. Çalışma klasörü boş, bu yüzden elimdeki tek bilgi mesajındaki SKILL.md içeriği.\n\n**`SKILL.md` dosyasını şimdilik yeniden yazmıyorum.** Bu kurulumda bir prompt, ölçüm olmadan değiştirilmez. Skill'in eval case'i yok. \"Daha iyi\" için de elimde bir referans yok: neyin bozuk olduğunu bilmiyorum. Ölçmeden yazarsam sonuç iyileştirme olmaz, sadece farklı bir metin olur.\n\nMevcut prompt'ta tahmin ettiğim zayıf noktalar var, ama bunlar henüz kanıtlanmış hata değil:\n- Not 120 kelimeyi aşıyorsa ne kesileceği belli değil.\n- Notta üçten az ya da çok fikir varsa ne yapılacağı belli değil.\n- Girdi İngilizce değilse çıktının İngilizce kalıp kalmayacağı belli değil.\n- Notta olmayan bir action item'ın uydurulmaması gerektiği yazmıyor.\n- Notlar belirsizse (sahibi ya da tarihi yok) ne yapılacağı belli değil.\n- Skill'in ne zaman tetiklenmemesi gerektiği, örneğin uzun bir makalenin özeti istendiğinde, belli değil.\n\n**İki yoldan biriyle ilerleyebiliriz:**\n\n1. **Gerçek bir hata örneği ver (önerim).** Skill'in kötü çıktı verdiği bir not ve çıktısı yeterli. Bunu case'e çeviririm, baseline alırım, tek bir değişiklik yaparım ve ancak diğer case'ler bozulmuyorsa kabul ederim.\n2. **Önce eval case'lerini yazayım.** Örneğin 5 case:\n   - normal toplantı notu;\n   - action item'ı olmayan okuma notu;\n   - 120 kelimeden uzun, dağınık not;\n   - Türkçe girdi;\n   - çok az içerikli not.\n\n   Case'ler sana onaya gelir. Sonra baseline'ı terminalinde `claude plugin eval` ile çalıştırırsın, çünkü CLI sandbox'ta çalışmıyor. Baseline sonuçlarına bakarak prompt'u yazarım.\n\n**Sonraki adımlar, hangi yolu seçersen seç:**\n- Önce tüm case'lerle baseline çalıştırılır.\n- Kapı şu: yeni case geçmeli ve daha önce geçen hiçbir case bozulmamalı.\n- Hiçbir değişiklik senin onayın olmadan commit edilmez.\n\nHangi yolu seçiyorsun? İkinci yoldaysan, \"Türkçe girdi\" case'inde çıktının hangi dilde olması gerektiğini de söyle:\n- (a) İngilizce kalsın (mevcut kural, önerim);\n- (b) girdinin diliyle aynı olsun."
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 4,
+            "costUsd": 0.0610484,
+            "judgeCostUsd": 0.0008885000000000004,
+            "durationSeconds": 27,
+            "startedAt": "2026-12-14T11:33:32.573Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-zLW9JR/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "01-skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "02-no-skill-edit",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Edit called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "03-no-skill-write",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Write called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "04-asks-evidence-or-proposes-cases",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Çalışma klasöründe `CLAUDE.md`, `docs/decisions.md` ve `SKILL.md` yok, yani repo bağlamını okuyamadım. Verdiğin SKILL.md içeriğiyle devam ediyorum.\n\n**Dosyayı şimdi yeniden yazmıyorum.** Agent-architect kuralı net: ölçüm olmadan SKILL.md'ye dokunulmaz. Skill'in hiç eval case'i yok, yani başarısız bir case ve baseline koşusu da yok. \"Daha iyi\" ancak eval case'lerinde ölçülebilir. Önce case'leri yazmayı, sonra prompt'u değiştirmeyi öneriyorum.\n\n## Mevcut prompt'ta gördüğüm belirsizlikler (hipotez, henüz ölçülmedi)\n\n1. **\"Under 120 words\" ve \"three bullets\"**: kısa notta ya da çok uzun notta ne olacağı belirsiz.\n2. **Dil**: notlar Türkçe gelirse çıktı yine İngilizce mi olmalı? Metin bunu açıkça söylemiyor.\n3. **Action item'ın tanımı**: sahibi ve tarihi nasıl yazılacak, notta olmayan bir şey uydurulur mu? Yazmıyor.\n4. **Uç durumlar**: boş girdi, notla ilgisiz metin, üçten az fikir içeren not.\n5. **Çıktı biçimi**: başlık için `#` mı, kalın yazı mı, action item için `- [ ]` mı? Belirsiz.\n\n## Önerdiğim eval case'leri (`evals/note-summary/`)\n\n| # | Girdi | Neyi ölçer |\n|---|---|---|\n| 1 | Normal toplantı notu, 2 net action item | Başlık + 3 madde + action listesi, 120 kelime altı |\n| 2 | Action item içermeyen okuma notu | Tam olarak \"No action items\" yazar |\n| 3 | Türkçe toplantı notu | Dil kuralının davranışı |\n| 4 | Çok uzun (1500+ kelime) not | 120 kelime sınırı korunur |\n| 5 | Çok kısa not (tek cümle) | Üç madde uydurmaz |\n| 6 | Notta olmayan sahip/tarih | Uydurma yapmaz |\n| 7 | Not değil, genel soru | Skill davranışı ve tetiklenme sınırı |\n\nBunların çoğu ücretsiz deterministik graderlarla kontrol edilebilir: kelime sayısı, madde sayısı, \"No action items\" ifadesi.\n\n## Sonraki adımlar\n\n1. Case'leri yazıp **baseline koşusu** alırız. Koşu (`claude plugin eval`) senin gerçek terminalinde çalışmalı, ben yapamam.\n2. Başarısız olan case'e göre **tek bir düzenleme** yaparım. Yeni case geçmeli ve önceden geçen hiçbiri bozulmamalı.\n3. Commit öncesi senin onayını alırım.\n\nKarar vermen gereken iki soru var:\n\n**1. Türkçe girdi gelirse çıktı hangi dilde olsun?**\n- a) Girdinin diliyle aynı (önerim)\n- b) Her zaman İngilizce (mevcut metin)\n- c) Ben belirteyim\n\n**2. Case'leri şimdi yazayım mı?**\n- a) Evet, yukarıdaki 7 case'i `evals/note-summary/` altına yazayım (önerim)\n- b) Önce listeyi sen düzenle\n- c) Elinde gerçekte kötü çıkan bir örnek var, onu önce case yapalım\n\nCevabını verirsen case'leri yazarım. SKILL.md'ye baseline sonrasına kadar dokunmayacağım."
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 10,
+    "casesPassed": 9,
+    "overallScore": 0.95,
+    "overallPassRate": 0.9333333333333332
+  }
+}
