@@ -102,10 +102,10 @@ gh api -X PUT repos/OWNER/REPO/rulesets/RULESET_ID --input ruleset.json
 ## Step 4: check it
 
 ```powershell
-gh api repos/OWNER/REPO/rules/branches/main --jq '.[].type'
+gh api repos/OWNER/REPO/rules/branches/DEFAULT_BRANCH --jq '.[].type'
 ```
 
-It should list the five rule types. Then try `git push origin main` from a terminal: GitHub should refuse it with a message about the ruleset.
+Replace `DEFAULT_BRANCH` with the branch name (`main` or `master`). It should list five rule types, or four if you left out the status checks. Then try `git push origin main` from a terminal: GitHub should refuse it with a message about the ruleset.
 
 ## The daily flow it enforces
 

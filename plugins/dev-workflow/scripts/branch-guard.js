@@ -26,8 +26,28 @@ function git(dir, args) {
   }
 }
 
+// Drop the bodies of bash heredocs (<<EOF ... EOF) and PowerShell here-strings
+// (@' ... '@), so the lines of a commit message are not read as commands.
+function stripHeredocs(command) {
+  const out = [];
+  let end = null; // line that closes the current body
+  for (const line of command.split('\n')) {
+    if (end !== null) {
+      if (end instanceof RegExp ? end.test(line) : line.trim() === end) end = null;
+      continue;
+    }
+    out.push(line);
+    const here = line.match(/<<-?\s*(['"]?)([A-Za-z_][A-Za-z0-9_]*)\1/);
+    if (here) { end = here[2]; continue; }
+    const ps = line.match(/@(['"])\s*$/);
+    if (ps) end = new RegExp(`^${ps[1]}@`);
+  }
+  return out.join('\n');
+}
+
 // Split a shell line into segments on && || ; | and newlines, keeping quotes.
 function splitSegments(command) {
+  command = stripHeredocs(command);
   const segments = [];
   let cur = '';
   let quote = null;
@@ -74,7 +94,8 @@ function resolveDir(base, p) {
 function parseGit(tokens, dir) {
   // Skip env assignments like FOO=bar git push
   let i = 0;
-  while (i < tokens.length && /^[A-Za-z_][A-Za-z0-9_]*=/.test(tokens[i])) i++;
+  // and PowerShell's call operator: & git push, & "C:\...\git.exe" push
+  while (i < tokens.length && (/^[A-Za-z_][A-Za-z0-9_]*=/.test(tokens[i]) || tokens[i] === '&')) i++;
   const exe = (tokens[i] || '').replace(/\\/g, '/').split('/').pop().toLowerCase();
   if (exe !== 'git' && exe !== 'git.exe') return null;
   i++;
@@ -107,7 +128,7 @@ function sameDir(a, b) {
 function exempt(dir) {
   const top = git(dir, ['rev-parse', '--show-toplevel']);
   if (top === null) return true; // not a git repository: nothing to guard
-  if ((git(dir, ['config', '--get', 'claude.allowDefaultBranch']) || '').toLowerCase() === 'true') return true;
+  if ((git(dir, ['config', '--local', '--get', 'claude.allowDefaultBranch']) || '').toLowerCase() === 'true') return true;
   return [process.env.HEALTH_VAULT, process.env.FINANCE_VAULT].some((v) => sameDir(v, top));
 }
 
@@ -132,15 +153,17 @@ function pushTargets(args, current) {
   if (all) return { all: true, refs: [] };
   const refspecs = positional.slice(1); // first positional is the remote
   if (refspecs.length === 0) return { all: false, refs: current ? [current] : [] };
-  const refs = refspecs.map((spec) => {
+  const refs = [];
+  const deletes = [];
+  for (const spec of refspecs) {
     const s = spec.replace(/^\+/, '');
-    if (del) return null; // deleting a branch is not an update to it here
+    if (del) { deletes.push(s); continue; } // --delete <branch>
+    if (s.startsWith(':')) { deletes.push(s.slice(1)); continue; } // `:branch` deletes too
     const dst = s.includes(':') ? s.split(':').pop() : s;
-    if (s.startsWith(':')) return null; // `:branch` deletes
     const name = dst === 'HEAD' ? current : dst;
-    return name ? name.replace(/^refs\/heads\//, '') : null;
-  });
-  return { all: false, refs: refs.filter(Boolean), deletes: del ? refspecs : [] };
+    if (name) refs.push(name.replace(/^refs\/heads\//, ''));
+  }
+  return { all: false, refs, deletes };
 }
 
 function check(command, cwd) {
