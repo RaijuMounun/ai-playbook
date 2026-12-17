@@ -1,6 +1,6 @@
 # Enforcing the branch-and-PR workflow on GitHub
 
-The `dev-workflow` hook stops Claude from committing or pushing to the default branch on this PC. It does not stop anything else: a push from another machine, a cloud session, or a manual `git push` in a terminal. A **ruleset** on the repository is the server-side lock. Apply it per repository, once the repository has CI.
+The `dev-workflow` hook stops Claude from committing or pushing to the default branch on this PC. It does not stop anything else: a push from another machine, a cloud session, or a manual `git push` in a terminal. A **ruleset** on the repository is the server-side lock. It is optional: for a solo project where Claude makes every push, the hook is enough (decision of 2026-12-18). Use this page if a project gets collaborators, or if you start pushing by hand.
 
 Decision: [decisions.md](decisions.md), entry of 2026-12-18.
 
