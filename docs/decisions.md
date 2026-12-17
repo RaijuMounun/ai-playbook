@@ -2,11 +2,11 @@
 
 Decisions about how this AI setup works, newest first. Each entry records what was decided, why, and when to revisit. Detailed evidence lives in `research/radar/`. Add an entry whenever a choice is made, and don't rewrite old entries: supersede them with a new one.
 
-## Where things stand (updated 2026-12-11)
+## Where things stand (updated 2026-12-18)
 
 Read this first in a new conversation. It is the short version of everything below.
 
-- **What exists.** Seven plugins, all enabled locally from this checkout. `question-writer` is for the user's father; the user runs it for him.
+- **What exists.** Eight plugins, all enabled locally from this checkout. `question-writer` is for the user's father; the user runs it for him.
   - `prompt-craft`: the brief template, plus hooks that reject subagent briefs without `<objective>`, `<context>`, `<done_when>`, `<output_format>`.
   - `research`: the `web-researcher` agent and four skills (`ai-engineering-radar`, `purchase-research`, `tech-howto`, `fact-check`). A hook blocks WebSearch in the main thread; another holds reports to the brief's word budget.
   - `agent-architect`: builds new agent/skill bundles and improves existing ones through an eval-gated loop. Design in [design/agent-architect.md](design/agent-architect.md).
@@ -14,9 +14,10 @@ Read this first in a new conversation. It is the short version of everything bel
   - `health` (`health-coach`, v0.3.1): personal health with the private `saglik-vault`; a SessionStart hook lists due `Takip.md` items.
   - `finance` (`finance-coach`, v0.2): US-listed ETFs through Midas, data, metrics and tax scripts, private `finans-vault`.
   - `lifestyle` (`style-coach`, v0.1): style, wardrobe and grooming products; data in the health vault under `07_Stil/`. Healthy-skin routines and products belong here; skin and hair conditions stay with health-coach.
-- **What is measured.** Every plugin has trigger and job-quality eval cases. The weekly run of 2026-12-07 passed 72 of 83 cases. About 5 cases fail every week because the cloud cannot open the web pages they need (environment, not skill), and the $4 cost ceiling per plugin left 11 research cases unrun.
+  - `dev-workflow` (v0.1.0): a hook that blocks commits and pushes on a repository's default branch (entry of 2026-12-18).
+- **What is measured.** Every plugin with a skill has trigger and job-quality eval cases. The weekly run of 2026-12-07 passed 72 of 83 cases. About 5 cases fail every week because the cloud cannot open the web pages they need (environment, not skill), and the $4 cost ceiling per plugin left 11 research cases unrun.
 - **What runs on its own.** The cloud routine `weekly-evals` runs every eval suite on Mondays, 3 hours before the weekly quota reset (entry of 2026-12-11), and writes a report to the `eval-reports` branch. The desktop task `weekly-evals-drift-check` runs daily on Haiku, keeps that timing if the reset moves, relays new reports, and collects new web-researcher reports to `~/.claude/research-log/`.
-- **Projects.** WinRice (`RaijuMounun/WinRice`, Tauri) is in pre-production in its own repo, with its own `docs/decisions.md`. New projects follow the entry "Development workflow" (2026-12-02).
+- **Projects.** WinRice (`RaijuMounun/WinRice`, Tauri) is in pre-production in its own repo, with its own `docs/decisions.md`. New projects follow the entry "Development workflow" (2026-12-02); every change goes through a branch and a PR (entry of 2026-12-18).
 - **How to work.** One hub conversation per phase, with sub-sessions for separate jobs. Start a hub with the prompt in [handoff.md](handoff.md). Every decision and open item goes into this file before a conversation ends, because conversations can be lost.
 
 ## Open items
@@ -49,6 +50,7 @@ Read this first in a new conversation. It is the short version of everything bel
 
 ### Done
 
+- 2026-12-18: branch-and-PR workflow is the default; `dev-workflow` plugin blocks the default branch; ruleset commands in `docs/github-branch-protection.md`.
 - 2026-12-11: eval maintenance: `focus: trace` graders replaced, health-coach v0.3.2 (fixed follow-up line), `network` tag; health 21/21.
 - 2026-12-11: weekly eval run moved to 3 hours before the reset, most-used plugins first; this summary and the open items rewritten.
 - 2026-12-09: `lifestyle` plugin (`style-coach`) built, 12/12; health-coach v0.3.1 hands healthy-skin and hair product questions to it.
@@ -65,6 +67,30 @@ Read this first in a new conversation. It is the short version of everything bel
 - 2026-10-29: first improve-loop fix: the `fact-check` trigger went from 15/17 to 17/17.
 - 2026-10-29: weekly eval routine and drift-check task set up.
 - 2026-10-29: phone access decided (Remote Control when the PC is on, cloud otherwise).
+
+---
+
+## 2026-12-18: Every change goes through a branch and a PR; a hook blocks the default branch
+
+**Decision (user, 2026-12-18).** The default change workflow for every project:
+1. Each change gets its own branch (one milestone step or one fix per branch). Nothing is committed or pushed straight to `main`/`master`.
+2. Open a PR. Claude runs the built-in `/code-review` on the PR diff itself, right after opening it, without being asked (`medium`; `high` for risky changes; `max`/`ultra` only when the user asks). It merges only when CI is green and the findings are handled. Keep diffs small so the review stays cheap and sharp.
+3. Review findings are fixed red test first: a failing test that shows the bug, then the fix, then green.
+4. Architecture reviews are separate, at milestone boundaries, against the project's ADRs and specs.
+
+**Merge method: squash.** One branch is one step, so one commit per step on the default branch: a linear history where each commit is a reviewed, CI-green unit that can be reverted or bisected on its own, and messy work-in-progress commits on the branch don't matter. The PR keeps the individual commits if they are ever needed. Merge commits would keep the WIP noise; rebase-merge keeps it too and loses the PR boundary.
+
+**Why.** In WinRice a CI failure reached `master` because work was pushed directly (a git-ignored `.env` fixture existed only locally, so CI failed where the local run passed), and parts of the code went unreviewed after a milestone. A PR makes CI and review a gate before the default branch instead of a report after it.
+
+**How it is carried.**
+- The rule is in the user's global `~/.claude/CLAUDE.md` (Working style).
+- New plugin `dev-workflow` (v0.1.0): a PreToolUse hook on Bash and PowerShell (`scripts/branch-guard.js`) denies `git commit` while the default branch is checked out and `git push` that would update it (no-argument push from the default branch, `origin main`, `HEAD:main`, `feature:main`, `--all`/`--mirror`, deleting it with `--delete` or `:main`). It follows `cd`/`Set-Location`, `git -C` and PowerShell's `& git`, and skips heredoc and here-string bodies (commit messages). Allowed: the first commit of a new repository, repositories with `git config claude.allowDefaultBranch true` (local config only), and the two private vaults (`HEALTH_VAULT`, `FINANCE_VAULT`), whose skills commit and push to main by design. Anything it cannot parse passes. 33 cases in `scripts/branch-guard.test.js` (`node --test plugins/dev-workflow/scripts/branch-guard.test.js`) on throwaway repositories, about 0.4 s per call. Its own `/code-review` (medium) found four hook bugs (`:main` deletes, `& git`, heredoc lines read as commands, the opt-out read from global config); each got a failing test first, then the fix.
+- Server-side enforcement is optional and not applied (user, 2026-12-18: they work alone, and the goal is that every change gets a PR and a review, not protection from other people). Claude makes every commit and push, so the hook is enough. If wanted later: a GitHub ruleset on `~DEFAULT_BRANCH` (PR required with 0 approvals, squash only, required CI checks, no force push, no deletion, linear history). Commands in [github-branch-protection.md](github-branch-protection.md). On GitHub Free it is enforced on public repositories only; private repositories need Pro, which is free with the Student Developer Pack.
+- This repo follows the rule from this change on: work goes on a branch and a PR. It has no CI yet, so its ruleset would leave out the required checks.
+
+**Not done here.** WinRice's own setup (its CLAUDE.md, memory and ruleset) is handled in the WinRice session. No ruleset was applied to any repository.
+
+**Revisit** if the hook blocks legitimate work more than once (then widen the exemptions), or when a project gets collaborators (then require one approving review).
 
 ---
 
