@@ -12,6 +12,7 @@
 // block work it does not understand.
 
 const { execFileSync } = require('child_process');
+const fs = require('fs');
 const path = require('path');
 
 function git(dir, args) {
@@ -121,7 +122,12 @@ function defaultBranch(dir) {
 
 function sameDir(a, b) {
   if (!a || !b) return false;
-  const norm = (p) => path.resolve(p).replace(/\\/g, '/').replace(/\/+$/, '').toLowerCase();
+  // realpath expands 8.3 short names, symlinks and junctions, so an alias of the
+  // folder matches the long path git reports.
+  const real = (p) => {
+    try { return fs.realpathSync.native(p); } catch { return path.resolve(p); }
+  };
+  const norm = (p) => real(p).replace(/\\/g, '/').replace(/\/+$/, '').toLowerCase();
   return norm(a) === norm(b);
 }
 
@@ -200,7 +206,7 @@ function check(command, cwd) {
     if (t.refs.includes(def)) {
       return `git push to the default branch "${def}" is blocked. ` +
         `Push a feature branch instead (git push -u origin <branch>) and open a pull request ` +
-        `(gh pr create); it merges after CI is green and /code-review has run on the diff.`;
+        `(gh pr create); it merges after CI is green and a fresh reviewer (dev-workflow:pr-reviewer) has reviewed the diff.`;
     }
     if ((t.deletes || []).some((d) => d.replace(/^refs\/heads\//, '') === def)) {
       return `Deleting the default branch "${def}" is blocked.`;

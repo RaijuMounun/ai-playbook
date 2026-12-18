@@ -10,7 +10,7 @@ On the default branch (whatever it is called, `main` or `master`):
 
 | Rule | Effect |
 | :- | :- |
-| `pull_request` | Changes land only through a pull request. 0 required approvals, because a solo developer cannot approve their own PR; the review is `/code-review`, not a GitHub approval. Only squash merges are allowed. |
+| `pull_request` | Changes land only through a pull request. 0 required approvals, because a solo developer cannot approve their own PR; the review is the fresh-context `dev-workflow:pr-reviewer` agent ([test-quality.md](test-quality.md)), not a GitHub approval. Only squash merges are allowed. |
 | `required_status_checks` | The PR can merge only when the named CI checks pass. |
 | `non_fast_forward` | No force pushes (history on the default branch cannot be rewritten). |
 | `deletion` | The default branch cannot be deleted. |
@@ -111,7 +111,7 @@ Replace `DEFAULT_BRANCH` with the branch name (`main` or `master`). It should li
 
 1. `git switch -c fix/short-name` (one milestone step or one fix per branch).
 2. Commit, `git push -u origin fix/short-name`, `gh pr create --fill`.
-3. CI runs; `/code-review medium <PR number>` on the diff (`high` for risky changes).
+3. CI runs (tests and the mutation job); `dev-workflow:pr-reviewer` reviews the diff in a fresh context ([test-quality.md](test-quality.md)).
 4. Each finding: a failing test that shows the bug, then the fix, then green.
 5. `gh pr merge --squash --delete-branch`, then `git switch main && git pull`.
 
