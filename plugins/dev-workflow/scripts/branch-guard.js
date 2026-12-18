@@ -200,7 +200,7 @@ function check(command, cwd) {
     if (t.refs.includes(def)) {
       return `git push to the default branch "${def}" is blocked. ` +
         `Push a feature branch instead (git push -u origin <branch>) and open a pull request ` +
-        `(gh pr create); it merges after CI is green and /code-review has run on the diff.`;
+        `(gh pr create); it merges after CI is green and a fresh reviewer (dev-workflow:pr-reviewer) has reviewed the diff.`;
     }
     if ((t.deletes || []).some((d) => d.replace(/^refs\/heads\//, '') === def)) {
       return `Deleting the default branch "${def}" is blocked.`;

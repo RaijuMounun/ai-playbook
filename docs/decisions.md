@@ -14,10 +14,10 @@ Read this first in a new conversation. It is the short version of everything bel
   - `health` (`health-coach`, v0.3.1): personal health with the private `saglik-vault`; a SessionStart hook lists due `Takip.md` items.
   - `finance` (`finance-coach`, v0.2): US-listed ETFs through Midas, data, metrics and tax scripts, private `finans-vault`.
   - `lifestyle` (`style-coach`, v0.1): style, wardrobe and grooming products; data in the health vault under `07_Stil/`. Healthy-skin routines and products belong here; skin and hair conditions stay with health-coach.
-  - `dev-workflow` (v0.1.0): a hook that blocks commits and pushes on a repository's default branch (entry of 2026-12-18).
+  - `dev-workflow` (v0.2.0): a hook that blocks commits and pushes on a repository's default branch, and the `pr-reviewer` agent for fresh-context PR reviews (entries of 2026-12-18).
 - **What is measured.** Every plugin with a skill has trigger and job-quality eval cases. The weekly run of 2026-12-07 passed 72 of 83 cases. About 5 cases fail every week because the cloud cannot open the web pages they need (environment, not skill), and the $4 cost ceiling per plugin left 11 research cases unrun.
 - **What runs on its own.** The cloud routine `weekly-evals` runs every eval suite on Mondays, 3 hours before the weekly quota reset (entry of 2026-12-11), and writes a report to the `eval-reports` branch. The desktop task `weekly-evals-drift-check` runs daily on Haiku, keeps that timing if the reset moves, relays new reports, and collects new web-researcher reports to `~/.claude/research-log/`.
-- **Projects.** WinRice (`RaijuMounun/WinRice`, Tauri) is in pre-production in its own repo, with its own `docs/decisions.md`. New projects follow the entry "Development workflow" (2026-12-02); every change goes through a branch and a PR (entry of 2026-12-18).
+- **Projects.** WinRice (`RaijuMounun/WinRice`, Tauri) is in pre-production in its own repo, with its own `docs/decisions.md`. New projects follow the entry "Development workflow" (2026-12-02); every change goes through a branch and a PR, with mutation testing on the changed lines and a fresh-context review (entries of 2026-12-18, [test-quality.md](test-quality.md)).
 - **How to work.** One hub conversation per phase, with sub-sessions for separate jobs. Start a hub with the prompt in [handoff.md](handoff.md). Every decision and open item goes into this file before a conversation ends, because conversations can be lost.
 
 ## Open items
@@ -28,7 +28,7 @@ Read this first in a new conversation. It is the short version of everything bel
 2. **Weekly budget.** Decided 2026-12-11 (user: a ceiling per plugin so one suite cannot use up the quota, raised when a suite needs more): health 5, finance 5, question-writer 5, lifestyle 3, agent-architect 3, research 7, others 4 USD, about 20% above each suite's measured full cost. The report names any plugin that stops at its ceiling and suggests a new one. Proposed and waiting for the user: run an unchanged plugin (no commit under `plugins/<name>/` since the last report) with `--runs 1` instead of 3.
 3. **Job-quality evals for the research skills.** 6/8 since 2026-11-03; `tr-howto-rollback-per-step` and `tr-brain-myth-verdict` remain (the latter is mostly the network problem above).
 4. **question-writer runs on the user's own setup.** The father does not use Claude himself (so he pays for no plan): he sends the job to the user, who runs it here. The plugin is not installed on his PC, and his material stays on the user's PC. His item-by-item grades of real sets still become synthetic cases.
-5. **Code and test quality tooling** (added 2026-10-30). Run the built-in `/code-review` skill on new code, and measure test quality with mutation testing (it changes the code on purpose and checks that some test fails). On native Windows use `cosmic-ray`: `mutmut` 3 doesn't support Windows. Lessons from the first run (2026-11-01): run `cosmic-ray baseline` first, and check that no result is `INCOMPETENT` (the first run reported "0 surviving mutants" while all 936 were INCOMPETENT, because the tests never started). On Windows the test command must be the venv's `pytest`, not `python -m pytest`. Set `PYTHONIOENCODING=utf-8` before the run. Expect about an hour for roughly 900 mutants. Superpowers is not installed (entry of 2026-12-02).
+5. **Test quality in the projects** (rule decided 2026-12-18, see that entry and [test-quality.md](test-quality.md); the cosmic-ray lessons of 2026-11-01 moved there). Left: each project adopts it in its own PR (WinRice is doing so in its own session); the first Flutter project pilots `mutation_test` with `flutter test`; this repo's hook scripts get a JavaScript mutation job (StrykerJS is the candidate) when they grow. Superpowers is not installed (entry of 2026-12-02).
 
 ### Waiting on a date or an event
 
@@ -50,6 +50,7 @@ Read this first in a new conversation. It is the short version of everything bel
 
 ### Done
 
+- 2026-12-18: test-quality rule (mutation testing on PR diffs, fresh-context `pr-reviewer`), [test-quality.md](test-quality.md); first CI for this repo.
 - 2026-12-18: branch-and-PR workflow is the default; `dev-workflow` plugin blocks the default branch; ruleset commands in `docs/github-branch-protection.md`.
 - 2026-12-11: eval maintenance: `focus: trace` graders replaced, health-coach v0.3.2 (fixed follow-up line), `network` tag; health 21/21.
 - 2026-12-11: weekly eval run moved to 3 hours before the reset, most-used plugins first; this summary and the open items rewritten.
@@ -67,6 +68,32 @@ Read this first in a new conversation. It is the short version of everything bel
 - 2026-10-29: first improve-loop fix: the `fact-check` trigger went from 15/17 to 17/17.
 - 2026-10-29: weekly eval routine and drift-check task set up.
 - 2026-10-29: phone access decided (Remote Control when the PC is on, cloud otherwise).
+
+---
+
+## 2026-12-18: Test quality is measured by mutation testing; PR reviews come from a fresh-context reviewer
+
+**Decision (user: "test kalitesi ölçümünü de döngümüze ekleyip sistematik hale getirelim, sadece WinRice'ta değil her projede").** This generalizes WinRice's "Quality plan" (its `docs/decisions.md`, 2026-12-18) to every project. Details, CI snippets and the adoption checklist: [test-quality.md](test-quality.md).
+1. **Mutation testing on every PR, changed lines only, in CI.** No surviving mutant in core code: each gets a test that kills it, or the tool's skip marker in the code with a one-line reason. Non-core paths are excluded once in the tool's config. A full run at each milestone boundary, its score and survivors recorded in the milestone review; the score must not drop without a written reason. No fixed percentage: on a small diff a percentage is noise, and a target number invites tests written for the number.
+2. **Coverage is a secondary signal, never a gate or target.**
+3. **Every PR is reviewed by a fresh-context reviewer**, the new `dev-workflow:pr-reviewer` agent (v0.2.0 of the plugin), with the diff, the spec, the status file and the surviving mutants as its only context. The author session answers each finding (red test first, or a reason in the PR). Milestone reviews add a second reviewer on a different strong model. `/code-review ultra` is not used.
+
+**Per-language tools (checked 2026-12-18).** Rust: `cargo-mutants` v27.1.0 with `--in-diff`. Python: `cosmic-ray` 8.9.0 with its `cr-filter-git` filter (checked in its source: it skips mutants outside `git diff <branch>`, branch set under `[cosmic-ray.filters.git-filter]`), and `cr-rate --fail-over 0` as the gate; it works on Windows and Linux, while `mutmut` 3.10 has no diff filter and runs without `fork` on Windows. Dart/Flutter: `mutation_test` 1.8.1 as a pilot (no diff mode; `flutter test` with it is not verified). C++/UE5: no practical tool (Mull needs Clang on Linux/macOS, dextool's last release is 2025-09, nothing works with UBT, MSVC and Automation tests), so the fallback is the reviewer's mutation questions as the gate plus keeping testable logic in plain C++ modules.
+
+**Pushback on the WinRice wording.** WinRice said a survivor needs a test "or a written reason in the PR". Here the reason goes in the code, next to a skip marker: a PR comment is gone by the next full run, which then reports the same mutant again, while a marker in the code is seen in review and silences the full run too. The CI job can then simply fail on any survivor. A note for the WinRice session is in the shared notes folder.
+
+**Settled: author context or fresh context for the review?** Fresh context for finding bugs, with the spec but not the author's reasoning; the author answers findings. Evidence:
+- Anthropic's Claude Code best practices recommend review "by someone who didn't write the code", a read-only reviewer subagent, and say a fresh reviewer helps "because it hasn't seen your reasoning" (code.claude.com/docs/en/best-practices). They also warn a reviewer asked to find problems always finds something, so the agent skips style and must verify each finding.
+- LLMs do not reliably correct their own reasoning without outside feedback (Huang et al., ICLR 2024, arXiv 2310.01798), and models prefer their own outputs (Panickssery et al. 2024, arXiv 2404.13076; part of that preference is earned, arXiv 2504.03846).
+- The one controlled test is modest: in Cross-Context Review (Song, arXiv 2603.12123v2, single-author preprint, 150 injected errors) a fresh session had F1 28.6% against 27.1% for one same-session review (not significant, p=0.26) and 21.7% for repeated same-session review (significant). So the gain over one in-context pass is small; repeated self-review is what clearly gets worse. Giving the spec did not hurt strong models.
+- A second, different model finds different errors: fresh same-model plus cross-model review caught 56.7% of planted errors against 42.7% for two same-model reviews (arXiv 2610.01471, abstract only; a lightweight second model did not help). Hence the second reviewer at milestones only, where the extra quota is worth it.
+- The premise was partly wrong: the docs say `/code-review` itself runs "as a background subagent with its own context window" in a terminal session (code.claude.com/docs/en/code-review-local). The qualifier "in a terminal session" is why the rule names `pr-reviewer` instead: it is fresh in every client, takes the spec and the mutation survivors, and its prompt is ours to improve. In a terminal, `/code-review` is an acceptable substitute.
+
+**How it is carried.** Global `~/.claude/CLAUDE.md` (Working style) has the two rules in three lines and points to [test-quality.md](test-quality.md). The `dev-workflow` push message names the reviewer. This repo got its first CI (`.github/workflows/test.yml`: `node --test` on every plugin script, Ubuntu and Windows; free because the repo is public). Its own hook scripts have no mutation job yet (open item).
+
+**Adopting it in a project** (checklist in the doc): CI tests first; the language's mutation job on `pull_request`; non-core paths excluded; one full local run with the baseline score recorded (old survivors go on the project's to-do list, the gate covers changed lines only); one line in the project's `CLAUDE.md`. UE5: no job, the mutation-questions gate goes in its `CLAUDE.md`.
+
+**Revisit** after the first five PRs in a project with the gate: if survivors are mostly equivalent mutants, tune the exclude config; if CI time per PR goes over about 10 minutes, shard or move part of it to milestones. Revisit the Flutter and UE5 lines when a tool works with them.
 
 ---
 

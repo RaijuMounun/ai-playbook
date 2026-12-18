@@ -46,7 +46,7 @@
     {
       "name": "dev-workflow",
       "source": "./plugins/dev-workflow",
-      "description": "Branch-and-PR change workflow: a hook blocks git commit and git push on the default branch, so every change goes through a feature branch, a pull request, green CI and a code review. Includes the GitHub ruleset to enforce it server-side."
+      "description": "Branch-and-PR change workflow: a hook blocks git commit and git push on the default branch, so every change goes through a feature branch, a pull request, green CI and a review by a fresh-context reviewer agent (pr-reviewer). Includes the GitHub ruleset to enforce it server-side."
     }
   ]
 }
