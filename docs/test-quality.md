@@ -105,18 +105,27 @@ PR job:
       - run: cosmic-ray exec cosmic-ray.toml session.sqlite
       - run: cr-report session.sqlite --surviving-only
       - run: cr-rate session.sqlite --fail-over 0
+      # cr-rate counts INCOMPETENT (tests did not run) as killed, so check it apart.
+      - name: Fail on incompetent mutants
+        run: |
+          if cosmic-ray dump session.sqlite | grep -q '"test_outcome": "incompetent"'; then
+            echo "Some mutants were never tested (INCOMPETENT): check test-command."; exit 1
+          fi
 ```
 
 Skip one line with a reason: `x = a or b  # pragma: no mutate (equivalent: b is never falsy here)`.
 
-Lessons from the first run (2026-11-01): run `baseline` first; read the report for `INCOMPETENT` results (the tests did not start: a "0 survivors" run where everything is INCOMPETENT measured nothing). On Windows set `test-command` to the venv's `pytest`, not `python -m pytest`, and set `PYTHONIOENCODING=utf-8`. Milestone: the same commands without `cr-filter-git`; expect about an hour per 900 mutants.
+Lessons from the first run (2026-11-01): run `baseline` first; never trust a run with `INCOMPETENT` results (the tests did not start: a "0 survivors" run where everything is INCOMPETENT measured nothing, and `cr-rate` counts them as killed, hence the last step). `cr-filter-git` diffs against the tip of the configured branch, not the merge base: right in CI's PR checkout, but locally fetch and rebase first, or it also picks up lines that changed on main. On Windows set `test-command` to the venv's `pytest`, not `python -m pytest`, and set `PYTHONIOENCODING=utf-8`. Milestone: the same commands without `cr-filter-git`; expect about an hour per 900 mutants.
 
 ### Dart / Flutter: mutation_test (pilot)
 
 `dart pub add --dev mutation_test`, then `dart run mutation_test <files>`. Its default test command is `dart test`; for a Flutter package, set the command to `flutter test` in its XML rules file. That combination and its CI time are not verified yet: the first Flutter project runs it once locally before adding the CI job. It has no diff mode, so the PR job passes the changed files:
 
-```bash
-git diff --name-only --diff-filter=AM origin/${BASE_REF}... -- 'lib/**.dart' | xargs -r dart run mutation_test
+```yaml
+      - name: Mutation test changed files
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: git diff --name-only --diff-filter=AM "origin/$BASE_REF"... -- 'lib/**.dart' | xargs -r dart run mutation_test
 ```
 
 If the pilot fails, Flutter projects use the C++ fallback below until a tool works.

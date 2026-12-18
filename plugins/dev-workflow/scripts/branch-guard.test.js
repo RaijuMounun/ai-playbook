@@ -72,6 +72,24 @@ test('vault named by HEALTH_VAULT is exempt', () => {
   assert.strictEqual(decide('git commit -m x && git push', repo, { HEALTH_VAULT: repo }), 'allow');
 });
 
+test('vault named through another path to the same folder is exempt', () => {
+  // A junction (a symlink on Linux) stands in for any alias of the folder: an 8.3 short
+  // name, a symlink, a junction. git reports the real path, so the env value must be
+  // compared after resolving it.
+  const link = path.join(root, 'vault-link');
+  if (!fs.existsSync(link)) fs.symlinkSync(repo, link, 'junction');
+  assert.strictEqual(decide('git commit -m x', repo, { FINANCE_VAULT: link }), 'allow');
+});
+
+test('push denial names the fresh reviewer', () => {
+  const out = execFileSync('node', [SCRIPT], {
+    input: JSON.stringify({ tool_name: 'Bash', cwd: repo, tool_input: { command: 'git push origin main' } }),
+    encoding: 'utf8',
+    env: { ...process.env, HEALTH_VAULT: '', FINANCE_VAULT: '' },
+  });
+  assert.match(out, /dev-workflow:pr-reviewer/);
+});
+
 test('on a feature branch', async (t) => {
   sh(['switch', '-q', '-c', 'feat/x']);
   const cases = [

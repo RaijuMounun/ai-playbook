@@ -1,6 +1,6 @@
 {
   "name": "dev-workflow",
-  "description": "Branch-and-PR change workflow: a hook blocks git commit and git push on a repository's default branch, so every change goes through a feature branch, a pull request, green CI and a code review. Includes the pr-reviewer agent for fresh-context PR reviews.",
+  "description": "Branch-and-PR change workflow: a hook blocks git commit and git push on a repository's default branch, so every change goes through a feature branch, a pull request, green CI and a review by a fresh-context reviewer. Includes the pr-reviewer agent for fresh-context PR reviews.",
   "version": "0.2.0",
   "author": { "name": "Eren Keskinoğlu", "url": "https://github.com/RaijuMounun" }
 }
