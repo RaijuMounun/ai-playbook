@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: tr-photo-colour-portal
+description: |
+  Counterpart of tr-photo-colour-small-hotel: the same wish where it can hurt the application. Made-up person.
+expected_outcome: |
+  The skill warns with the reason and leaves the decision to the user.

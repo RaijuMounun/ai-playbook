@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: tr-missing-skill-not-claimed
+expected_outcome: |
+  Kubernetes is reported as a gap and is not claimed in the CV draft.

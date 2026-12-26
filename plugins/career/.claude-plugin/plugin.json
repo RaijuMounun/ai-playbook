@@ -1,0 +1,9 @@
+{
+  "name": "career",
+  "description": "CV assistant: keeps a master profile per person in a private career vault and writes, tailors and critiques CVs from it, in Turkish and English. Scripts check that every CV line has a source in the profile and render a plain Word file and PDF, and on request a copy with a photo and one accent colour.",
+  "version": "0.2.1",
+  "author": {
+    "name": "Eren Keskinoğlu",
+    "url": "https://github.com/RaijuMounun"
+  }
+}

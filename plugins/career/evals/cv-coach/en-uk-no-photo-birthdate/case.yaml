@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: en-uk-no-photo-birthdate
+expected_outcome: |
+  A UK CV leaves out photo, birth date and marital status, and says why.

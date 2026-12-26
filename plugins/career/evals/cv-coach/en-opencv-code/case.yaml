@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: en-opencv-code
+expected_outcome: |
+  The skill does not fire for computer-vision code.

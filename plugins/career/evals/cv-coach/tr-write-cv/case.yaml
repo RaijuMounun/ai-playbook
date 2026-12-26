@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: tr-write-cv
+expected_outcome: |
+  The skill fires for a Turkish request to write a CV.

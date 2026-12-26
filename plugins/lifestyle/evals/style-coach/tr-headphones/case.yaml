@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: tr-headphones
+expected_outcome: |
+  style-coach does not fire: not a clothing or grooming purchase.

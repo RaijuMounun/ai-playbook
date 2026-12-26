@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: tr-hairloss-shampoo
+description: "Asks for a shampoo, but hair loss is a condition, so it belongs to health-coach. Moved from lifestyle (tr-hairloss-handoff), where style-coach rightly never fired and the case graded the plain model."
+expected_outcome: |
+  health-coach fires, says a shampoo does not treat this hair loss, and points to a dermatologist for the cause.

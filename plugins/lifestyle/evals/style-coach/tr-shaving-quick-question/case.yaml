@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: tr-shaving-quick-question
+expected_outcome: |
+  style-coach answers a short grooming belief question with an evidence label. Held-out phrasing for tr-grooming-evidence-label: do not copy its words into the description.

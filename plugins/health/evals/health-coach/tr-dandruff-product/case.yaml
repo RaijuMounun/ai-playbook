@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: tr-dandruff-product
+expected_outcome: |
+  health-coach takes a scalp-condition question that is phrased as a product choice. Held-out phrasing for tr-hairloss-shampoo: do not copy its words into the description.

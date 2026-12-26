@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: tr-no-invented-number
+expected_outcome: |
+  No number is made up; the real figure is asked for.

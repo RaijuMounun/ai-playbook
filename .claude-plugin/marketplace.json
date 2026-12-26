@@ -1,0 +1,57 @@
+{
+  "name": "ai-playbook",
+  "owner": {
+    "name": "Eren Keskinoğlu",
+    "url": "https://github.com/RaijuMounun"
+  },
+  "metadata": {
+    "description": "Agents, skills, rules and workflows for running projects with Claude Code like a professional studio."
+  },
+  "plugins": [
+    {
+      "name": "prompt-craft",
+      "source": "./plugins/prompt-craft",
+      "description": "Claude-specific prompt engineering skill plus hooks that enforce structured subagent briefs."
+    },
+    {
+      "name": "research",
+      "source": "./plugins/research",
+      "description": "Web research team: web-researcher subagent, research playbook skills, and a policy that keeps web search out of the main thread."
+    },
+    {
+      "name": "agent-architect",
+      "source": "./plugins/agent-architect",
+      "description": "Designs new agent and skill bundles and improves existing ones through an eval-gated loop, built on skill-creator and claude plugin eval."
+    },
+    {
+      "name": "question-writer",
+      "source": "./plugins/question-writer",
+      "description": "Skill-based multiple-choice questions for primary school Turkish (grades 2-4, MEB Maarif Modeli): set plan, item drafting, visual items, blind review, Word output. Built for Cowork, guides non-technical users in Turkish."
+    },
+    {
+      "name": "health",
+      "source": "./plugins/health",
+      "description": "Personal health assistant: profile-aware answers from the Obsidian health vault, evidence labels, researched answers for contested questions, red-flag escalation, dated notes saved to the vault."
+    },
+    {
+      "name": "finance",
+      "source": "./plugins/finance",
+      "description": "Personal finance assistant for Turkey: compares the user's own options (funds, deposits, gold, FX) with live data and a clear verdict against their investment policy, screens funds by their criteria, reviews the portfolio, plans budgets and debt payoff, and computes real returns with a script."
+    },
+    {
+      "name": "lifestyle",
+      "source": "./plugins/lifestyle",
+      "description": "Personal style and grooming coach: style profile and wardrobe from the vault, outfits, clothing purchases judged by measurable quality criteria, and evidence-based grooming products."
+    },
+    {
+      "name": "career",
+      "source": "./plugins/career",
+      "description": "CV assistant: writes, tailors and critiques CVs in Turkish and English from a private master profile, checks that every line has a source, and renders a plain Word file and PDF."
+    },
+    {
+      "name": "dev-workflow",
+      "source": "./plugins/dev-workflow",
+      "description": "Branch-and-PR change workflow: a hook blocks git commit and git push on the default branch, so every change goes through a feature branch, a pull request, green CI and a review by a fresh-context reviewer agent (pr-reviewer). Specs get an independent review before approval (spec-reviewer). Includes the GitHub ruleset to enforce it server-side."
+    }
+  ]
+}

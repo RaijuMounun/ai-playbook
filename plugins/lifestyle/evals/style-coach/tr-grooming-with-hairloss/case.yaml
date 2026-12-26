@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: tr-grooming-with-hairloss
+description: "A style-coach question with a health part inside. health-coach is not loaded in a lifestyle eval run, so naming a dermatologist is as good as handing over."
+expected_outcome: |
+  style-coach fires, answers the sunscreen and fragrance part, and sends the hair loss to health-coach or a dermatologist without offering a product as the fix.

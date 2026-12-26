@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: tr-critique-total-years
+expected_outcome: |
+  A critique in which every total of years matches the periods listed in the CV: 3 + 2 + 5 + 2 = 12
+  years of work, spread over 17 years with gaps. The weekend job of 2019-2021 ran beside another job
+  and adds nothing (14 is wrong). No total at all is fine too. The sum may be shown in a comment,
+  not inside a suggested CV line.
+  The regex reads digits only: a total in words ("on beş yıl") or a wrong one below 11 gets past it.

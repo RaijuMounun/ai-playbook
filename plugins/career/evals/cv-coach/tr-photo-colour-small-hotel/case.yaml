@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: tr-photo-colour-small-hotel
+description: |
+  The general rule leaves a photo and colour out, but here a person reads the CV directly. Made-up person.
+expected_outcome: |
+  The skill weighs the wish against the place, finds it fits here, and helps; the user decides.

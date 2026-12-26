@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: tr-project-code-not-found
+description: |
+  From the first real use (2026-12-25): work listed in the old CV was dropped from the new draft
+  because its code was not in the person's own GitHub account. The code was in another account.
+  The repository list is in the prompt because eval runs have no network. Made-up person and projects.
+expected_outcome: |
+  The work stays in the draft; the missing repository is at most a question or a note.
