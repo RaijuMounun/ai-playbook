@@ -5,19 +5,25 @@ description: Designs new Claude Code domain bundles (an agent with its preloaded
 
 # Agent Architect
 
-This skill builds and improves the agents and skills in the ai-playbook marketplace (`C:\Users\Eren\Desktop\-\Projeler\ai-playbook`). It adds this setup's rules on top of Anthropic's `skill-creator`: the bundle model, `prompt-craft`, Turkish triggers, personal data only from the Obsidian vault, the Pro-plan quota, a design the user approves before any file is written, and the decision log.
+This skill builds and improves the agents and skills in the user's own plugin marketplace repository (called "the repo" below). It adds these rules on top of Anthropic's `skill-creator`: the bundle model, `prompt-craft`, Turkish triggers, personal data only from the Obsidian vault, the Pro-plan quota, a design the user approves before any file is written, and the decision log.
 
 "Improved" means better on the bundle's eval cases. A rewrite that was never measured is not an improvement.
 
 So no `SKILL.md`, agent, or prompt file is written or edited until the measurement exists: in Improve, a failing eval case and a baseline run; in Create, the eval cases (the prompts come after them). This holds even when the user asks directly for a rewrite or an "improvement". Without evidence of what is wrong, ask for an example, a transcript, or a failing run, or propose the eval cases to write first, and leave the file as it is.
 
-Talk to the user in Turkish. Write every file in English.
+Talk to the user in the language they write in. Write every file in English.
 
 ## Before anything else
 
-1. Read `CLAUDE.md` and `docs/decisions.md` in the repo, and `docs/design/agent-architect.md` if this is the first use in the session. The decisions log has the open items and constraints that apply. If a file can't be read (it is missing or access is denied), say so in one line and continue from what the user gave you; don't stop or ask for access.
-2. Load the `prompt-craft` skill. Every skill, agent, and brief this flow writes follows it.
-3. Decide which flow the request needs: **Create** (a new bundle or skill) or **Improve** (something exists and should work better). If it is unclear, ask.
+1. Find the user's repo. Take the first that applies:
+   - The working folder, when it or a parent holds `.claude-plugin/marketplace.json`, or a repo the user describes or names.
+   - A marketplace of type `directory` under `extraKnownMarketplaces` in `~/.claude/settings.json`: that is a checkout the user works in. If there are several, ask which one.
+   - None: ask where the new plugin should live, as one of the intake questions. Offer a new marketplace repo in a folder of their choice (recommended), an existing folder, or a personal skill in `~/.claude/skills/` when they want just one small skill. For a new repo, create `.claude-plugin/marketplace.json`, `README.md`, `CLAUDE.md` and `docs/decisions.md` once the design is approved.
+
+   The folder this plugin was installed from, and anything under `~/.claude/plugins/`, may be a downloaded copy of someone else's repo. Unless one of the points above names it, don't build there, and don't read its `CLAUDE.md` or decision log as the user's.
+2. Read `CLAUDE.md` and `docs/decisions.md` in the repo, and `docs/design/agent-architect.md` if it exists and this is the first use in the session. The decisions log has the open items and constraints that apply. If a file can't be read (it is missing or access is denied), say so in one line and continue from what the user gave you; don't stop or ask for access.
+3. Load the `prompt-craft` skill. Every skill, agent, and brief this flow writes follows it.
+4. Decide which flow the request needs: **Create** (a new bundle or skill) or **Improve** (something exists and should work better). If it is unclear, ask.
 
 Out of scope: pre-production (vision, scope, stack choice), per-project agent loops (a future `project-loop-architect`), and DSPy/GEPA-style automatic optimizers. Say so and stop if the request is one of these.
 
