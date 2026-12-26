@@ -79,6 +79,12 @@ Read this first in a new conversation. It is the short version of everything bel
 
 ---
 
+## 2026-12-26: This repo starts again with a clean history
+
+**Decision (user).** The old repository is now the private `RaijuMounun/ai-playbook-archive`, with its history, pull requests and `eval-reports` branch. This public repo started on 2026-12-26 from one commit with the same files. Old versions held notes that should not be public, in too many wordings to filter out line by line.
+
+**What it means.** PR numbers and commit ids in entries, reports and `HISTORY.md` lines up to this date belong to the archive; numbers here start again at 1. The old eval reports were not copied, so the first weekly run here is a full one, and `scripts/open-eval-failures.js` stops with an error until that run creates the `eval-reports` branch.
+
 ## 2026-12-26: A total of years in a critique comes with its sum
 
 **Decision (user asked for the fix, details by Claude).** When `cv-coach` critiques a CV and mentions a total of years, it adds up the listed periods, without gaps and with overlapping years counted once, and shows the sum once in a comment, not in the suggested CV line (career 0.2.1).
