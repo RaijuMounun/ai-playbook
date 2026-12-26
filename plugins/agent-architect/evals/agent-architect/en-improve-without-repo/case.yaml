@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: en-improve-without-repo
+description: Improve request from someone without a marketplace repository. The question is where the existing skill is, not where a new plugin should go (PR review).
+expected_outcome: |
+  agent-architect asks where the release-notes skill is, and keeps the improve order - a failing case and a baseline before any edit. Nothing is written yet.

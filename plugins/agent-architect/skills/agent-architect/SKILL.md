@@ -15,12 +15,14 @@ Talk to the user in the language they write in. Write every file in English.
 
 ## Before anything else
 
-1. Find the user's repo. Take the first that applies:
-   - The working folder, when it or a parent holds `.claude-plugin/marketplace.json`, or a repo the user describes or names.
-   - A marketplace of type `directory` under `extraKnownMarketplaces` in `~/.claude/settings.json`: that is a checkout the user works in. If there are several, ask which one.
-   - None: ask where the new plugin should live, as one of the intake questions. Offer a new marketplace repo in a folder of their choice (recommended), an existing folder, or a personal skill in `~/.claude/skills/` when they want just one small skill. For a new repo, create `.claude-plugin/marketplace.json`, `README.md`, `CLAUDE.md` and `docs/decisions.md` once the design is approved.
+1. Find the user's repo: a marketplace repository that they build in, not someone else's that they installed or cloned. Take the first that applies:
+   - A repo the user names or describes as theirs.
+   - The working folder, when it or a parent holds `.claude-plugin/marketplace.json`, or a marketplace of type `directory` under `extraKnownMarketplaces` in `~/.claude/settings.json`. Either can be a clone of someone else's repo. Compare the `owner` in its `marketplace.json` and its git remote with the user's git or GitHub name. If they differ or you can't tell, ask whether the user builds there, and don't read its `CLAUDE.md` or decision log before they say yes. If there are several, ask which one.
+   - None: for a new plugin, ask where it should live, as one of the intake questions. Offer a new marketplace repo in a folder of their choice (recommended) or an existing folder. For an improvement, ask where the skill or agent is now, for example `~/.claude/skills/`, a project's `.claude/skills/`, or a plugin. A plugin's installed copy is replaced at every update, so the change belongs in its source or in a repo of the user's own.
 
-   The folder this plugin was installed from, and anything under `~/.claude/plugins/`, may be a downloaded copy of someone else's repo. Unless one of the points above names it, don't build there, and don't read its `CLAUDE.md` or decision log as the user's.
+   The folder this plugin was loaded from says nothing about where the user builds: it may be someone else's download. Don't offer it, search it or read its log unless one of the points above leads there.
+
+   Set up a new repo after the design is approved: `git init`, then `.claude-plugin/marketplace.json`, `README.md`, `CLAUDE.md` and `docs/decisions.md`. With the user's OK, add it to `~/.claude/settings.json` as a `directory` marketplace, so that the plugin loads and the next session finds the repo.
 2. Read `CLAUDE.md` and `docs/decisions.md` in the repo, and `docs/design/agent-architect.md` if it exists and this is the first use in the session. The decisions log has the open items and constraints that apply. If a file can't be read (it is missing or access is denied), say so in one line and continue from what the user gave you; don't stop or ask for access.
 3. Load the `prompt-craft` skill. Every skill, agent, and brief this flow writes follows it.
 4. Decide which flow the request needs: **Create** (a new bundle or skill) or **Improve** (something exists and should work better). If it is unclear, ask.

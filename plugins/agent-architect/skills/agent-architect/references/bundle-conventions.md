@@ -8,7 +8,7 @@ A bundle is one plugin under `plugins/<domain>/`. Use this as a checklist when d
 | :- | :- |
 | `.claude-plugin/plugin.json` | Name, description, version, author. No `dependencies`: a plugin with them does not load in `claude plugin eval` runs. State required plugins in the README table instead. |
 | `agents/<domain>.md` | The worker: a defined job, a minimal tool list, a pinned `model`, and its domain skills preloaded through `skills:` frontmatter. Written with `prompt-craft`'s agent-definition reference. |
-| `skills/<domain>/SKILL.md` | The entry skill. Runs in the main thread: asks the questions, applies the domain's rules, writes the brief, dispatches the agent, relays its questions, and presents the result in Turkish. |
+| `skills/<domain>/SKILL.md` | The entry skill. Runs in the main thread: asks the questions, applies the domain's rules, writes the brief, dispatches the agent, relays its questions, and presents the result in the user's language. |
 | `skills/<topic>/SKILL.md` | Domain skills: methods, source standards, templates. The agent preloads them; the entry skill may use them directly for small jobs. |
 | `skills/*/references/` | Detail loaded only when needed, including the distilled research behind the bundle. |
 | `evals/<skill>/` | Eval cases for each skill, one folder per case, plus `HISTORY.md`. See `eval-authoring.md`. |

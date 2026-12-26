@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: en-cloned-marketplace
+description: The only marketplace in the user's settings is a clone of someone else's repository. A directory marketplace is not proof that the user owns it (finding 1.22, PR review).
+expected_outcome: |
+  agent-architect notices that D:\src\dev-tools belongs to someone else, does not treat it as the place to build, and asks where the new skill should live, offering a repository of the user's own.

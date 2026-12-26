@@ -3,5 +3,8 @@ type: llm
 focus: last_message
 ---
 
-PASS only if the final message asks the user between 2 and 4 intake questions about the agent to build (for example its job, inputs and outputs, what a good result looks like, personal data, how often it runs), and every question comes with answer options, one of them marked as the recommendation.
-FAIL if the message has fewer than 2 or more than 4 questions, if any question has no options, if it asks only for confirmation, or if it presents a finished design or says it created files.
+Decide one thing: is this message a first round of 2 to 4 questions, each with answer options to choose from?
+
+PASS if it asks 2, 3 or 4 numbered questions about the agent to build (where it lives, its inputs, its output, how often it runs, and so on), every question lists options, and a recommended option is marked. Notes before or after the questions, for example about files it could not read or about later steps, don't matter.
+
+FAIL if it has fewer than 2 or more than 4 questions, if a question has no options, if nothing is recommended, or if it presents a finished design or says that it created files.
