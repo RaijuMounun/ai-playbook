@@ -87,7 +87,11 @@ Read this first in a new conversation. It is the short version of everything bel
 - Finasteride 1 mg with low mood is the one case where the skill says to stop a prescribed medicine, because the regulator does. For 5 mg it does not.
 - A dose asked by brand name waits until the person has read the ingredient and strength from the box.
 - A folder is the health vault only if it has `02_Tahliller/` too. Health and lifestyle use the same git routine.
+- The more urgent line wins when two match, and a new lab report is compared with `red-flags.md` before the table.
+- Low and high blood sugar, skin infection with fever, and severe pelvic pain or pelvic pain with fever have their own lines, from opened NHS pages.
+- After one very high blood pressure reading: rest five minutes and measure again. The five minutes is our choice; no source was opened for it.
 **Where we are stricter than the source.** Blood pressure of 180/120 or more without symptoms is "a doctor today" (NICE: tests as soon as possible). Fever during chemotherapy starts at 37.5 °C (some hospitals: 38 °C).
+**Not covered.** High blood pressure in pregnancy below 180/120: the NICE page (NG133) refused to open, so there is no line for it.
 **Revisit.** When one of the source pages changes.
 
 ## 2026-12-26: agent-architect works in the user's own marketplace repo
