@@ -117,12 +117,27 @@ function parseTranscript(file) {
 // "at most 400 words", "at most ~700 words", "under about 900 words", "400 words max".
 // The report's budget lives in <output_format>; elsewhere a brief can say things
 // like "quote under 25 words each", so that section is searched first.
+// A brief can also limit a file that the agent writes; the hook measures the reply, so
+// "your reply: at most 200 words" wins over the first limit.
+const BUDGET = new RegExp(
+  [
+    /(?:at most|under|max(?:imum)?|(?:no more|less|fewer) than|up to|limit:|limit of)\s+(?:(?:about|around|roughly|approximately|approx\.?)\s+)?[~*]*(\d[\d,.]*)\**\s+words/,
+    /(\d[\d,.]*)\s+words?\s+(?:max|maximum|or (?:less|fewer))/,
+  ]
+    .map((r) => r.source)
+    .join("|"),
+  "gi",
+);
+
 function wordBudget(brief) {
   const find = (text) => {
-    const m =
-      text.match(/(?:at most|under|max(?:imum)?|(?:no more|less|fewer) than|up to|limit:|limit of)\s+(?:(?:about|around|roughly|approximately|approx\.?)\s+)?[~*]*(\d[\d,.]*)\**\s+words/i) ||
-      text.match(/(\d[\d,.]*)\s+words?\s+(?:max|maximum|or (?:less|fewer))/i);
-    return m ? parseInt(m[1].replace(/[,.]/g, ""), 10) : null;
+    let end = 0;
+    const found = [...text.matchAll(BUDGET)].map((m) => {
+      const before = text.slice(end, m.index);
+      end = m.index + m[0].length;
+      return { words: parseInt((m[1] ?? m[2]).replace(/[,.]/g, ""), 10), forReply: /\b(?:your|then|final)\s+reply\b/i.test(before) };
+    });
+    return (found.find((b) => b.forReply) ?? found[0])?.words ?? null;
   };
   const format = brief.match(/<output_format>([\s\S]*?)<\/output_format>/i);
   return (format && find(format[1])) ?? find(brief);

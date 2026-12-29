@@ -29,6 +29,16 @@ test('wordBudget prefers the output format, then falls back to the rest of the b
   assert.strictEqual(wordBudget('Under 500 words. <output_format>A table.</output_format>'), 500);
 });
 
+test('wordBudget takes the limit of the reply when the brief also limits a file', () => {
+  const format = (text) => wordBudget(`<output_format>${text}</output_format>`);
+  assert.strictEqual(format('The file: markdown, at most ~1500 words. Your reply to me: at most 200 words with the facts.'), 200);
+  assert.strictEqual(format('Keep the report under 2,500 words. In your reply, give the path and a summary of at most 200 words.'), 200);
+  assert.strictEqual(format('docs/x.md, at most about 1,500 words. Then reply in at most\n200 words: the conclusions.'), 200);
+  assert.strictEqual(format('Your reply: under 300 words. The file: under 900 words.'), 300);
+  assert.strictEqual(format('Under 1,100 words. A quote of at most 12 words for each.'), 1100);
+  assert.strictEqual(format('Limit: 700 words. Count before you reply. Quotes: at most 25 words.'), 700);
+});
+
 test('budgetedText and countWords', () => {
   const report = 'one two\n## Sources\nthree';
   assert.strictEqual(countWords(budgetedText('x', report)), 4);
