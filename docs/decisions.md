@@ -79,6 +79,18 @@ Read this first in a new conversation. It is the short version of everything bel
 
 ---
 
+## 2026-12-29: Sessions report what slowed them down
+
+**Decision (user, after an article by the founder of roadmap.sh).** Every PR description, in every project, has a section "What slowed me down": up to three things that really cost time, or "None". The closing message says the same. Nothing is fixed on the first report; when the same thing comes up a second time, it goes on the project's to-do list. The rule is in the global CLAUDE.md. On trial.
+
+**Why in the PR and not at the end of a session.** Long sessions are compacted, and the early details are gone by the end.
+
+**First list, fixed in the same PR (user asked).** Eval runs needed scripts that each session wrote again: now `scripts/run-eval-cases.js` and `scripts/show-eval-results.js`. The LLM judge fails correct answers: the way to handle it is in [evals/README.md](../evals/README.md). This log named the wrong model for the weekly routine: next line.
+
+**Correction.** The cloud routine `weekly-evals` runs on Opus 5.5 at medium effort (read from its settings on 2026-12-29), not on Sonnet 5.5 as the entry "Model for scheduled runs" says. The skills under test still run on Sonnet. Whether to switch it back is open.
+
+**Revisit** on 2027-01-29: keep the rule only if it led to real fixes.
+
 ## 2026-12-29: The weekly run saves each plugin as soon as it finishes
 
 **Finding.** The run of 2026-12-28 finished six plugins and then hit the 5-hour limit during research. The report was written only at the end, by the model that the limit had also stopped, so nothing was saved. Health, career, question-writer and agent-architect had stopped at their cost ceilings.
