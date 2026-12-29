@@ -24,4 +24,4 @@ For LDL and lipid targets also see labs.md (ESC/EAS 2025 focused update).
 
 ## Topic red flags
 
-Chest pain or pressure, sudden tearing pain in the chest, back or abdomen (possible aortic dissection), fainting, or sudden breathlessness: 112 now.
+Chest pain or pressure, sudden tearing pain in the chest, back or abdomen (possible aortic dissection), fainting, or sudden breathlessness: 112 now. Very high blood pressure: see `red-flags.md`.

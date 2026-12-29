@@ -79,6 +79,21 @@ Read this first in a new conversation. It is the short version of everything bel
 
 ---
 
+## 2026-12-29: Health safety rules
+**Decision.** (User approved the rules.)
+- `red-flags.md` is the only list of urgent signs; topic files point to it. It gained a group "emergency department now" and lines from opened NHS, NICE, HSE, UK Kidney Association and Royal College of Pathologists pages, listed at its end.
+- Red flags are checked again once the profile is read and after each answer.
+- Thoughts of suicide get a warm answer with a direct question, not only the routing.
+- Finasteride 1 mg with low mood is the one case where the skill says to stop a prescribed medicine, because the regulator does. For 5 mg it does not.
+- A dose asked by brand name waits until the person has read the ingredient and strength from the box.
+- A folder is the health vault only if it has `02_Tahliller/` too. Health and lifestyle use the same git routine.
+- The more urgent line wins when two match, and a new lab report is compared with `red-flags.md` before the table.
+- Low and high blood sugar, skin infection with fever, and severe pelvic pain or pelvic pain with fever have their own lines, from opened NHS pages.
+- After one very high blood pressure reading: rest five minutes and measure again. The five minutes is our choice; no source was opened for it.
+**Where we are stricter than the source.** Blood pressure of 180/120 or more without symptoms is "a doctor today" (NICE: tests as soon as possible). Fever during chemotherapy starts at 37.5 °C (some hospitals: 38 °C).
+**Not covered.** High blood pressure in pregnancy below 180/120: the NICE page (NG133) refused to open, so there is no line for it.
+**Revisit.** When one of the source pages changes.
+
 ## 2026-12-26: agent-architect works in the user's own marketplace repo
 
 **Decision (user).** `agent-architect` 0.1.3 no longer has a fixed path. It takes the working folder, or a `directory` marketplace from the user's settings, once its owner matches the user or the user says that they build there; with neither, it asks where to build (or, for an improvement, where the skill is) and can set up a new repo. It never treats the installed copy of this repo, or its decision log, as the user's. It talks in the language the user writes in.

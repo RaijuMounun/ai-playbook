@@ -6,11 +6,11 @@ Personal style data (sizes, wardrobe, preferences) lives only in the user's Obsi
 
 Check in this order and use the first that works:
 
-1. The working directory, if it contains `01_Profil/`.
-2. The path in the `HEALTH_VAULT` environment variable, if it is set and contains `01_Profil/`.
+1. The working directory, if it contains `01_Profil/` and `02_Tahliller/`. The finance vault also has a `01_Profil/`, so that folder alone proves nothing.
+2. The path in the `HEALTH_VAULT` environment variable, if it is set and contains `01_Profil/` and `02_Tahliller/`.
 3. Otherwise ask the user once for the vault path. If they have none, answer without a profile and say so.
 
-Run `git pull` in the vault before reading. List `07_Stil/` with `Glob` before assuming a file exists.
+Run `git pull` in the vault before reading; if it fails, say so in one line and go on. List `07_Stil/` with `Glob` before assuming a file exists.
 
 ## Layout
 

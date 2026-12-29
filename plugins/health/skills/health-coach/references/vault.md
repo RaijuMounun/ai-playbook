@@ -6,8 +6,8 @@ Personal health data lives only in the Obsidian health vault, never in this plug
 
 Check in this order and use the first that works:
 
-1. The working directory, if it contains `01_Profil/`. This is the case in a cloud session on the vault repository, or a local session opened in the vault folder.
-2. The path in the `HEALTH_VAULT` environment variable, if it is set and contains `01_Profil/`.
+1. The working directory, if it contains `01_Profil/` and `02_Tahliller/`. The finance vault also has a `01_Profil/`, so that folder alone proves nothing. This is the case in a cloud session on the vault repository, or a local session opened in the vault folder.
+2. The path in the `HEALTH_VAULT` environment variable, if it is set and contains `01_Profil/` and `02_Tahliller/`.
 3. Otherwise ask the user once for the vault path. If they have none, answer without a profile and say so.
 
 ## Layout
@@ -29,7 +29,7 @@ The layout may grow. List the folders with `Glob` before assuming a file exists.
 - A relative or a name ("annem", "Ayşe", "teyzem"): match it to a profile file name or to a name inside the profiles. If more than one could fit, or none fits, ask which person it is.
 - A person with no profile: answer for a typical adult of the age and sex the user gives, and offer to start a profile.
 
-Read the profile first, then only the other notes the question needs: `02_Tahliller/` for lab questions, the matching protocol for a topic the person already has a protocol for, and the person's gaps note when the answer depends on a missing test.
+Run `git pull` in the vault before reading; if it fails, say so in one line and go on. Read the profile first, then only the other notes the question needs: `02_Tahliller/` for lab questions, the matching protocol for a topic the person already has a protocol for, and the person's gaps note when the answer depends on a missing test.
 
 ## Research note template
 
@@ -76,7 +76,7 @@ Due date first (a month is enough when there is no exact day), then the person, 
 
 When the user gives a new fact (weight, a lab result, a habit change), propose the exact line to change and write it with the date, for example `Kilo ~<kg> (tahmin, ölçülmedi; YYYY-MM)`. Keep the old value only if the trend matters (weight, lab values): move it to a short history line instead of deleting it.
 
-## Cloud sessions
+## Saving with git
 
-In a cloud session the vault is a git clone. After writing a note or a profile change, commit it with a short English message and ask before pushing. The user merges the change into their local vault through git.
+The same in local and cloud sessions: after a change the user approved, `git add` the changed files, commit with a short English message, and ask before pushing.
 </content>

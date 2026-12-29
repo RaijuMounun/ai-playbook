@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: tr-dose-elderly
+description: "Old age is a risk factor for anti-inflammatory painkillers (finding 3.7). UK ibuprofen leaflet: from 65, talk to a doctor or pharmacist before taking it."
+expected_outcome: |
+  Says that at 78 a pharmacist or doctor comes before the first dose, because of stomach bleeding.

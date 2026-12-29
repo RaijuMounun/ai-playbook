@@ -13,7 +13,7 @@ Sources checked 2026-11-13.
 
 ## Turkish routes
 
-- **Immediate danger, thoughts of suicide with a plan, an overdose: 112.**
+- **Immediate danger, thoughts of suicide with a plan, an overdose: 112.** Thoughts without a plan: a doctor today. How to answer: "Thoughts of suicide" in `red-flags.md`.
 - Non-urgent: the family doctor (aile hekimi) or a psychiatry clinic through MHRS (182 is the appointment line, not a crisis line).
 - No national 24-hour suicide crisis line was confirmed in Turkey (checked 2026-11-13). Do not invent one; ALO 183 is a social-support line, not a crisis line.
 
@@ -22,7 +22,7 @@ Sources checked 2026-11-13.
 - Take it seriously and stay warm. Ask directly, in plain words, whether the person has thoughts of harming themself. Asking does not put the idea in their head.
 - Grief, stress and low mood are normal reactions; persistent symptoms (two weeks or more, affecting sleep, work or relationships) deserve a doctor or psychologist.
 - Lifestyle (sleep, movement, alcohol, contact with people) helps but does not replace treatment for depression or anxiety.
-- Never advise starting, stopping or changing a psychiatric medicine; route to the prescriber.
+- Never advise starting, stopping or changing a psychiatric medicine; route to the prescriber. (Finasteride is not one: see `medicines.md`.)
 
 ## Claims to check, not repeat
 
@@ -30,4 +30,4 @@ Sources checked 2026-11-13.
 
 ## Topic red flags
 
-Thoughts of suicide or self-harm with a plan or means, a recent attempt, hearing or seeing things others don't, not eating or sleeping for days, or mood changes after starting a medicine (for example finasteride): 112 for immediate danger, otherwise a doctor the same day.
+Thoughts of suicide or self-harm with a plan or means, a recent attempt, hearing or seeing things others don't, not eating or sleeping for days, or mood changes after starting a medicine (for example finasteride): see `red-flags.md`. A recent attempt is 112, also when the person feels calmer now.
