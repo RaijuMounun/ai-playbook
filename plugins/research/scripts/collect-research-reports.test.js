@@ -16,7 +16,7 @@ test('wordBudget reads the usual phrasings', () => {
   for (const [text, want] of [
     ['at most 400 words', 400], ['Under 1,200 words', 1200], ['max 300 words', 300], ['maximum 300 words', 300],
     ['no more than 250 words', 250], ['up to 90 words', 90], ['400 words max', 400], ['400 words or less', 400], ['400 Words MAX', 400],
-    ['at most ~700 words', 700], ['at most about 600 words', 600], ['under roughly\n1,200 words', 1200], ['up to approx. 90 words', 90],
+    ['at most ~700 words', 700], ['at most about 600 words', 600], ['under roughly\n1,200 words', 1200], ['up to approx. 90 words', 90], ['under around 90 words', 90], ['under approximately 90 words', 90],
     ['fewer than 300 words', 300], ['less than 300 words', 300], ['at most **500** words', 500], ['Hard limit: 700 words. Count them.', 700],
     ['about 400 words', null], ['', null],
   ]) assert.strictEqual(wordBudget(text), want, text);
@@ -37,6 +37,24 @@ test('wordBudget takes the limit of the reply when the brief also limits a file'
   assert.strictEqual(format('Your reply: under 300 words. The file: under 900 words.'), 300);
   assert.strictEqual(format('Under 1,100 words. A quote of at most 12 words for each.'), 1100);
   assert.strictEqual(format('Limit: 700 words. Count before you reply. Quotes: at most 25 words.'), 700);
+  for (const reply of ['Reply to me: at most 200 words', 'In the reply, at most 200 words', 'Return to me a summary of at most 200 words', 'Your final message: at most 200 words', 'Final reply: at most 200 words']) {
+    assert.strictEqual(format(`The file: at most 1500 words. ${reply}.`), 200, reply);
+  }
+});
+
+test('wordBudget skips the limit of a quote, a verdict or each item', () => {
+  for (const text of [
+    'At most 600 words. Before your reply, check each quote is under 25 words.',
+    'At most 600 words. Count before your reply. Quotes: at most 25 words.',
+    'At most 600 words, then reply. Quotes: at most 25 words.',
+    'Start your reply with a verdict of at most 30 words. At most 600 words.',
+    'A quote of fewer than 15 words per source. At most 600 words.',
+    'Bullets under 20 words each. At most 600 words.',
+    'Up to 40 words for each finding. At most 600 words.',
+    'Findings grouped per product, at most 600 words.',
+  ]) assert.strictEqual(wordBudget(text), 600, text);
+  assert.strictEqual(wordBudget('Quote under 25 words each.'), null);
+  assert.strictEqual(wordBudget('Time limit of 5 words'), null);
 });
 
 test('budgetedText and countWords', () => {
@@ -52,8 +70,10 @@ test('budgetedText leaves the Sources list out in every phrasing, also across a 
   for (const brief of [
     'At most 800 words outside the\n  Sources list.', 'at most 9 words excluding the Sources list', 'at most 9 words, not counting the sources section',
     'at most 9 words, not including the Sources list', 'at most 9 words (Sources list not counted)', 'at most 9 words, Sources list excluded',
+    'at most 9 words, Sources not counted', 'at most 9 words. The Sources list does not count.', 'at most 9 words. Do not count the Sources list.',
+    'at most 9 words excluding the "Sources" list', 'at most 9 words outside `## Sources`',
   ]) assert.strictEqual(budgetedText(brief, report), 'one two\n', brief);
-  for (const brief of ['at most 9 words including the Sources list', 'at most 9 words, excluding sources older than 2020']) {
+  for (const brief of ['at most 9 words including the Sources list', 'at most 9 words, excluding sources older than 2020', 'at most 9 words. Do not count sources twice.']) {
     assert.strictEqual(budgetedText(brief, report), report, brief);
   }
 });

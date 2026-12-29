@@ -118,10 +118,11 @@ function parseTranscript(file) {
 // The report's budget lives in <output_format>; elsewhere a brief can say things
 // like "quote under 25 words each", so that section is searched first.
 // A brief can also limit a file that the agent writes; the hook measures the reply, so
-// "your reply: at most 200 words" wins over the first limit.
+// "your reply: at most 200 words" wins over the first limit. The limit of a quote, a verdict
+// or each item is not a limit of the report.
 const BUDGET = new RegExp(
   [
-    /(?:at most|under|max(?:imum)?|(?:no more|less|fewer) than|up to|limit:|limit of)\s+(?:(?:about|around|roughly|approximately|approx\.?)\s+)?[~*]*(\d[\d,.]*)\**\s+words/,
+    /(?:at most|under|max(?:imum)?|(?:no more|less|fewer) than|up to|limit:)\s+(?:(?:about|around|roughly|approximately|approx\.?)\s+)?[~*]*(\d[\d,.]*)\**\s+words/,
     /(\d[\d,.]*)\s+words?\s+(?:max|maximum|or (?:less|fewer))/,
   ]
     .map((r) => r.source)
@@ -129,14 +130,23 @@ const BUDGET = new RegExp(
   "gi",
 );
 
+const REPLY = /\b(?:(?:your|the|then|final)\s+(?:reply|message)|(?:reply|return)\s+to\s+me)\b/i;
+const PART = /\b(?:quotes?|each|every|per|verdict|title|heading|bullets?)\b/i;
+
 function wordBudget(brief) {
   const find = (text) => {
-    let end = 0;
-    const found = [...text.matchAll(BUDGET)].map((m) => {
-      const before = text.slice(end, m.index);
-      end = m.index + m[0].length;
-      return { words: parseInt((m[1] ?? m[2]).replace(/[,.]/g, ""), 10), forReply: /\b(?:your|then|final)\s+reply\b/i.test(before) };
-    });
+    const found = [...text.matchAll(BUDGET)]
+      .map((m) => {
+        const sentence = text.slice(0, m.index).split(/[.!?]\s/).at(-1);
+        const clause = sentence.split(/[,;()]/).at(-1);
+        const after = text.slice(m.index + m[0].length);
+        return {
+          words: parseInt((m[1] ?? m[2]).replace(/[,.]/g, ""), 10),
+          forReply: REPLY.test(sentence),
+          forPart: PART.test(clause) || /^\s+(?:for\s+)?(?:each|every|per)\b/i.test(after),
+        };
+      })
+      .filter((b) => !b.forPart);
     return (found.find((b) => b.forReply) ?? found[0])?.words ?? null;
   };
   const format = brief.match(/<output_format>([\s\S]*?)<\/output_format>/i);
@@ -166,10 +176,11 @@ function unseenUrls(urls, seenText) {
 // The text is a template with line breaks anywhere, so every gap is \s+. Apart from "outside the
 // Sources", the word "list" or "section" is needed: "excluding sources older than 2020" is about something else.
 function sourcesAreFree(brief) {
+  const text = brief.replace(/["'`#*]/g, " ");
   return (
-    /outside\s+the\s+sources/i.test(brief) ||
-    /(?:excluding|not\s+(?:counting|including))\s+(?:the\s+)?sources\s+(?:list|section)/i.test(brief) ||
-    /sources\s+(?:list|section)\s+(?:is\s+)?(?:excluded|not\s+counted)/i.test(brief)
+    /outside\s+(?:the\s+)?sources/i.test(text) ||
+    /(?:excluding|not\s+(?:count|counting|including))\s+(?:the\s+)?sources\s+(?:list|section)/i.test(text) ||
+    /sources\s+(?:(?:list|section)\s+)?(?:is\s+)?(?:excluded|not\s+counted|does\s+not\s+count)/i.test(text)
   );
 }
 
