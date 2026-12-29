@@ -114,22 +114,48 @@ function parseTranscript(file) {
   return { brief, report: report || lastText, toolCalls, seenText: seenText.join("\n"), started };
 }
 
-// "at most 400 words", "under 900 words", "max 300 words", "400 words max".
+// "at most 400 words", "at most ~700 words", "under about 900 words", "400 words max".
 // The report's budget lives in <output_format>; elsewhere a brief can say things
 // like "quote under 25 words each", so that section is searched first.
+// A brief can also limit a file that the agent writes; the hook measures the reply, so
+// "your reply: at most 200 words" wins over the first limit. The limit of a quote, a verdict
+// or each item is not a limit of the report.
+const BUDGET = new RegExp(
+  [
+    /(?:at most|under|max(?:imum)?|(?:no more|less|fewer) than|up to|limit:)\s+(?:(?:about|around|roughly|approximately|approx\.?)\s+)?[~*]*(\d[\d,.]*)\**\s+words/,
+    /(\d[\d,.]*)\s+words?\s+(?:max|maximum|or (?:less|fewer))/,
+  ]
+    .map((r) => r.source)
+    .join("|"),
+  "gi",
+);
+
+const REPLY = /\b(?:(?:your|the|then|final)\s+(?:reply|message)|(?:reply|return)\s+to\s+me)\b/i;
+const PART = /\b(?:quotes?|each|every|per|verdict|title|heading|bullets?)\b/i;
+
 function wordBudget(brief) {
   const find = (text) => {
-    const m =
-      text.match(/(?:at most|under|max(?:imum)?|no more than|up to)\s+(\d[\d,.]*)\s+words/i) ||
-      text.match(/(\d[\d,.]*)\s+words?\s+(?:max|maximum|or (?:less|fewer))/i);
-    return m ? parseInt(m[1].replace(/[,.]/g, ""), 10) : null;
+    const found = [...text.matchAll(BUDGET)]
+      .map((m) => {
+        const sentence = text.slice(0, m.index).split(/[.!?]\s/).at(-1);
+        const clause = sentence.split(/[,;()]/).at(-1);
+        const after = text.slice(m.index + m[0].length);
+        return {
+          words: parseInt((m[1] ?? m[2]).replace(/[,.]/g, ""), 10),
+          forReply: REPLY.test(sentence),
+          forPart: PART.test(clause) || /^\s+(?:for\s+)?(?:each|every|per)\b/i.test(after),
+        };
+      })
+      .filter((b) => !b.forPart);
+    return (found.find((b) => b.forReply) ?? found[0])?.words ?? null;
   };
   const format = brief.match(/<output_format>([\s\S]*?)<\/output_format>/i);
   return (format && find(format[1])) ?? find(brief);
 }
 
+// Table pipes, rules, bullets and heading marks are not words.
 function countWords(text) {
-  return text.split(/\s+/).filter(Boolean).length;
+  return text.split(/[\s|]+/).filter((token) => /[\p{L}\p{N}]/u.test(token)).length;
 }
 
 function citedUrls(report) {
@@ -147,8 +173,19 @@ function unseenUrls(urls, seenText) {
 }
 
 // Briefs often say "at most N words outside the Sources list"; then the list doesn't count.
+// The text is a template with line breaks anywhere, so every gap is \s+. Apart from "outside the
+// Sources", the word "list" or "section" is needed: "excluding sources older than 2020" is about something else.
+function sourcesAreFree(brief) {
+  const text = brief.replace(/["'`#*]/g, " ");
+  return (
+    /outside\s+(?:the\s+)?sources/i.test(text) ||
+    /(?:excluding|not\s+(?:count|counting|including))\s+(?:the\s+)?sources\s+(?:list|section)/i.test(text) ||
+    /sources\s+(?:(?:list|section)\s+)?(?:is\s+)?(?:excluded|not\s+counted|does\s+not\s+count)/i.test(text)
+  );
+}
+
 function budgetedText(brief, report) {
-  if (!/outside the sources/i.test(brief)) return report;
+  if (!sourcesAreFree(brief)) return report;
   const i = report.search(/^#+\s*Sources\b/im);
   return i === -1 ? report : report.slice(0, i);
 }
@@ -279,7 +316,7 @@ async function main() {
   log(`added ${added}, ${total} runs in ${path.join(args.log, "index.md")}`);
 }
 
-module.exports = { wordBudget, budgetedText, countWords, citedUrls, unseenUrls, grade, parseTranscript };
+module.exports = { wordBudget, sourcesAreFree, budgetedText, countWords, citedUrls, unseenUrls, grade, parseTranscript };
 
 if (require.main === module) {
   main().catch((err) => {

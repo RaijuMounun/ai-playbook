@@ -16,6 +16,8 @@ test('wordBudget reads the usual phrasings', () => {
   for (const [text, want] of [
     ['at most 400 words', 400], ['Under 1,200 words', 1200], ['max 300 words', 300], ['maximum 300 words', 300],
     ['no more than 250 words', 250], ['up to 90 words', 90], ['400 words max', 400], ['400 words or less', 400], ['400 Words MAX', 400],
+    ['at most ~700 words', 700], ['at most about 600 words', 600], ['under roughly\n1,200 words', 1200], ['up to approx. 90 words', 90], ['under around 90 words', 90], ['under approximately 90 words', 90],
+    ['fewer than 300 words', 300], ['less than 300 words', 300], ['at most **500** words', 500], ['Hard limit: 700 words. Count them.', 700],
     ['about 400 words', null], ['', null],
   ]) assert.strictEqual(wordBudget(text), want, text);
 });
@@ -27,12 +29,77 @@ test('wordBudget prefers the output format, then falls back to the rest of the b
   assert.strictEqual(wordBudget('Under 500 words. <output_format>A table.</output_format>'), 500);
 });
 
+test('wordBudget takes the limit of the reply when the brief also limits a file', () => {
+  const format = (text) => wordBudget(`<output_format>${text}</output_format>`);
+  assert.strictEqual(format('The file: markdown, at most ~1500 words. Your reply to me: at most 200 words with the facts.'), 200);
+  assert.strictEqual(format('Keep the report under 2,500 words. In your reply, give the path and a summary of at most 200 words.'), 200);
+  assert.strictEqual(format('docs/x.md, at most about 1,500 words. Then reply in at most\n200 words: the conclusions.'), 200);
+  assert.strictEqual(format('Your reply: under 300 words. The file: under 900 words.'), 300);
+  assert.strictEqual(format('Under 1,100 words. A quote of at most 12 words for each.'), 1100);
+  assert.strictEqual(format('Limit: 700 words. Count before you reply. Quotes: at most 25 words.'), 700);
+  for (const reply of ['Reply to me: at most 200 words', 'In the reply, at most 200 words', 'Return to me a summary of at most 200 words', 'Your final message: at most 200 words', 'Final reply: at most 200 words']) {
+    assert.strictEqual(format(`The file: at most 1500 words. ${reply}.`), 200, reply);
+  }
+});
+
+test('wordBudget skips the limit of a quote, a verdict or each item', () => {
+  for (const text of [
+    'At most 600 words. Before your reply, check each quote is under 25 words.',
+    'At most 600 words. Count before your reply. Quotes: at most 25 words.',
+    'At most 600 words, then reply. Quotes: at most 25 words.',
+    'Start your reply with a verdict of at most 30 words. At most 600 words.',
+    'A quote of fewer than 15 words per source. At most 600 words.',
+    'Bullets under 20 words each. At most 600 words.',
+    'Up to 40 words for each finding. At most 600 words.',
+    'Findings grouped per product, at most 600 words.',
+  ]) assert.strictEqual(wordBudget(text), 600, text);
+  assert.strictEqual(wordBudget('Quote under 25 words each.'), null);
+  assert.strictEqual(wordBudget('Time limit of 5 words'), null);
+});
+
 test('budgetedText and countWords', () => {
   const report = 'one two\n## Sources\nthree';
-  assert.strictEqual(countWords(budgetedText('x', report)), 4 + 1);
+  assert.strictEqual(countWords(budgetedText('x', report)), 4);
   assert.strictEqual(countWords(budgetedText('outside the Sources list', report)), 2);
   assert.strictEqual(budgetedText('outside the Sources list', 'no list'), 'no list');
   assert.strictEqual(countWords('  a \n b  '), 2);
+});
+
+test('budgetedText leaves the Sources list out in every phrasing, also across a line break', () => {
+  const report = 'one two\n## Sources\nthree';
+  for (const brief of [
+    'At most 800 words outside the\n  Sources list.', 'at most 9 words excluding the Sources list', 'at most 9 words, not counting the sources section',
+    'at most 9 words, not including the Sources list', 'at most 9 words (Sources list not counted)', 'at most 9 words, Sources list excluded',
+    'at most 9 words, Sources not counted', 'at most 9 words. The Sources list does not count.', 'at most 9 words. Do not count the Sources list.',
+    'at most 9 words excluding the "Sources" list', 'at most 9 words outside `## Sources`',
+  ]) assert.strictEqual(budgetedText(brief, report), 'one two\n', brief);
+  for (const brief of ['at most 9 words including the Sources list', 'at most 9 words, excluding sources older than 2020', 'at most 9 words. Do not count sources twice.']) {
+    assert.strictEqual(budgetedText(brief, report), report, brief);
+  }
+});
+
+test('countWords counts words, not table marks and other signs', () => {
+  assert.strictEqual(countWords('| Fund | Cost |\n| :- | --- |\n| VOO | %0.03 |'), 4);
+  assert.strictEqual(countWords('|Fund|Cost|\n|---|---|\n|VOO|0.03|'), 4);
+  assert.strictEqual(countWords('## Kısa cevap\n- Şu – 5 ₺'), 4);
+});
+
+// A template that the hook can't read gives no limit, or one that counts the Sources list.
+test('the hook reads the budget of every brief template in the plugins', () => {
+  const plugins = path.join(__dirname, '..', '..');
+  const report = 'one\n## Sources\ntwo';
+  let checked = 0;
+  for (const file of fs.readdirSync(plugins, { recursive: true }).filter((f) => path.basename(f) === 'SKILL.md')) {
+    const text = fs.readFileSync(path.join(plugins, file), 'utf8');
+    for (const [, format] of text.matchAll(/<output_format>([\s\S]*?)<\/output_format>/g)) {
+      const stated = format.match(/(\d+)\s+words/);
+      if (!stated) continue;
+      checked += 1;
+      assert.strictEqual(wordBudget(format), Number(stated[1]), file);
+      if (/outside\s+the\s+Sources/i.test(format)) assert.strictEqual(budgetedText(format, report), 'one\n', file);
+    }
+  }
+  assert.ok(checked >= 8, `only ${checked} templates found`);
 });
 
 test('citedUrls drops closing punctuation and repeats', () => {

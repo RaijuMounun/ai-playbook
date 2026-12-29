@@ -14,7 +14,7 @@
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
-const { wordBudget, budgetedText, countWords, parseTranscript } = require("./collect-research-reports.js");
+const { wordBudget, sourcesAreFree, budgetedText, countWords, parseTranscript } = require("./collect-research-reports.js");
 
 const MAX_BLOCKS = 2;
 
@@ -38,7 +38,7 @@ function decide(input) {
   if (words <= budget) return null;
   if (blockCount(input.agent_id, false) >= MAX_BLOCKS) return null;
   blockCount(input.agent_id, true);
-  const scope = /outside the sources/i.test(run.brief) ? " outside the Sources list" : "";
+  const scope = sourcesAreFree(run.brief) ? " outside the Sources list" : "";
   return {
     decision: "block",
     reason:
