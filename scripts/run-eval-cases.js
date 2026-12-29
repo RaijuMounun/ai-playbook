@@ -12,7 +12,7 @@ const { score } = require("./show-eval-results.js");
 
 const PARALLEL_CASES = 4;
 const MAX_COST_USD = 3; // per case
-const NAME = /^[\w-]+$/; // the names go through a shell on Windows
+const NAME = /^\w[\w-]*$/; // the names go through a shell on Windows
 const USAGE = "Usage: node scripts/run-eval-cases.js <label> <runs> <plugin> <case>... [--root <other checkout>]";
 
 function parseArgs(argv) {
@@ -21,7 +21,7 @@ function parseArgs(argv) {
   const at = args.indexOf("--root");
   if (at !== -1) root = args.splice(at, 2)[1];
   const [label, runs, plugin, ...cases] = args;
-  const ok = root && /^[1-9]\d?$/.test(runs ?? "") && cases.length && [label, plugin, ...cases].every((n) => NAME.test(n));
+  const ok = root && /^[1-9]\d?$/.test(runs ?? "") && cases.length && new Set(cases).size === cases.length && [label, plugin, ...cases].every((n) => NAME.test(n));
   return ok ? { label, runs, plugin, cases, root: path.resolve(root) } : null;
 }
 
@@ -41,6 +41,15 @@ function toolsFor(root, plugin) {
   return prompts.some((f) => fs.readFileSync(path.join(dir, f), "utf8").includes("WebSearch")) ? [...tools, "WebSearch"] : tools;
 }
 
+// A mistyped case name gives a result without cases, and a killed CLI half a file.
+function hasCases(file) {
+  try {
+    return JSON.parse(fs.readFileSync(file, "utf8")).cases.length > 0;
+  } catch {
+    return false;
+  }
+}
+
 function runCase(options, out, tools, name) {
   const base = path.join(out, `${options.plugin}--${name}`);
   const windows = process.platform === "win32"; // claude is a .cmd file there, which needs a shell
@@ -57,7 +66,7 @@ function runCase(options, out, tools, name) {
       fs.writeSync(log, String(e));
       resolve(null);
     });
-    child.on("close", () => resolve(fs.existsSync(`${base}.json`) ? `${base}.json` : null));
+    child.on("close", () => resolve(hasCases(`${base}.json`) ? `${base}.json` : null));
   });
 }
 
@@ -85,7 +94,7 @@ async function main(argv) {
     }
   };
   await Promise.all(Array.from({ length: PARALLEL_CASES }, worker));
-  const text = [...lines, score(files.sort())].join("\n");
+  const text = [...lines.sort(), score(files.sort())].join("\n");
   fs.writeFileSync(path.join(out, "DONE"), `${text}\n`);
   console.log(text);
 }

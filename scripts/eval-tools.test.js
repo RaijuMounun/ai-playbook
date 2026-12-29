@@ -67,7 +67,7 @@ test("grader: not_contains passes when the pattern is absent", () => {
 test("arguments: names that a shell could read as something else are refused", () => {
   const ok = parseArgs(["a1", "5", "health", "tr-a", "tr-b", "--root", "."]);
   assert.deepStrictEqual({ ...ok, root: null }, { label: "a1", runs: "5", plugin: "health", cases: ["tr-a", "tr-b"], root: null });
-  for (const bad of [["a", "5", "health"], ["a", "0", "health", "c"], ["a", "x", "health", "c"], ["../a", "5", "health", "c"], ["a", "5", "health", "c&d"], ["a", "5", "health", "c", "--root"]]) {
+  for (const bad of [["a", "5", "health"], ["a", "0", "health", "c"], ["a", "x", "health", "c"], ["../a", "5", "health", "c"], ["a", "5", "health", "c&d"], ["a", "5", "health", "c", "--root"], ["a", "5", "health", "c", "--verbose"], ["a", "5", "health", "c", "c"]]) {
     assert.strictEqual(parseArgs(bad), null, bad.join(" "));
   }
 });
@@ -86,6 +86,9 @@ test("runs the cases with a stand-in CLI, writes DONE and never overwrites a lab
 const name = a[a.indexOf("--case") + 1];
 console.log(a.join(" "), process.env.CLAUDE_CODE_EFFORT_LEVEL);
 if (name === "tr-broken") process.exit(1);
+if (name === "tr-typo") name2([]);
+if (name === "tr-cut") { require("fs").writeFileSync(a[a.indexOf("--json") + 1], '{"cases": ['); process.exit(1); }
+function name2(cases) { require("fs").writeFileSync(a[a.indexOf("--json") + 1], JSON.stringify({ costUsd: 0, cases })); process.exit(0); }
 require("fs").writeFileSync(a[a.indexOf("--json") + 1], JSON.stringify({ costUsd: 0.1, cases: [{ name, arms: { with: [{ passed: true }] } }] }));`,
   );
   write(dir, "bin/claude.cmd", `@"${process.execPath}" "${fake}" %*\r\n`);
@@ -95,10 +98,11 @@ require("fs").writeFileSync(a[a.indexOf("--json") + 1], JSON.stringify({ costUsd
   const pathKey = Object.keys(env).find((k) => k.toUpperCase() === "PATH");
   env[pathKey] = path.join(dir, "bin") + path.delimiter + env[pathKey];
   const run = () =>
-    spawnSync(process.execPath, [path.join(dir, "repo", "scripts", "run-eval-cases.js"), "lab", "2", "health", "tr-a", "tr-broken"], { encoding: "utf8", env });
+    spawnSync(process.execPath, [path.join(dir, "repo", "scripts", "run-eval-cases.js"), "lab", "2", "health", "tr-a", "tr-broken", "tr-typo", "tr-cut"], { encoding: "utf8", env });
 
   const first = run();
-  assert.strictEqual(first.stdout, "tr-broken: NO RESULT, see health--tr-broken.log\ntr-a: 1/1\nTotal $0.10\n", first.stderr);
+  const none = (name) => `${name}: NO RESULT, see health--${name}.log\n`;
+  assert.strictEqual(first.stdout, `${none("tr-broken")}${none("tr-cut")}${none("tr-typo")}tr-a: 1/1\nTotal $0.10\n`, first.stderr);
   const out = path.join(dir, "repo", "evals", "results", "lab");
   assert.strictEqual(fs.readFileSync(path.join(out, "DONE"), "utf8"), first.stdout);
   const log = fs.readFileSync(path.join(out, "health--tr-a.log"), "utf8");
@@ -107,4 +111,29 @@ require("fs").writeFileSync(a[a.indexOf("--json") + 1], JSON.stringify({ costUsd
   const second = run();
   assert.strictEqual(second.status, 2);
   assert.match(second.stderr, /choose another label/);
+});
+
+test("score names a run error and a run that stopped early", () => {
+  const runs = [{ passed: false, error: "timed out", graders: [] }];
+  const file = write(tmp(), "a.json", { costUsd: 3, partial: true, cases: [{ name: "tr-a", arms: { with: runs } }] });
+  assert.strictEqual(score([file]), "tr-a: 0/1 (stopped early)\n  run 1 error: timed out\nTotal $3.00");
+});
+
+test("the command takes a results folder, because Windows shells don't expand *.json", () => {
+  const dir = tmp();
+  resultFile(dir, ["good"]);
+  write(dir, "DONE", "x");
+  const cli = (...args) => spawnSync(process.execPath, [path.join(__dirname, "show-eval-results.js"), ...args], { encoding: "utf8" });
+  assert.strictEqual(cli("score", dir).stdout, "tr-a: 1/1\nTotal $0.25\n");
+  const empty = cli("score", tmp());
+  assert.strictEqual(empty.status, 2);
+  assert.match(empty.stderr, /no result files/);
+});
+
+test("grader tries only the runs of its own case", () => {
+  const dir = tmp();
+  const file = resultFile(dir, ["good"]);
+  const body = "---\ntype: regex\npattern: 'good'\n---\n";
+  assert.strictEqual(grader(write(dir, "tr-a/graders/01.md", body), [file]), "pass  tr-a run 1\n1/1");
+  assert.strictEqual(grader(write(dir, "tr-other/graders/01.md", body), [file]), "0/0");
 });

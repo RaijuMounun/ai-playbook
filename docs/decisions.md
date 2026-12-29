@@ -30,6 +30,7 @@ Read this first in a new conversation. It is the short version of everything bel
 3. **Job-quality evals for the research skills.** 6/8 since 2026-11-03; `tr-howto-rollback-per-step` was fixed in PR 5 of the eval-fix plan, `tr-brain-myth-verdict` remains (item 1). It is not a network problem: it fails on a home connection too.
 4. **question-writer runs on the user's own setup.** The writer does not use Claude: they send the job to the user, who runs it here. The plugin is not installed on their PC (this replaces the install plan in the older entries), and their material stays on the user's PC. Their item-by-item grades of real sets still become synthetic cases.
 5. **Test quality in the projects** (rule decided 2026-12-18, see that entry and [test-quality.md](test-quality.md); the cosmic-ray lessons of 2026-11-01 moved there). Left: each project adopts it in its own PR (WinRice is doing so in its own session); the first Flutter project pilots `mutation_test` with `flutter test`; this repo's hook scripts get a JavaScript mutation job (StrykerJS is the candidate) when they grow. Superpowers is not installed (entry of 2026-12-02).
+6. **Model of the weekly routine.** It runs on Opus 5.5, the log had planned Sonnet 5.5 (entry of 2026-12-29). The user decides whether to switch it.
 
 ### Waiting on a date or an event
 

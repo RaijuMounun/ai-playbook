@@ -10,7 +10,7 @@ In the user's real terminal, not in a sandboxed shell tool:
 node scripts/run-eval-cases.js <label> <runs> <plugin> <case>...
 ```
 
-It runs up to four cases side by side with the weekly run's settings (Sonnet, effort medium, no ablation) and a ceiling of 3 USD per case. Results go to `evals/results/<label>/`, which git ignores; the file `DONE` appears when everything has ended. Each label can be used once.
+It runs up to four cases side by side with the weekly run's settings (Sonnet, effort medium, no ablation) and a ceiling of 3 USD per case. Results go to `evals/results/<label>/`, which git ignores; the file `DONE` appears when everything has ended. Each label can be used once. Up to twelve runs go at the same time, so don't start two rounds together.
 
 To measure an older text, make a git worktree of that commit and add `--root <worktree>`. Copy a new case into the worktree first.
 
@@ -19,9 +19,9 @@ A run of one small case costs about 0.05 to 0.10 USD. Tell the user the estimate
 ## Read the results
 
 ```
-node scripts/show-eval-results.js score evals/results/<label>/*.json
+node scripts/show-eval-results.js score evals/results/<label>
 node scripts/show-eval-results.js answers evals/results/<label>/<plugin>--<case>.json
-node scripts/show-eval-results.js grader <grader.md> evals/results/<label>/*.json
+node scripts/show-eval-results.js grader <grader.md> evals/results/<label>
 ```
 
 Read the answers soon: the traces are in the system's temp folder.

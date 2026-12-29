@@ -2,18 +2,32 @@
 // Reads the results of `claude plugin eval --json`. See evals/README.md.
 //
 // Usage:
-//   node scripts/show-eval-results.js score <result.json>...
+//   node scripts/show-eval-results.js score <results>...
 //       passed runs per case, every failed grader with its reason, and the total cost
-//   node scripts/show-eval-results.js answers <result.json>...
+//   node scripts/show-eval-results.js answers <results>...
 //       the tool calls and the full final answer of every run
-//   node scripts/show-eval-results.js grader <grader.md> <result.json>...
-//       tries a regex grader on the saved final answers, without a paid run
+//   node scripts/show-eval-results.js grader <grader.md> <results>...
+//       tries a regex grader on the saved final answers of its case, without a paid run
+// <results> is a result file or a folder of them, such as evals/results/<label>.
 const fs = require("node:fs");
+const path = require("node:path");
 const { readTrace } = require("./save-eval-evidence.js");
+
+// Folders are read here because PowerShell and cmd pass *.json on as it is.
+function resultFiles(args) {
+  const files = args.flatMap((a) =>
+    fs.statSync(a).isDirectory() ? fs.readdirSync(a).filter((f) => f.endsWith(".json")).sort().map((f) => path.join(a, f)) : [a],
+  );
+  if (!files.length) {
+    console.error(`${args.join(", ")}: no result files (*.json) there`);
+    process.exit(2);
+  }
+  return files;
+}
 
 function runsOf(file) {
   return JSON.parse(fs.readFileSync(file, "utf8")).cases.flatMap((c) =>
-    (c.arms?.with ?? []).map((run, i) => ({ label: `${c.name} run ${i + 1}`, run })),
+    (c.arms?.with ?? []).map((run, i) => ({ name: c.name, label: `${c.name} run ${i + 1}`, run })),
   );
 }
 
@@ -68,7 +82,10 @@ function grader(graderFile, files) {
   const passes = readRegexGrader(graderFile);
   let passed = 0;
   let checked = 0;
-  const lines = files.flatMap(runsOf).map(({ label, run }) => {
+  const folder = path.dirname(path.resolve(graderFile)); // .../<case>/graders
+  const ownCase = path.basename(folder) === "graders" ? path.basename(path.dirname(folder)) : null;
+  const runs = files.flatMap(runsOf).filter(({ name }) => !ownCase || name === ownCase);
+  const lines = runs.map(({ label, run }) => {
     const trace = traceOf(run);
     if (!trace) return `no trace  ${label}`;
     checked += 1;
@@ -81,9 +98,9 @@ function grader(graderFile, files) {
 
 if (require.main === module) {
   const [command, ...rest] = process.argv.slice(2);
-  const commands = { score: () => score(rest), answers: () => answers(rest), grader: () => grader(rest[0], rest.slice(1)) };
+  const commands = { score: () => score(resultFiles(rest)), answers: () => answers(resultFiles(rest)), grader: () => grader(rest[0], resultFiles(rest.slice(1))) };
   if (!Object.hasOwn(commands, command ?? "") || rest.length < (command === "grader" ? 2 : 1)) {
-    console.error("Usage: node scripts/show-eval-results.js score|answers <result.json>... | grader <grader.md> <result.json>...");
+    console.error("Usage: node scripts/show-eval-results.js score|answers <file or folder>... | grader <grader.md> <file or folder>...");
     process.exit(2);
   }
   console.log(commands[command]());
