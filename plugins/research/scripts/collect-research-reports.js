@@ -114,13 +114,13 @@ function parseTranscript(file) {
   return { brief, report: report || lastText, toolCalls, seenText: seenText.join("\n"), started };
 }
 
-// "at most 400 words", "under 900 words", "max 300 words", "400 words max".
+// "at most 400 words", "at most ~700 words", "under about 900 words", "400 words max".
 // The report's budget lives in <output_format>; elsewhere a brief can say things
 // like "quote under 25 words each", so that section is searched first.
 function wordBudget(brief) {
   const find = (text) => {
     const m =
-      text.match(/(?:at most|under|max(?:imum)?|no more than|up to)\s+(\d[\d,.]*)\s+words/i) ||
+      text.match(/(?:at most|under|max(?:imum)?|(?:no more|less|fewer) than|up to|limit:|limit of)\s+(?:(?:about|around|roughly|approximately|approx\.?)\s+)?[~*]*(\d[\d,.]*)\**\s+words/i) ||
       text.match(/(\d[\d,.]*)\s+words?\s+(?:max|maximum|or (?:less|fewer))/i);
     return m ? parseInt(m[1].replace(/[,.]/g, ""), 10) : null;
   };
@@ -128,8 +128,9 @@ function wordBudget(brief) {
   return (format && find(format[1])) ?? find(brief);
 }
 
+// Table pipes, rules, bullets and heading marks are not words.
 function countWords(text) {
-  return text.split(/\s+/).filter(Boolean).length;
+  return text.split(/[\s|]+/).filter((token) => /[\p{L}\p{N}]/u.test(token)).length;
 }
 
 function citedUrls(report) {
@@ -147,8 +148,18 @@ function unseenUrls(urls, seenText) {
 }
 
 // Briefs often say "at most N words outside the Sources list"; then the list doesn't count.
+// The text is a template with line breaks anywhere, so every gap is \s+. Apart from "outside the
+// Sources", the word "list" or "section" is needed: "excluding sources older than 2020" is about something else.
+function sourcesAreFree(brief) {
+  return (
+    /outside\s+the\s+sources/i.test(brief) ||
+    /(?:excluding|not\s+(?:counting|including))\s+(?:the\s+)?sources\s+(?:list|section)/i.test(brief) ||
+    /sources\s+(?:list|section)\s+(?:is\s+)?(?:excluded|not\s+counted)/i.test(brief)
+  );
+}
+
 function budgetedText(brief, report) {
-  if (!/outside the sources/i.test(brief)) return report;
+  if (!sourcesAreFree(brief)) return report;
   const i = report.search(/^#+\s*Sources\b/im);
   return i === -1 ? report : report.slice(0, i);
 }
@@ -279,7 +290,7 @@ async function main() {
   log(`added ${added}, ${total} runs in ${path.join(args.log, "index.md")}`);
 }
 
-module.exports = { wordBudget, budgetedText, countWords, citedUrls, unseenUrls, grade, parseTranscript };
+module.exports = { wordBudget, sourcesAreFree, budgetedText, countWords, citedUrls, unseenUrls, grade, parseTranscript };
 
 if (require.main === module) {
   main().catch((err) => {

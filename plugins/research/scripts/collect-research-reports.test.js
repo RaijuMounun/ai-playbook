@@ -16,6 +16,8 @@ test('wordBudget reads the usual phrasings', () => {
   for (const [text, want] of [
     ['at most 400 words', 400], ['Under 1,200 words', 1200], ['max 300 words', 300], ['maximum 300 words', 300],
     ['no more than 250 words', 250], ['up to 90 words', 90], ['400 words max', 400], ['400 words or less', 400], ['400 Words MAX', 400],
+    ['at most ~700 words', 700], ['at most about 600 words', 600], ['under roughly\n1,200 words', 1200], ['up to approx. 90 words', 90],
+    ['fewer than 300 words', 300], ['less than 300 words', 300], ['at most **500** words', 500], ['Hard limit: 700 words. Count them.', 700],
     ['about 400 words', null], ['', null],
   ]) assert.strictEqual(wordBudget(text), want, text);
 });
@@ -29,10 +31,45 @@ test('wordBudget prefers the output format, then falls back to the rest of the b
 
 test('budgetedText and countWords', () => {
   const report = 'one two\n## Sources\nthree';
-  assert.strictEqual(countWords(budgetedText('x', report)), 4 + 1);
+  assert.strictEqual(countWords(budgetedText('x', report)), 4);
   assert.strictEqual(countWords(budgetedText('outside the Sources list', report)), 2);
   assert.strictEqual(budgetedText('outside the Sources list', 'no list'), 'no list');
   assert.strictEqual(countWords('  a \n b  '), 2);
+});
+
+test('budgetedText leaves the Sources list out in every phrasing, also across a line break', () => {
+  const report = 'one two\n## Sources\nthree';
+  for (const brief of [
+    'At most 800 words outside the\n  Sources list.', 'at most 9 words excluding the Sources list', 'at most 9 words, not counting the sources section',
+    'at most 9 words, not including the Sources list', 'at most 9 words (Sources list not counted)', 'at most 9 words, Sources list excluded',
+  ]) assert.strictEqual(budgetedText(brief, report), 'one two\n', brief);
+  for (const brief of ['at most 9 words including the Sources list', 'at most 9 words, excluding sources older than 2020']) {
+    assert.strictEqual(budgetedText(brief, report), report, brief);
+  }
+});
+
+test('countWords counts words, not table marks and other signs', () => {
+  assert.strictEqual(countWords('| Fund | Cost |\n| :- | --- |\n| VOO | %0.03 |'), 4);
+  assert.strictEqual(countWords('|Fund|Cost|\n|---|---|\n|VOO|0.03|'), 4);
+  assert.strictEqual(countWords('## Kısa cevap\n- Şu – 5 ₺'), 4);
+});
+
+// A template that the hook can't read gives no limit, or one that counts the Sources list.
+test('the hook reads the budget of every brief template in the plugins', () => {
+  const plugins = path.join(__dirname, '..', '..');
+  const report = 'one\n## Sources\ntwo';
+  let checked = 0;
+  for (const file of fs.readdirSync(plugins, { recursive: true }).filter((f) => path.basename(f) === 'SKILL.md')) {
+    const text = fs.readFileSync(path.join(plugins, file), 'utf8');
+    for (const [, format] of text.matchAll(/<output_format>([\s\S]*?)<\/output_format>/g)) {
+      const stated = format.match(/(\d+)\s+words/);
+      if (!stated) continue;
+      checked += 1;
+      assert.strictEqual(wordBudget(format), Number(stated[1]), file);
+      if (/outside\s+the\s+Sources/i.test(format)) assert.strictEqual(budgetedText(format, report), 'one\n', file);
+    }
+  }
+  assert.ok(checked >= 8, `only ${checked} templates found`);
 });
 
 test('citedUrls drops closing punctuation and repeats', () => {

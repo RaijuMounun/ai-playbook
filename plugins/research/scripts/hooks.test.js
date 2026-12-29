@@ -77,6 +77,9 @@ test('the Sources list is free only when the brief says so', () => {
   const free = '<output_format>At most 10 words outside the Sources list.</output_format>';
   assert.strictEqual(budget(free, report), null);
   assert.ok(budget(free, `${words(11)}\n\n## Sources\nx`).reason.includes('11 words outside the Sources list'));
+  const broken = '<output_format>At most about 10 words outside the\n  Sources list.</output_format>';
+  assert.strictEqual(budget(broken, report), null);
+  assert.ok(budget(broken, `${words(11)}\n\n## Sources\nx`).reason.includes('11 words outside the Sources list'));
 });
 
 test('an agent is sent back twice, then its report goes through; another agent has its own count', () => {
