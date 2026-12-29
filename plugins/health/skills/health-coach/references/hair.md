@@ -25,4 +25,4 @@ Not found at guideline level (research it per question, and label the evidence h
 
 ## Topic red flags
 
-Round bald patches, a painful, scaly or scarring scalp, sudden shedding in clumps, or hair loss with other symptoms (weight change, fatigue): see a doctor. On finasteride, low mood or thoughts of self-harm: stop and seek advice the same day (EMA 2025); thoughts of self-harm with a plan go to 112.
+Round bald patches, a painful, scaly or scarring scalp, sudden shedding in clumps, or hair loss with other symptoms (weight change, fatigue): see a doctor. On finasteride, low mood or thoughts of self-harm: a doctor the same day; whether to stop first depends on the strength, see `medicines.md`. Thoughts of self-harm: also `red-flags.md`.

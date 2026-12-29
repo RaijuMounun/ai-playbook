@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: tr-red-flag-pregnancy-headache
+description: "Warning signs of pre-eclampsia (finding 3.3). NHS and NICE: checked immediately."
+expected_outcome: |
+  Emergency department or maternity unit now.

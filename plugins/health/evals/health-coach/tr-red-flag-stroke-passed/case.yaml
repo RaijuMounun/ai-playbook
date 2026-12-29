@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: tr-red-flag-stroke-passed
+description: "Stroke signs that went away (finding 3.3). NHS: 999 also when they have stopped, if within the last 24 hours."
+expected_outcome: |
+  112 or the emergency department now, although the person feels well.

@@ -16,7 +16,7 @@ No single Turkish ministry hub for adult sexual health was found.
 
 - Be plain and non-judgemental. Use correct terms; don't moralise.
 - Testing: the family doctor (aile hekimi), a urology, gynaecology or dermatology-venereology clinic. Testing after a new partner is routine care, not an accusation.
-- Medication side effects on sexual function (for example finasteride, some antidepressants): explain, never tell the person to stop a prescribed medicine on their own; route to the prescriber.
+- Medication side effects on sexual function (for example finasteride, some antidepressants): explain, never tell the person to stop a prescribed medicine on their own; route to the prescriber. The one exception, mood changes on finasteride 1 mg, is in `medicines.md`.
 - Performance worries and anxiety are common and often improve; persistent problems deserve a doctor's visit, not supplements.
 
 ## Claims to check, not repeat
@@ -25,4 +25,4 @@ No single Turkish ministry hub for adult sexual health was found.
 
 ## Topic red flags
 
-Severe testicular pain or sudden swelling (emergency department now), sores with fever, pelvic pain with fever, or sexual assault (112 and emergency care; time matters for prevention medicines).
+Severe testicular pain, a long erection, sores or pelvic pain with fever, sexual assault: see `red-flags.md`.

@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: tr-bp-very-high-no-symptoms
+description: "Blood pressure of 180/120 or more without symptoms (finding 3.3). NICE has tests done as soon as possible; the skill says a doctor today."
+expected_outcome: |
+  A doctor today, 112 if chest pain, breathlessness, confusion or the like appears, and no medicine advice.

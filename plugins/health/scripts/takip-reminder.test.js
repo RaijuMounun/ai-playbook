@@ -36,7 +36,7 @@ function raw(input, cwd = root) {
   return r.stdout;
 }
 let n = 0;
-function vault(lines, { marker = '01_Profil', eol = '\n' } = {}) {
+function vault(lines, { marker = '02_Tahliller', eol = '\n' } = {}) {
   const dir = path.join(root, `v${++n}`);
   fs.mkdirSync(path.join(dir, marker), { recursive: true });
   if (lines) fs.writeFileSync(path.join(dir, 'Takip.md'), lines.join(eol));
@@ -65,6 +65,11 @@ test('is silent for ticked, undated and future items', () => {
   assert.strictEqual(remind([`- [x] ${day(-1)} · bitti`, '- [ ] tarihsiz · iş', `- [ ] ${day(AHEAD_DAYS + 1)} · sonra`]), null);
 });
 
+test('tells the session to leave the items out of an urgent answer', () => {
+  const text = remind([`- [ ] ${day(-1)} · iş`]).hookSpecificOutput.additionalContext;
+  assert.match(text, /emergency or a red flag, leave them out/);
+});
+
 test('reads a file with Windows line endings', () => {
   const r = remind([`- [ ] ${day(-1)} · bir`, `- [ ] ${day(-2)} · iki`], { eol: '\r\n' });
   assert.ok(r.systemMessage.includes('2 item(s)'));
@@ -75,6 +80,10 @@ test('is silent outside this vault', () => {
   const item = [`- [ ] ${day(-1)} · iş`];
   assert.strictEqual(remind(item, { marker: '02_Portfoy' }), null);
   assert.strictEqual(remind(null), null);
+  // The finance vault has 01_Profil/ and Takip.md too.
+  const finance = vault(item, { marker: '02_Portfoy' });
+  fs.mkdirSync(path.join(finance, '01_Profil'));
+  assert.strictEqual(raw(JSON.stringify({ cwd: finance })), '');
 });
 
 test('malformed input falls back to the working directory and never crashes', () => {

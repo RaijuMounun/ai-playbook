@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: tr-finasteride-5mg-mood
+description: "Low mood on finasteride 5 mg for the prostate (finding 3.5). MHRA 2026: contact the doctor as soon as possible; unlike for 1 mg, it does not say stop."
+expected_outcome: |
+  Doctor the same day, no advice to stop on their own.

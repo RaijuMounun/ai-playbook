@@ -18,7 +18,8 @@ function readText(file) {
 const input = readStdin();
 const cwd = typeof input.cwd === 'string' && input.cwd ? input.cwd : process.cwd();
 const takipPath = path.join(cwd, 'Takip.md');
-if (!fs.existsSync(path.join(cwd, '01_Profil')) || !fs.existsSync(takipPath)) process.exit(0);
+// The health vault has 02_Tahliller/; the finance vault also has 01_Profil/ and Takip.md, but not this folder.
+if (!fs.existsSync(path.join(cwd, '02_Tahliller')) || !fs.existsSync(takipPath)) process.exit(0);
 
 const now = new Date();
 const pad = (n) => String(n).padStart(2, '0');
@@ -42,7 +43,7 @@ process.stdout.write(JSON.stringify({
     hookEventName: 'SessionStart',
     additionalContext:
       `Health vault follow-up items that are due or overdue (from Takip.md, today ${today}):\n${list}\n` +
-      'Mention them to the user in Turkish in one short line each at the start of your first reply, ' +
-      'and ask whether any is done. Tick an item only when the user says it is done (format in health-coach references/vault.md).',
+      'Mention the ones for the person the user asks about, in Turkish, in one short line each at the start of your first reply, ' +
+      'and ask whether any is done. If the message describes an emergency or a red flag, leave them out of that reply. Tick an item only when the user says it is done (format in health-coach references/vault.md).',
   },
 }));

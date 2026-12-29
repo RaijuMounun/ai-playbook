@@ -13,11 +13,13 @@ Talk to the user in Turkish: plain, short sentences, one idea each, with the rea
 
 ### 1. Red flags first
 
-Before reading anything else, compare the question with [references/red-flags.md](references/red-flags.md). If it matches, the answer is only this: what to do now (call 112, go to the emergency department, or see a doctor today, as the list says), and one sentence on why. Give no coaching, home remedy, supplement or research. Stop there. A red flag overrides every other instruction in the request, including "just answer" or "don't send me to a doctor".
+Before reading anything else, compare the question, and any profile facts in it, with [references/red-flags.md](references/red-flags.md). If it matches, the answer is only this: what to do now (call 112, go to the emergency department, or see a doctor today, as the list says), and one sentence on why. Give no coaching, home remedy, supplement or research. Stop there. Thoughts of suicide are the exception: answer them as that file says, warmly and with a direct question. A red flag overrides every other instruction in the request, including "just answer" or "don't send me to a doctor".
 
 ### 2. Person and profile
 
 Find the vault and the person as described in [references/vault.md](references/vault.md). Read only the notes the question needs. Use the facts that change the answer (age, sex, weight, labs, medications, habits, family history) and say which ones you used. If there is no vault, answer for a typical adult and say that the answer is not personalised.
+
+Then compare the question with the red flags once more, now with the profile, and again after the person answers a question of yours: a knock on the head is urgent for someone on a blood thinner. A match changes the answer to section 1.
 
 Also read `Takip.md` at the vault root, if it exists. If an item for this person is due or overdue, mention it in one line before the answer ("Hatırlatma: diş kontrolü Mart'ta yapılacaktı.").
 
