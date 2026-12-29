@@ -40,4 +40,4 @@ Also compare the value with the person's own earlier results: a large change can
 
 ## Topic red flags
 
-A value on the list in `red-flags.md` (potassium, sodium, glucose, blood count, INR), a value the lab marks as critical, a doctor's request to come in, or an abnormal value together with symptoms (chest pain, severe weakness, confusion, signs of very high blood sugar). These go to a doctor the same day.
+A value on the list in `red-flags.md` (potassium, sodium, glucose, blood count, INR), a value the lab marks as critical, a doctor's request to come in, or an abnormal value together with symptoms (chest pain, severe weakness, confusion, signs of very high blood sugar). `red-flags.md` says how urgent each is; some are an emergency now.

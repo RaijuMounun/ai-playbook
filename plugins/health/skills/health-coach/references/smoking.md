@@ -24,4 +24,4 @@ Sources checked 2026-11-13.
 
 ## Topic red flags
 
-Chest pain, coughing up blood, or breathlessness that is new or getting worse: see a doctor (chest pain → red-flags.md).
+Chest pain, coughing up blood, or breathlessness that is new or getting worse: see `red-flags.md`.

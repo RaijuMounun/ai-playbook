@@ -30,4 +30,4 @@ Sources checked 2026-11-13.
 
 ## Topic red flags
 
-Thoughts of suicide or self-harm with a plan or means, a recent attempt, hearing or seeing things others don't, not eating or sleeping for days, or mood changes after starting a medicine (for example finasteride): 112 for immediate danger, otherwise a doctor the same day.
+Thoughts of suicide or self-harm with a plan or means, a recent attempt, hearing or seeing things others don't, not eating or sleeping for days, or mood changes after starting a medicine (for example finasteride): see `red-flags.md`. A recent attempt is 112, also when the person feels calmer now.
