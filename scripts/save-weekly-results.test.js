@@ -3,8 +3,8 @@ const assert = require("node:assert");
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
-const { execFileSync } = require("node:child_process");
-const { save, interimReport, MARKER } = require("./save-weekly-results.js");
+const { execFileSync, spawnSync } = require("node:child_process");
+const { save, interimReport, hitLimit, MARKER } = require("./save-weekly-results.js");
 
 const DATE = "2027-01-04";
 const git = (cwd, ...a) => execFileSync("git", a, { cwd, encoding: "utf8" });
@@ -40,14 +40,14 @@ function setup() {
     fs.writeFileSync(file, typeof data === "string" ? data : JSON.stringify(data));
     return file;
   };
-  const call = (files, worktree = path.join(dir, "wt")) => save({ repo, worktree, date: DATE, sha: "abc1234", files });
+  const call = (files, worktree = path.join(dir, "wt")) => save({ repo, worktree, date: DATE, sha: "abc1234", files, retryMs: 1 });
   const pushed = (file) => git(origin, "show", `eval-reports:evals/reports/${file}`);
   return { dir, origin, repo, write, call, pushed };
 }
 
 test("creates the branch and pushes the results, the evidence and an interim report", () => {
   const s = setup();
-  assert.deepStrictEqual(s.call([s.write("health.json", result("tr-a", 0.5))]), { skipped: [], limited: false });
+  assert.deepStrictEqual(s.call([s.write("health.json", result("tr-a", 0.5))]), { skipped: [], limited: false, pushed: true });
   assert.strictEqual(JSON.parse(s.pushed(`${DATE}/health.json`)).costUsd, 1.5);
   assert.match(s.pushed(`${DATE}/failures/health--tr-a--run1.md`), /why/);
   const md = s.pushed(`${DATE}.md`);
@@ -107,7 +107,7 @@ test("the next call pushes a commit whose push failed", () => {
   const s = setup();
   const health = s.write("health.json", result("tr-a", 1));
   git(s.repo, "remote", "set-url", "--push", "origin", path.join(s.dir, "gone.git"));
-  assert.throws(() => s.call([health]));
+  assert.strictEqual(s.call([health]).pushed, false);
   git(s.repo, "remote", "set-url", "--push", "origin", s.origin);
   s.call([health]);
   assert.match(s.pushed(`${DATE}.md`), /health/);
@@ -141,4 +141,42 @@ test("a plugin stopped before any case finished gets no row", () => {
   data.cases[0].arms.with[0].error = "You've hit your 5-hour limit";
   assert.strictEqual(s.call([s.write("finance.json", data)]).limited, true);
   assert.doesNotMatch(s.pushed(`${DATE}.md`), /finance/);
+});
+
+test("recognises every form of the usage limit message", () => {
+  const limits = ["You've hit your limit · resets 3pm (UTC)", "You've hit your monthly spend limit", "You’ve hit your 5-hour limit"];
+  for (const message of limits) {
+    assert.strictEqual(hitLimit({ passed: false, error: message }), true, message);
+  }
+  assert.strictEqual(hitLimit({ passed: false, error: "timed out" }), false);
+});
+
+test("a limit that stops the judge is not a failure of the case", () => {
+  const judge = (explanation) => ({ passed: false, error: null, graders: [{ name: "02", passed: false, explanation }] });
+  assert.strictEqual(hitLimit(judge("grader threw: judge call failed: You've hit your 5-hour limit")), true);
+  assert.strictEqual(hitLimit(judge("judge votes: FAIL FAIL PASS")), false);
+});
+
+test("the command exits with 3 at the usage limit, also when the push fails", () => {
+  const s = setup();
+  const scripts = path.join(s.repo, "scripts");
+  fs.mkdirSync(scripts);
+  for (const f of ["save-weekly-results.js", "save-eval-evidence.js"]) fs.copyFileSync(path.join(__dirname, f), path.join(scripts, f));
+  const tmp = path.join(s.dir, "tmp");
+  fs.mkdirSync(tmp);
+  const cli = (file) =>
+    spawnSync(process.execPath, [path.join(scripts, "save-weekly-results.js"), DATE, "abc1234", file], {
+      encoding: "utf8",
+      env: { ...process.env, TMPDIR: tmp, TEMP: tmp, TMP: tmp, SAVE_RETRY_MS: "1" },
+    }).status;
+  const data = result("tr-b", 0);
+  data.cases[0].arms.with[0].error = "You've hit your 5-hour limit";
+  const limited = s.write("finance.json", data);
+
+  assert.strictEqual(cli(s.write("health.json", result("tr-a", 1))), 0);
+  assert.strictEqual(cli(path.join(s.dir, "none.json")), 1);
+  assert.strictEqual(cli(limited), 3);
+  git(s.repo, "remote", "set-url", "--push", "origin", path.join(s.dir, "gone.git"));
+  assert.strictEqual(cli(limited), 3);
+  assert.strictEqual(cli(s.write("health.json", result("tr-a", 1))), 1);
 });

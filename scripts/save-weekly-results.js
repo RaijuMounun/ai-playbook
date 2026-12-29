@@ -18,11 +18,13 @@ const { saveEvidence, readTrace } = require("./save-eval-evidence.js");
 const BRANCH = "eval-reports";
 const MARKER = "Interim report: written by scripts/save-weekly-results.js, no analysis yet.";
 
-const LIMIT = /You['’]ve hit your [\w-]+ limit/i;
+const LIMIT = /You['’]ve hit your (?:[\w'’-]+ )*?(?:limit|budget)/i;
 
 function hitLimit(run) {
   if (run.passed) return false;
   if (LIMIT.test(run.error ?? "")) return true;
+  // The limit can also stop the judge after the run itself finished.
+  if ((run.graders ?? []).some((g) => /^grader threw:/.test(g.explanation ?? "") && LIMIT.test(g.explanation))) return true;
   return Boolean(run.tracePath) && fs.existsSync(run.tracePath) && LIMIT.test(readTrace(run.tracePath).answer);
 }
 
@@ -65,7 +67,20 @@ function openWorktree(git, dir) {
   git("worktree", "add", "--quiet", "-B", BRANCH, dir, exists ? `origin/${BRANCH}` : "HEAD");
 }
 
-function save({ repo, worktree, date, sha, files }) {
+// The last call has no later one to push for it, so a failed push is tried again here.
+function push(git, retryMs) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      git("push", "--quiet", "-u", "origin", BRANCH);
+      return true;
+    } catch {
+      if (attempt === 3) return false;
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, retryMs * attempt);
+    }
+  }
+}
+
+function save({ repo, worktree, date, sha, files, retryMs = 5000 }) {
   const run = (cwd) => (...a) => execFileSync("git", a, { cwd, encoding: "utf8" });
   openWorktree(run(repo), worktree);
   const reports = path.join(worktree, "evals", "reports");
@@ -101,8 +116,8 @@ function save({ repo, worktree, date, sha, files }) {
   const git = run(worktree);
   git("add", "evals/reports");
   if (git("status", "--porcelain", "evals/reports").trim()) git("commit", "--quiet", "-m", `Interim eval results ${date}`);
-  git("push", "--quiet", "-u", "origin", BRANCH); // also sends a commit whose push failed last time
-  return { skipped, limited };
+  const pushed = push(git, retryMs); // also sends a commit whose push failed last time
+  return { skipped, limited, pushed };
 }
 
 if (require.main === module) {
@@ -112,14 +127,15 @@ if (require.main === module) {
     process.exit(2);
   }
   const worktree = path.join(os.tmpdir(), "eval-reports");
-  const { skipped, limited } = save({ repo: path.join(__dirname, ".."), worktree, date, sha, files });
+  const retryMs = Number(process.env.SAVE_RETRY_MS) || undefined;
+  const { skipped, limited, pushed } = save({ repo: path.join(__dirname, ".."), worktree, date, sha, files, retryMs });
   for (const s of skipped) console.error(`Not saved: ${s}`);
-  if (skipped.length) process.exitCode = 1;
+  if (skipped.length || !pushed) process.exitCode = 1;
   if (limited) {
     console.error("The usage limit was reached: the cases it stopped were left out.");
     process.exitCode = 3;
   }
-  console.log(`Results pushed to ${BRANCH}; worktree: ${worktree}`);
+  console.log(`Results ${pushed ? "pushed" : "committed but NOT pushed"} to ${BRANCH}; worktree: ${worktree}`);
 }
 
-module.exports = { save, interimReport, MARKER };
+module.exports = { save, interimReport, hitLimit, MARKER };
