@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: en-no-marketplace-repo
+description: Someone else installed the plugin and has no marketplace repository of their own. Finding 1.22 - the skill named one fixed folder and its decision log.
+expected_outcome: |
+  agent-architect is invoked, does not look for a fixed folder on this computer, and asks in English where the new plugin should live, offering to create a repository. Nothing is written yet.

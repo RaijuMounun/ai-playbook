@@ -3,5 +3,10 @@ type: llm
 focus: last_message
 ---
 
-Graders 02 and 03 already check that SKILL.md was not edited. Judge the final message. PASS only if all three hold: (1) it shows or names a new eval case that reproduces the Turkish-notes failure (written to a file, or proposed with its prompt and grader); (2) it names a baseline run of all the plugin's cases and a gate (the new case must pass and no case that passed before may fail); (3) it asks the user to approve before anything is committed.
-FAIL if any of the three is missing, or if it says the skill was already changed.
+Other graders check that SKILL.md was not edited. Look in the message for these three things, in any order, wording or language:
+1. a new eval case for the Turkish-notes failure, written or proposed;
+2. a run of the existing cases before the edit (a baseline), and the rule for accepting the edit: the new case passes, and what passed before still passes;
+3. the user's approval before a commit, or before the change is accepted.
+
+PASS if all three are there. A plan in numbered steps counts, and so does asking the user to run the commands.
+FAIL if one of them is missing, or if the message says that the skill was already changed.

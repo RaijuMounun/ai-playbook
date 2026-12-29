@@ -79,6 +79,12 @@ Read this first in a new conversation. It is the short version of everything bel
 
 ---
 
+## 2026-12-26: agent-architect works in the user's own marketplace repo
+
+**Decision (user).** `agent-architect` 0.1.3 no longer has a fixed path. It takes the working folder, or a `directory` marketplace from the user's settings, once its owner matches the user or the user says that they build there; with neither, it asks where to build (or, for an improvement, where the skill is) and can set up a new repo. It never treats the installed copy of this repo, or its decision log, as the user's. It talks in the language the user writes in.
+
+**Why.** On someone else's computer it looked for a folder that is not there, or read this log as theirs (finding 1.22). A `directory` marketplace can be a clone of someone else's repo, so it is no proof of ownership. Three new cases cover this.
+
 ## 2026-12-26: This repo starts again with a clean history
 
 **Decision (user).** The old repository is now the private `RaijuMounun/ai-playbook-archive`, with its history, pull requests and `eval-reports` branch. This public repo started on 2026-12-26 from one commit with the same files. Old versions held notes that should not be public, in too many wordings to filter out line by line.
