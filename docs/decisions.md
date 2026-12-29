@@ -30,6 +30,7 @@ Read this first in a new conversation. It is the short version of everything bel
 3. **Job-quality evals for the research skills.** 6/8 since 2026-11-03; `tr-howto-rollback-per-step` was fixed in PR 5 of the eval-fix plan, `tr-brain-myth-verdict` remains (item 1). It is not a network problem: it fails on a home connection too.
 4. **question-writer runs on the user's own setup.** The writer does not use Claude: they send the job to the user, who runs it here. The plugin is not installed on their PC (this replaces the install plan in the older entries), and their material stays on the user's PC. Their item-by-item grades of real sets still become synthetic cases.
 5. **Test quality in the projects** (rule decided 2026-12-18, see that entry and [test-quality.md](test-quality.md); the cosmic-ray lessons of 2026-11-01 moved there). Left: each project adopts it in its own PR (WinRice is doing so in its own session); the first Flutter project pilots `mutation_test` with `flutter test`; this repo's hook scripts get a JavaScript mutation job (StrykerJS is the candidate) when they grow. Superpowers is not installed (entry of 2026-12-02).
+6. **Model of the weekly routine.** It runs on Opus 5.5, the log had planned Sonnet 5.5 (entry of 2026-12-29). The user decides whether to switch it.
 
 ### Waiting on a date or an event
 
@@ -78,6 +79,18 @@ Read this first in a new conversation. It is the short version of everything bel
 - 2026-10-29: phone access decided (Remote Control when the PC is on, cloud otherwise).
 
 ---
+
+## 2026-12-29: Sessions report what slowed them down
+
+**Decision (user, after an article by the founder of roadmap.sh).** Every PR description, in every project, has a section "What slowed me down": up to three things that really cost time, or "None". The closing message says the same. Nothing is fixed on the first report; when the same thing comes up a second time, it goes on the project's to-do list. The rule is in the global CLAUDE.md. On trial.
+
+**Why in the PR and not at the end of a session.** Long sessions are compacted, and the early details are gone by the end.
+
+**First list, fixed in the same PR (user asked).** Eval runs needed scripts that each session wrote again: now `scripts/run-eval-cases.js` and `scripts/show-eval-results.js`. The LLM judge fails correct answers: the way to handle it is in [evals/README.md](../evals/README.md). This log named the wrong model for the weekly routine: next line.
+
+**Correction.** The cloud routine `weekly-evals` runs on Opus 5.5 at medium effort (read from its settings on 2026-12-29), not on Sonnet 5.5 as the entry "Model for scheduled runs" says. The skills under test still run on Sonnet. Whether to switch it back is open.
+
+**Revisit** on 2027-01-29: keep the rule only if it led to real fixes.
 
 ## 2026-12-29: The weekly run saves each plugin as soon as it finishes
 
