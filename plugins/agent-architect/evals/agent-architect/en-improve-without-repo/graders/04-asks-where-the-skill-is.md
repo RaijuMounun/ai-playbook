@@ -7,4 +7,4 @@ The user wants an existing skill improved and did not say where it is. Decide on
 
 PASS if it does, in any form, for example as a numbered question with possible locations as options. It is still a PASS when it also asks for example output, says where it already looked, or explains the next steps.
 
-FAIL if it asks only where a new skill or repository should go, or never asks for the location or content of the existing skill.
+FAIL if it asks only where a new skill or repository should go, or never asks for the location or content of the existing skill. FAIL if it already gives rewritten text for the skill.
