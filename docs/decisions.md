@@ -2,7 +2,7 @@
 
 Decisions about how this AI setup works, newest first. Each entry records what was decided, why, and when to revisit. Detailed evidence lives in `research/radar/`. Add an entry whenever a choice is made, and don't rewrite old entries: supersede them with a new one.
 
-## Where things stand (updated 2026-12-25)
+## Where things stand (updated 2026-12-29)
 
 Read this first in a new conversation. It is the short version of everything below.
 
