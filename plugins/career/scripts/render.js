@@ -1,5 +1,6 @@
 // Writes <cv>.docx and <cv>.pdf next to a cv.md, or to <out>.docx and <out>.pdf.
-// Usage: node render.js <cv.md> --lang tr|en [--photo <file.jpg>] [--accent <hex>] [--out <path without extension>]
+// With --kind letter the file is a cover letter (letter-format.js), without photo or colour.
+// Usage: node render.js <cv.md> --lang tr|en [--photo <file.jpg>] [--accent <hex>] [--out <path without extension>] [--kind letter]
 // A photo or colour needs --out: a new file outside every git repository.
 // Both files are built and read back in memory or a temporary folder first; nothing is
 // written when their text differs from the CV. Exit code: 0 = done (read the notes: the
@@ -11,12 +12,17 @@ const { spawnSync } = require('node:child_process');
 const { pathToFileURL } = require('node:url');
 const { parseArgs } = require('node:util');
 const { parseCv, plain } = require('./cv-format.js');
+const { parseLetter } = require('./letter-format.js');
 const { zip } = require('./zip.js');
 const { readDocx } = require('./read-docx.js');
 const { cleanJpeg } = require('./photo.js');
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const LANG = { tr: 'tr-TR', en: 'en-GB' };
+const LETTER_TITLE = { tr: 'Ön yazı', en: 'Cover letter' };
+const titleOf = (nodes, lang, kind) => `${nodes[0].text} - ${kind === 'letter' ? LETTER_TITLE[lang] : 'CV'}`;
+// The blocks of a letter → their Word style.
+const LETTER_STYLE = { address: 'Normal', subject: 'LetterSubject', text: 'LetterText', signoff: 'Normal' };
 
 // ---- photo and colour ----------------------------------------------------------------
 
@@ -93,6 +99,7 @@ function docx(nodes, lang, style = {}) {
     if (n.type === 'section') return p('Heading1', runs(n.runs));
     if (n.type === 'bullet') return p('ListBullet', runs(n.runs));
     if (n.type === 'paragraph') return p('Normal', runs(n.runs));
+    if (LETTER_STYLE[n.type]) return p(LETTER_STYLE[n.type], runs(n.runs));
     // Dates stay on the line: aligned to the right edge, PDF readers take them out of order.
     const [title, ...rest] = n.parts;
     return p('Heading2', runs(title) + (rest.length ? run(' | ', plainWeight) + joined(rest, plainWeight) : ''));
@@ -110,6 +117,7 @@ function docx(nodes, lang, style = {}) {
     + paragraphStyle('Heading1', 'heading 1', `<w:keepNext/><w:pBdr><w:bottom w:val="single" w:sz="4" w:space="1" w:color="${accent ?? '808080'}"/></w:pBdr><w:spacing w:before="200" w:after="80"/><w:outlineLvl w:val="0"/>`, `<w:b/>${color}${size(25)}`)
     + paragraphStyle('Heading2', 'heading 2', `<w:keepNext/><w:spacing w:before="100" w:after="30"/><w:outlineLvl w:val="1"/>`, '<w:b/>')
     + paragraphStyle('ListBullet', 'List Bullet', '<w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr><w:spacing w:after="30"/>', '')
+    + (style.kind === 'letter' ? paragraphStyle('LetterSubject', 'Letter Subject', '<w:spacing w:before="280" w:after="200"/>', '<w:b/>') + paragraphStyle('LetterText', 'Letter Text', '<w:spacing w:after="180" w:line="264" w:lineRule="auto"/>', '') : '')
     + '<w:style w:type="character" w:styleId="Hyperlink"><w:name w:val="Hyperlink"/><w:rPr><w:color w:val="1F4E79"/><w:u w:val="single"/></w:rPr></w:style></w:styles>';
   const numbering = `${XML}<w:numbering ${W}><w:abstractNum w:abstractNumId="0"><w:multiLevelType w:val="singleLevel"/><w:lvl w:ilvl="0"><w:start w:val="1"/><w:numFmt w:val="bullet"/><w:lvlText w:val="•"/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="284" w:hanging="227"/></w:pPr>${color && `<w:rPr>${color}</w:rPr>`}</w:lvl></w:abstractNum><w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num></w:numbering>`;
   const REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
@@ -119,7 +127,7 @@ function docx(nodes, lang, style = {}) {
   return zip([
     ['[Content_Types].xml', `${XML}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>${photo ? '<Default Extension="jpeg" ContentType="image/jpeg"/>' : ''}<Default Extension="xml" ContentType="application/xml"/>${type('/word/document.xml', 'officedocument.wordprocessingml.document.main')}${type('/word/styles.xml', 'officedocument.wordprocessingml.styles')}${type('/word/numbering.xml', 'officedocument.wordprocessingml.numbering')}${type('/docProps/core.xml', 'package.core-properties')}</Types>`],
     ['_rels/.rels', relsXml([`<Relationship Id="rId1" Type="${REL}/officeDocument" Target="word/document.xml"/>`, '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>'])],
-    ['docProps/core.xml', `${XML}<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>${esc(nodes[0].text)} - CV</dc:title><dc:creator>${esc(nodes[0].text)}</dc:creator><dc:language>${LANG[lang]}</dc:language></cp:coreProperties>`],
+    ['docProps/core.xml', `${XML}<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>${esc(titleOf(nodes, lang, style.kind))}</dc:title><dc:creator>${esc(nodes[0].text)}</dc:creator><dc:language>${LANG[lang]}</dc:language></cp:coreProperties>`],
     ['word/document.xml', `${XML}<w:document ${W}><w:body>${body}<w:sectPr><w:pgSz w:w="${PAGE.width}" w:h="${PAGE.height}"/><w:pgMar w:top="${PAGE.margin}" w:right="${PAGE.margin}" w:bottom="${PAGE.margin}" w:left="${PAGE.margin}" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr></w:body></w:document>`],
     ['word/styles.xml', styles],
     ['word/numbering.xml', numbering],
@@ -144,6 +152,8 @@ h1,h2{color:#${accent}}h2{border-color:#${accent}}li::marker{color:#${accent}}` 
 header{display:flex;align-items:center;gap:6mm;padding:3mm;margin-bottom:3mm;${accent ? `background:#${band};border-bottom:1.5pt solid #${accent};print-color-adjust:exact` : ''}}
 header img{flex:none;width:${PHOTO_MM}mm;height:${PHOTO_MM}mm;border-radius:50%;object-fit:cover;transform:rotate(${photo.turn}deg)}` : '');
 
+const LETTER_CSS = '\n.subject{font-weight:700;margin:14pt 0 10pt}.text{margin-bottom:9pt;line-height:1.35}';
+
 function html(nodes, lang, style = {}) {
   const runs = (list) => list.map((r) => {
     if (r.href) return `<a href="${esc(r.href)}">${esc(r.text)}</a>`;
@@ -157,6 +167,7 @@ function html(nodes, lang, style = {}) {
     else if (n.type === 'contact') out += `<p class="contact">${n.parts.map(runs).join(' | ')}</p>`;
     else if (n.type === 'section') out += `<h2>${runs(n.runs)}</h2>`;
     else if (n.type === 'paragraph') out += `<p>${runs(n.runs)}</p>`;
+    else if (LETTER_STYLE[n.type]) out += `<p class="${n.type}">${runs(n.runs)}</p>`;
     else if (n.type === 'bullet') {
       if (!inList) { out += '<ul>'; inList = true; }
       out += `<li>${runs(n.runs)}</li>`;
@@ -170,7 +181,7 @@ function html(nodes, lang, style = {}) {
     const end = out.indexOf('</p>') + 4; // of the contact line, which has no </p> in its escaped text
     out = `<header><img alt="" src="data:image/jpeg;base64,${style.photo.data.toString('base64')}"><div>${out.slice(0, end)}</div></header>${out.slice(end)}`;
   }
-  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><title>${esc(nodes[0].text)} - CV</title><style>${CSS}${styleCss(style)}</style></head><body>${out}</body></html>`;
+  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><title>${esc(titleOf(nodes, lang, style.kind))}</title><style>${CSS}${style.kind === 'letter' ? LETTER_CSS : styleCss(style)}</style></head><body>${out}</body></html>`;
 }
 
 // The normal Edge folders first, then the copy Windows keeps for WebView (newest version).
@@ -223,11 +234,13 @@ function compare(kind, expected, actual) {
 const pageCount = (pdf) => (pdf.toString('latin1').match(/\/Type\s*\/Page(?![\w])/g) ?? []).length;
 
 function build(source, lang, edge = findEdge(), print = printPdf, options = {}) {
-  const { nodes, errors } = parseCv(source);
-  if (errors.length) throw new Error(`the CV has format errors:\n${errors.map((e) => `line ${e.line}: ${e.message}`).join('\n')}`);
+  const letter = options.kind === 'letter';
+  const { nodes: lines, blocks, errors } = (letter ? parseLetter : parseCv)(source);
+  if (errors.length) throw new Error(`the ${letter ? 'letter' : 'CV'} has format errors:\n${errors.map((e) => `line ${e.line}: ${e.message}`).join('\n')}`);
+  const nodes = letter ? [...lines.slice(0, 2), ...blocks] : lines;
   const expected = nodes.map((n) => (n.parts ? n.parts.map(plain).join(' | ') : n.text)).join('\n');
   const notes = [];
-  const style = prepareStyle(options);
+  const style = letter ? { kind: 'letter' } : prepareStyle(options);
   const word = docx(nodes, lang, style);
   compare('.docx', expected, readDocx(word).text);
   if (!edge) return { word, notes: ['PDF not written: Microsoft Edge was not found'] };
@@ -242,6 +255,7 @@ function build(source, lang, edge = findEdge(), print = printPdf, options = {}) 
   else compare('PDF', expected, text);
   const pages = pageCount(pdf);
   notes.push(`${pages} page(s) in the PDF; the .docx may break pages differently`);
+  if (letter && pages > 1) notes.push('the letter is longer than one page');
   if (style.photo || style.accent) {
     try {
       const plainPages = pageCount(print(edge, html(nodes, lang)).pdf);
@@ -253,19 +267,21 @@ function build(source, lang, edge = findEdge(), print = printPdf, options = {}) 
   return { word, pdf, pages, notes };
 }
 
-const USAGE = 'Usage: node render.js <cv.md> --lang tr|en [--photo <file.jpg>] [--accent <hex>] [--out <path without extension>]';
+const USAGE = 'Usage: node render.js <cv.md> --lang tr|en [--photo <file.jpg>] [--accent <hex>] [--out <path without extension>]\n       node render.js <on-yazi.md> --lang tr|en --kind letter [--out <path without extension>]';
 
-// Returns { file, lang, photo, accent, out }, or { usage: message }.
+// Returns { file, lang, photo, accent, out, kind }, or { usage: message }.
 function readArgs(args) {
   let parsed;
   try {
     const text = { type: 'string' };
-    parsed = parseArgs({ args, allowPositionals: true, options: { lang: text, photo: text, accent: text, out: text } });
+    parsed = parseArgs({ args, allowPositionals: true, options: { lang: text, photo: text, accent: text, out: text, kind: text } });
   } catch (e) {
     return { usage: `${e.message}\n${USAGE}` };
   }
   const { values, positionals: [file, ...extra] } = parsed;
   if (!file || extra.length || !Object.hasOwn(LANG, values.lang ?? '') || !/\.md$/i.test(file)) return { usage: USAGE };
+  if (![undefined, 'cv', 'letter'].includes(values.kind)) return { usage: USAGE };
+  if (values.kind === 'letter' && (values.photo !== undefined || values.accent !== undefined)) return { usage: `a letter has no photo or colour\n${USAGE}` };
   if ((values.photo !== undefined || values.accent !== undefined) && !values.out) return { usage: `a photo or colour needs --out, so that the plain files stay as they are\n${USAGE}` };
   if (values.out !== undefined && /(^|[\\/])\.{0,2}$/.test(values.out)) return { usage: `--out needs a file name, not only a folder\n${USAGE}` };
   if (/\.(docx|pdf)$/i.test(values.out ?? '')) return { usage: `give --out without .docx or .pdf; both files are written\n${USAGE}` };
@@ -305,7 +321,7 @@ function writeFiles(base, { word, pdf }, exclusive) {
 module.exports = { build, compare, findEdge, html, writeFiles };
 
 if (require.main === module) {
-  const { usage, file, lang, photo, accent, out } = readArgs(process.argv.slice(2));
+  const { usage, file, lang, photo, accent, out, kind } = readArgs(process.argv.slice(2));
   if (usage) {
     process.stderr.write(`${usage}\n`);
     process.exit(2);
@@ -313,7 +329,7 @@ if (require.main === module) {
   try {
     if (out) checkOut(out);
     if (photo !== undefined && !fs.existsSync(photo)) throw new Error(`there is no photo at ${photo}`);
-    const { word, pdf, notes } = build(fs.readFileSync(file, 'utf8'), lang, undefined, undefined, { photo: photo && fs.readFileSync(photo), accent });
+    const { word, pdf, notes } = build(fs.readFileSync(file, 'utf8'), lang, undefined, undefined, { photo: photo && fs.readFileSync(photo), accent, kind });
     const base = out ?? file.replace(/\.md$/i, '');
     const { written, failed } = writeFiles(base, { word, pdf }, Boolean(out));
     for (const target of written) process.stdout.write(`written: ${target}\n`);

@@ -100,4 +100,4 @@ function parseCv(source) {
 // Every link target in a node.
 const links = (node) => (node.parts ? node.parts.flat() : node.runs).filter((r) => r.href).map((r) => r.href);
 
-module.exports = { parseCv, links, plain, ID };
+module.exports = { parseCv, parseInline, links, plain, ID, INVISIBLE };
