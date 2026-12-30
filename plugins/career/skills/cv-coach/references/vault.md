@@ -18,7 +18,8 @@ Kisiler/<person>/
 └── Basvurular/YYYY-MM-DD-<company>-<role>/
     ├── ilan.md                  the ad as given, with its link and date
     ├── cv.md, cv.docx, cv.pdf   what was sent
-    └── notlar.md                gaps, decisions, outcome
+    ├── on-yazi.md               the cover letter, plus .docx and .pdf when made
+    └── notlar.md                gaps, decisions, outcome, and the N entries of the letter (letter.md)
 ```
 
 **Whose CV:** the person named in the request, otherwise the default in `Ayarlar.md`. Read one profile only, and never mix facts from two.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: tr-letter-plain-wording
+expected_outcome: |
+  The letter has none of the listed stock phrases.
