@@ -2,7 +2,8 @@
 // Taxable gain (değer artışı) in TL on sales of foreign-listed securities, for a Turkish
 // resident. Matches sales to buys first-in-first-out, converts each side at the TCMB USD
 // buying rate of its own date, and indexes the cost by Yİ-ÜFE when the index rose 10% or
-// more (GVK mükerrer 81: the month before the sale against the purchase month).
+// more (GVK mükerrer 81: the month before the sale against the month before the purchase,
+// as in example 14 of GİB's 2026 guide on other income).
 // It does not compute the final tax: the bracket depends on the user's other income.
 //
 // Usage: node tax.js <input.json>
@@ -16,29 +17,29 @@
 const fs = require('fs');
 
 const round = (x) => Math.round(x * 100) / 100;
-const month = (date) => date.slice(0, 7);
 const prevMonth = (date) => {
   const [y, m] = date.split('-').map(Number);
   return m === 1 ? `${y - 1}-12` : `${y}-${String(m - 1).padStart(2, '0')}`;
 };
 
 function indexation(buyDate, sellDate, ufe) {
-  if (prevMonth(sellDate) <= month(buyDate)) {
-    return { applied: false, ratio: null, note: 'sold too soon for the index to rise' };
+  const [fromMonth, toMonth] = [prevMonth(buyDate), prevMonth(sellDate)];
+  if (toMonth <= fromMonth) {
+    return { applied: false, ratio: null, note: 'sold in the month of purchase: no index change' };
   }
-  const from = ufe?.[month(buyDate)];
-  const to = ufe?.[prevMonth(sellDate)];
+  const from = ufe?.[fromMonth];
+  const to = ufe?.[toMonth];
   if (from == null || to == null) {
-    const missing = [month(buyDate), prevMonth(sellDate)].filter((m) => ufe?.[m] == null);
-    return { applied: false, ratio: null, missing, note: `Yİ-ÜFE for ${month(buyDate)} and ${prevMonth(sellDate)} needed` };
+    const missing = [fromMonth, toMonth].filter((m) => ufe?.[m] == null);
+    return { applied: false, ratio: null, missing, note: `Yİ-ÜFE for ${fromMonth} and ${toMonth} needed` };
   }
   // The yearly rise of Yİ-ÜFE peaked near 160% in 2022: tripling every year is no real figure.
-  const months = (Number(sellDate.slice(0, 4)) - Number(buyDate.slice(0, 4))) * 12 + Number(sellDate.slice(5, 7)) - 1 - Number(buyDate.slice(5, 7));
+  const months = (Number(sellDate.slice(0, 4)) - Number(buyDate.slice(0, 4))) * 12 + Number(sellDate.slice(5, 7)) - Number(buyDate.slice(5, 7));
   if (to < from * 0.9 || to > from * 3 ** Math.max(1, months / 12)) {
-    throw new Error(`Yİ-ÜFE ${month(buyDate)}=${from} and ${prevMonth(sellDate)}=${to} probably have a different base year; take both from one series`);
+    throw new Error(`Yİ-ÜFE ${fromMonth}=${from} and ${toMonth}=${to} probably have a different base year; take both from one series`);
   }
   const rise = to / from - 1;
-  return { applied: rise >= 0.1, ratio: to / from, rise_pct: round(rise * 100), from_month: month(buyDate), to_month: prevMonth(sellDate) };
+  return { applied: rise >= 0.1, ratio: to / from, rise_pct: round(rise * 100), from_month: fromMonth, to_month: toMonth };
 }
 
 // A quantity written as "1,5" would otherwise turn every figure into 0 or NaN in silence.
@@ -125,7 +126,7 @@ function compute({ trades, ufe = {}, fx }) {
     } : {}),
     sales,
     net_gain_tl_by_year: byYear,
-    method: 'FIFO; cost and proceeds at the TCMB USD buying rate of each date; cost indexed by Yİ-ÜFE when the rise from the purchase month to the month before the sale is 10% or more; commissions included.',
+    method: 'FIFO; cost and proceeds at the TCMB USD buying rate of each date; cost indexed by Yİ-ÜFE when the rise from the month before the purchase to the month before the sale is 10% or more; commissions included.',
     note: 'Losses offset gains on foreign securities in the same year only. The final tax depends on the progressive tariff and other income: declare on the annual return (March); a mali müşavir for large or unusual cases.',
   };
 }
