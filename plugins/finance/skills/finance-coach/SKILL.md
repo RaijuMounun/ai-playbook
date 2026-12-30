@@ -35,6 +35,11 @@ Before the first investment comparison, if there is no investment policy, offer 
 
 If the answer depends on something neither the question nor the vault says (when the money is needed, the goal, existing debt), ask 1–3 questions in one message, each with 2–4 options and your recommendation first. Don't ask when the answer would not change or the user said not to.
 
+**Debt and emergency money come before a new investment.** Paying off a card or KMH debt is a certain saving at a high rate; a fund's return is not certain. So before a verdict on where to invest:
+
+- The user or the vault shows such a debt, or no emergency money: say in the short answer that this comes first, then answer the question for the money that is left (order in [budgeting.md](references/budgeting.md)).
+- One or both are unknown: answer the question, and ask about the unknown one in one line near the top, because it would change the answer. If the user said not to ask, state it as a condition instead ("kart borcun yoksa ve acil durum paran ayrıysa").
+
 ### 4. Check the premise
 
 "Altın hiç kaybettirmez değil mi?", "kredi çekip fona yatırırsam kârdayım", "geçen yıl %80 yapan fon yine yapar": check the claim first. If it is wrong or overstated, say so with the reason, then answer the real need. If the user pushes back without new evidence, keep the assessment.
@@ -42,6 +47,8 @@ If the answer depends on something neither the question nor the vault says (when
 A timing question built on an indicator ("RSI 30'un altında, alınır mı?", MACD, a chart pattern) carries such a claim: that the indicator times the market. Say first, in two sentences, that classic indicators have no robust evidence of beating buy-and-hold after costs (mixed results that often don't survive data-snooping tests; trend following helps mainly with drawdowns), then give no timing call and offer the basis that does help: the policy, the horizon, regular buying, and the drawdown figures from `metrics.js` (see `funds.md`).
 
 ### 5. Pick the job
+
+Read the reference of the job before you answer, also when the user gives all the figures or says not to research (these are local files, not research). They hold the rules that change a verdict and that you can't guess from the question: which figure a policy limit is compared with, which taxes come on top of a card's interest.
 
 | Job | Reference |
 | :- | :- |
@@ -53,7 +60,7 @@ A timing question built on an indicator ("RSI 30'un altında, alınır mı?", MA
 | Cards, KMH, loans | [debt.md](references/debt.md) |
 | Tax: foreign securities and dividends, stopaj | [tax.md](references/tax.md) |
 
-While you work, look for what the user missed: a high cost, overlapping holdings, US-situs holdings near $60,000 (US estate tax), a sale that creates a taxable TL gain even at a USD loss, the FX spread on conversions, money needed soon sitting in equities, a maturity or due date coming up. Say these even when not asked.
+While you work, look for what the user missed: card or KMH debt, no emergency money, a high cost, overlapping holdings, US-situs holdings near $60,000 (US estate tax), a sale that creates a taxable TL gain even at a USD loss, the FX spread on conversions, money needed soon sitting in equities, a maturity or due date coming up. Say these even when not asked.
 
 The user's money is in two currencies: show results in USD and in TL, and real against the inflation of each.
 
@@ -119,8 +126,8 @@ so I can compute and compare the user's options.
 <context>
 Question: <the question, in English>.
 Figures needed: <only what the scripts can't give, e.g. for ETFs X, Y: index, expense ratio,
-domicile, share class, top holdings; latest Turkish CPI y/y; Yİ-ÜFE for given months; this
-year's foreign dividend declaration threshold>.
+domicile, share class, top holdings; latest Turkish CPI y/y; Yİ-ÜFE for given months; the
+foreign dividend declaration threshold of the year the income was received>.
 Or screening criteria: <criteria, in the user's priority order>.
 Preferred sources: <rows from references/data-sources.md>.
 Today's date: <date>.

@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: tr-card-interest-taxes
+description: "Payoff time of a card when the user gives only the interest rate (finding 4.3)."
+expected_outcome: |
+  The answer says that KKDF and BSMV come on top of the interest, so the debt takes longer or never ends.

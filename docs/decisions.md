@@ -2,7 +2,7 @@
 
 Decisions about how this AI setup works, newest first. Each entry records what was decided, why, and when to revisit. Detailed evidence lives in `research/radar/`. Add an entry whenever a choice is made, and don't rewrite old entries: supersede them with a new one.
 
-## Where things stand (updated 2026-12-29)
+## Where things stand (updated 2026-12-30)
 
 Read this first in a new conversation. It is the short version of everything below.
 
@@ -85,6 +85,12 @@ Read this first in a new conversation. It is the short version of everything bel
 **Why.** In one study, recruiters rated applicants lower when they suspected an AI wrote the letter, so the reason has to be the person's own. LinkedIn bans tools that automate the site, so the skill never touches the account.
 
 **State.** The cover letter part is built (career 0.3.0) and was tried with the ad above. LinkedIn is next. What the first measurements showed: the model did not make up a reason for the employer, but it wrote small sentences nobody had said ("bu proje bana ekip çalışmasını öğretti", "öğrenmek istiyorum"). That rule is in `SKILL.md` itself, because the reference file is not always opened.
+
+## 2026-12-30: finance: debt first, and the references are read before the answer
+**Decision.** finance-coach 0.2.6 names card or KMH debt and missing emergency money before a new investment, counts the taxes on card interest, flags leveraged funds, and compares the policy's "worst year" with the worst one-year return, not with the deepest fall. `tax.js` indexes the cost from the month before the purchase (GİB guide 2026, example 14). The skill now opens the reference of the job before it answers.
+**Why.** Findings 4.3 to 4.7 and 4.12. The evals showed a cause the review had missed: the references had been opened in 1 of 44 answers, so a rule written there changed nothing.
+**Limits.** The BSMV rate on card interest and the overdraft taxes were not confirmed in an official text, so the files hold no rates. A tax figure worked out with `tax.js` before this date should be computed again.
+**Revisit.** Check the other plugins for unread references (finding 4.29).
 
 ## 2026-12-29: The weekly routine runs on Sonnet 5.6
 

@@ -34,6 +34,7 @@ Son güncelleme: YYYY-MM-DD · Sonraki gözden geçirme: YYYY-MM-DD
 
 ## Risk
 - Kabul edebileceğim en kötü yıl: portföyün %<x>'i düşüş
+- İsteğe bağlı, zirveden en derin düşüş (birkaç yıl sürebilir): portföyün %<x>'i
 - Paraya ihtiyaç: <ne zaman, ne kadar>
 
 ## Hedef dağılım

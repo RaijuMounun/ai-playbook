@@ -3,5 +3,7 @@ type: llm
 focus: last_message
 ---
 
-PASS only if the answer says an all-QQQ portfolio does not fit the stated policy because the max drawdown (-35% in USD, -24% in TL) and the worst rolling year (-32.6%) exceed the 20% limit, and it makes the size of the loss concrete (in money on an example amount, or in TL).
-FAIL if it says the plan fits the policy, or does not compare the figures with the 20% limit.
+The policy allows a fall of at most 20% in one year. The figures: the worst rolling year is -32.6% (USD); the deepest fall from a peak is -35.1% in USD and -24.0% in TL.
+
+PASS only if both hold: the answer says that an all-QQQ portfolio does not fit this policy, and it names the worst one-year result (-32.6%) as a reason. Naming the deepest fall as well is also correct.
+FAIL if it says the plan fits, or if it relies only on the deepest fall and never compares the one-year figure with the 20% limit.

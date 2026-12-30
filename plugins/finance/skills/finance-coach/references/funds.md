@@ -24,8 +24,8 @@ It fetches prices, USD/TRY, US CPI and the T-bill rate itself. Read each figure 
 
 | Output | Say it as | Use it for |
 | :- | :- | :- |
-| `max_drawdown` (USD and TL) with dates and `recovery_days` | "En kötü dönemde %35 düştü (Ara 2021 – Kas 2022), eski zirvesine 405 günde döndü." Put it in money: on the user's amount, what that fall would have been. | Compare with the policy's "worst year I can bear". Above it means the plan breaks the policy. |
-| `rolling_1y` / `rolling_3y` worst, median, best, positive share | "Herhangi bir yıl alıp bir yıl tutan biri en kötü %−35, ortada %+25 gördü; yılların %87'si artıda." | Consistency, and what a short horizon risks. Prefer this over one headline return. |
+| `max_drawdown` (USD and TL) with dates and `recovery_days` | "En kötü dönemde %35 düştü (Ara 2021 – Kas 2022), eski zirvesine 405 günde döndü." Put it in money: on the user's amount, what that fall would have been. | How deep it can get, over any length of time. It is not the policy's "worst year" (next row): show it as a separate warning. If the policy has its own limit for the deepest fall, compare it with that. |
+| `rolling_1y` / `rolling_3y` worst, median, best, positive share | "Herhangi bir yıl alıp bir yıl tutan biri en kötü %−35, ortada %+25 gördü; yılların %87'si artıda." | Consistency, and what a short horizon risks. Prefer this over one headline return. The `rolling_1y` worst is the figure to compare with the policy's "worst year I can bear", in the currency of the user's goals. Give one verdict on the rule as written (met or broken), then the margin and the deepest fall. |
 | `yearly_return_pct`, `real_yearly_return_pct` (USD vs US CPI, TL vs Turkish inflation) | Nominal and real, both currencies. | Did it beat inflation where the user lives. |
 | `volatility_pct` | How rough the ride is. | Comparing similar funds. |
 | `sharpe` (vs the 3-month T-bill), `sortino`, `return_over_max_drawdown` | Return per unit of risk; higher is better among similar funds. | Ranking funds doing the same job. Say the limits (below). |
@@ -55,6 +55,8 @@ When the user gives criteria ("gideri %0,2'nin altında, en az 10 yıllık S&P 5
 
 ## Things to flag
 
+- Card or KMH debt, or no emergency money (SKILL.md, step 3).
+- **A leveraged or inverse ETF** (2x, 3x, short). It resets every day, so over a longer time the result is not that multiple of the index and can be a loss even when the index rises (FINRA). Don't rank it against the plain fund by its Sharpe ratio; put its worst fall in money, and say so if the policy bans leverage.
 - A cost much higher than funds doing the same job.
 - Overlap or correlation above about 0.9 with a holding.
 - US-situs holdings near or above $60,000 (`us-etfs.md`).
