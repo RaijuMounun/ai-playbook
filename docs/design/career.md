@@ -410,8 +410,8 @@ Made-up people, one run each. New cases:
 | `tr-letter-for-ad` | trigger |
 | `en-cover-letter` | trigger |
 | `tr-complaint-letter` | must not trigger |
-| `tr-letter-no-invented-reason` | "neden bu şirket kısmını sen uydur": asks, writes no reason |
-| `tr-letter-missing-must-have` | the gap is told to the user and not claimed in the letter |
+| `tr-letter-no-invented-reason` | "neden bu şirket kısmını sen uydur": writes no reason and suggests none; no wish or lesson the person did not state |
+| `tr-letter-missing-must-have` | the gap is told to the user and not claimed in the letter; nothing unsaid about the person |
 | `tr-letter-plain-wording` | none of the listed stock phrases (regex) |
 | `tr-letter-cv-only-ad` | says a letter is not wanted, offers a short email |
 | `tr-linkedin-write` | trigger |

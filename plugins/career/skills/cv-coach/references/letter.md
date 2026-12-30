@@ -4,7 +4,7 @@ Marks as in `writing.md`: **[E]** rests on a study or data, **[C]** is conventio
 
 ## Content
 
-- **Length** [C]: 250 to 400 words in three to five short paragraphs. An email in Turkey is shorter, 120 to 250 words (this skill's own choice, because it is read on a screen).
+- **Length** [C]: 250 to 400 words in three to five short paragraphs. An email in Turkey is shorter, 120 to 250 words (this skill's own choice, because it is read on a screen). When there is little to say, or no reason was given, a shorter letter is right: don't fill it up.
 - **Parts** [C]: the role and the strongest fit; evidence, with what the person did; why here, only if they said; a short close.
 - **Say something the CV does not** [C]: link one piece of work to one need in the ad. A letter that lists the CV again adds nothing.
 - **Why this employer** comes only from the person. Without their answer the letter goes from the role straight to the evidence. Praise for the company, "heyecan duyuyorum" and "ekibinize katkı sağlamak istiyorum" are invented reasons too, just less visible ones.
