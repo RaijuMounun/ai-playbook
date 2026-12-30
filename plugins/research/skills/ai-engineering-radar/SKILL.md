@@ -57,6 +57,7 @@ What to do now, concretely: install, try in project X, ignore, or revisit on dat
 - **Fit here:**
 
 ## Sources
+1. [Title](url), publisher, date: opened / abstract / snippet (the researcher's mark)
 ```
 
 ## Brief template for each researcher
