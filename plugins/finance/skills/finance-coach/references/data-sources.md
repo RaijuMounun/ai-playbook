@@ -27,6 +27,7 @@ Which source for which figure the scripts don't cover. Checked 2026-11-20; addre
 | CPI (TÜFE) | TÜİK monthly bulletin | tuik.gov.tr | the 3rd of each month, 10:00 | Give y/y and m/m with the month. ENAG publishes a higher alternative figure; mention it only if the user asks. |
 | Average deposit and loan rates | TCMB banking statistics (weekly deposit and loan rate averages) | tcmb.gov.tr page | weekly | Averages, not one bank's offer. |
 | Credit card maximum rates | TCMB "Kredi Kartı İşlemlerinde Uygulanacak Azami Faiz Oranları" | tcmb.gov.tr page | monthly | Contractual and late-payment ceilings. |
+| Taxes on card and KMH interest (KKDF, BSMV) | GİB's KKDF rate table and Resmi Gazete; the bank's own fee page or form for the sum it charges | gib.gov.tr PDF, bank site | on each decision | On 2026-12-30 no official text for BSMV on card interest could be opened. If only a bank page gives it, say so. |
 | One bank's deposit offer | That bank's own rate page | bank site | live | Note the amount band and term the rate applies to. |
 | Fund data (price, returns, fee, size, allocation) | TEFAS fund page (`tefas.gov.tr`, fund analysis by code) | page; no official public API | each business day | Returns on TEFAS are after fees. Fee and strategy in the izahname and the yatırımcı bilgi formu on KAP. |
 | Fund holdings in detail | Monthly portfolio distribution report on KAP | kap.org.tr | monthly | For overlap checks. |

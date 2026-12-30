@@ -135,6 +135,9 @@ test('index values from two base years are refused', () => {
   assert.strictEqual(at(100, 300).complete, true);
   assert.strictEqual(at(100, 90).complete, true); // it can fall a little
   assert.throws(() => at(100, 89), /base year/);
+  // 13 months from December 2023 to January 2025: the limit is about 329, not the 300 of one year.
+  const year = { ...buySell({ date: '2024-01-10' }, { date: '2025-02-10' }), fx: { '2024-01-10': 30, '2025-02-10': 36 } };
+  assert.strictEqual(compute({ ...year, ufe: { '2023-12': 100, '2025-01': 320 } }).complete, true);
   // Over several years a large rise is real.
   const long = { ...buySell({ date: '2022-01-10' }), fx: { '2022-01-10': 13, '2025-12-10': 42 } };
   assert.strictEqual(compute({ ...long, ufe: { '2021-12': 100, '2025-11': 450 } }).complete, true);

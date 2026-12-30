@@ -2,7 +2,7 @@
 
 Decisions about how this AI setup works, newest first. Each entry records what was decided, why, and when to revisit. Detailed evidence lives in `research/radar/`. Add an entry whenever a choice is made, and don't rewrite old entries: supersede them with a new one.
 
-## Where things stand (updated 2026-12-29)
+## Where things stand (updated 2026-12-30)
 
 Read this first in a new conversation. It is the short version of everything below.
 
@@ -83,6 +83,12 @@ Read this first in a new conversation. It is the short version of everything bel
 **Decision (user).** Two more flows on the same profile. A letter comes as text to paste, with files only where a document is wanted. The skill asks why this employer each time and leaves that part out without an answer. For LinkedIn it writes the headline, About and experience texts and critiques pasted text; the language follows the target. Design: [design/career.md](design/career.md), section 13, approved the same day. The earlier plan was to wait for the first real application; the user started it now, and an ad they will not apply to is the trial. Research: [../research/radar/2026-12-26-cover-letter-linkedin.md](../research/radar/2026-12-26-cover-letter-linkedin.md).
 
 **Why.** In one study, recruiters rated applicants lower when they suspected an AI wrote the letter, so the reason has to be the person's own. LinkedIn bans tools that automate the site, so the skill never touches the account.
+
+## 2026-12-30: finance: debt first, and the references are read before the answer
+**Decision.** finance-coach 0.2.6 names card or KMH debt and missing emergency money before a new investment, counts the taxes on card interest, flags leveraged funds, and compares the policy's "worst year" with the worst one-year return, not with the deepest fall. `tax.js` indexes the cost from the month before the purchase (GİB guide 2026, example 14). The skill now opens the reference of the job before it answers.
+**Why.** Findings 4.3 to 4.7 and 4.12. The evals showed a cause the review had missed: the references had been opened in 1 of 44 answers, so a rule written there changed nothing.
+**Limits.** The BSMV rate on card interest and the overdraft taxes were not confirmed in an official text, so the files hold no rates. A tax figure worked out with `tax.js` before this date should be computed again.
+**Revisit.** Check the other plugins for unread references (finding 4.29).
 
 ## 2026-12-29: The weekly routine runs on Sonnet 5.6
 
