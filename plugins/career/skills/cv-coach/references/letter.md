@@ -34,10 +34,10 @@ Facts from the ad and the person's reason go into the application's `notlar.md`,
 ```markdown
 ## Kaynaklar
 - N1 ilan: <the job title, the reference number, a fact as the ad states it>
-- N2 kişi, YYYY-MM-DD: <the person's reason, in their own words>
+- N2 kişi, YYYY-MM-DD: <the person's reason, or the work they look for, in their own words>
 ```
 
-- The origin is exactly `ilan:` or `kişi, YYYY-MM-DD:`. Write a `kişi` entry only for something the person said.
+- The origin is exactly `ilan:` or `kişi, YYYY-MM-DD:`. Write a `kişi` entry only for something the person said. With no ad, the company and the work they named are a `kişi` entry too, and the subject cites it.
 - An `ilan` entry supports a sentence about the employer, never one about the person: "5 years of C++" in the ad is not the person's experience.
 - An answer that is useful beyond this letter goes into the profile instead, after a yes. What `vault.md` never stores stays out of here too.
 
@@ -59,9 +59,10 @@ Facts from the ad and the person's reason go into the application's `notlar.md`,
 ```
 
 - One sentence per line, each with its IDs. An empty line starts a new paragraph. No bullets and no bold.
-- `-` means that the line claims nothing. It works only above the subject (one date, at most four address lines), on the salutation (starts with Sayın, Merhaba, Dear or Hello), and at the end:
+- `-` means that the line claims nothing. It works only above the subject (one date, at most four address lines, so two for each address: "Örnek Sokak 5, 34000 Istanbul, Turkey"), on the salutation (starts with Sayın, Merhaba, Dear or Hello), and at the end:
   - at most one closing sentence: "Zaman ayırdığınız için teşekkür ederim.", "İlginiz için teşekkür ederim.", "Görüşme fırsatı bulursam memnun olurum.", "Thank you for your time.", "Thank you for your time and consideration.", "I would be glad to talk.", "I look forward to hearing from you."
   - the sign-off: "Saygılarımla", "İyi çalışmalar", "Yours sincerely", "Yours faithfully", "Sincerely", "Kind regards".
+- Any other closing sentence needs an ID. "CV'm ekte." cites the `ilan` entry that asks for a CV; without such an entry leave it out.
 - The name after the sign-off is added by the scripts.
 
 In a draft shown in the chat, leave the comments out and list the sources under it, so that the text stays readable.

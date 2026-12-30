@@ -31,7 +31,7 @@ Convention as well. Sources are in `research/radar/2026-12-26-cover-letter-linke
 | :- | :- | :- | :- | :- |
 | Salutation | "Sayın <ad soyad>", otherwise "Sayın Yetkili" | "Dear Ms X", otherwise "Dear Sir or Madam" | "Dear Hiring Team" | as in the UK |
 | Sign-off | "Saygılarımla" | "Yours sincerely" with a name, otherwise "Yours faithfully" | "Sincerely" | as in the UK |
-| Form | the email itself is the letter; attach only the CV | email text or the form's field | email text or the form's field | a separate document: subject with job title and reference number, date, both addresses |
+| Form | the email itself is the letter; attach only the CV | email text or the form's field | email text or the form's field | a separate document: subject with job title and reference number, date, both addresses in at most two lines each |
 
 - A title such as Bey, Hanım, Mr or Ms is used only when the ad gives it. Don't guess it from a name; "Dear Alex Smith" always works.
 - For Germany, ask for the person's own postal address: the profile does not hold it.
