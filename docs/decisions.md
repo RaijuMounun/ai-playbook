@@ -80,9 +80,9 @@ Read this first in a new conversation. It is the short version of everything bel
 
 ## 2026-12-30: cv-coach will write cover letters and LinkedIn text
 
-**Decision (user).** Two more flows on the same profile. A letter comes as text to paste, with files only where a document is wanted. The skill asks why this employer each time and leaves that part out without an answer. For LinkedIn it writes the headline, About and experience texts and critiques pasted text; the language follows the target. Design: [design/career.md](design/career.md), section 13, waiting for approval. Research: [../research/radar/2026-12-26-cover-letter-linkedin.md](../research/radar/2026-12-26-cover-letter-linkedin.md).
+**Decision (user).** Two more flows on the same profile. A letter comes as text to paste, with files only where a document is wanted. The skill asks why this employer each time and leaves that part out without an answer. For LinkedIn it writes the headline, About and experience texts and critiques pasted text; the language follows the target. Design: [design/career.md](design/career.md), section 13, waiting for approval. The earlier plan was to wait for the first real application; the user started it now, and an ad they will not apply to is the trial. Research: [../research/radar/2026-12-26-cover-letter-linkedin.md](../research/radar/2026-12-26-cover-letter-linkedin.md).
 
-**Why.** Readers rate a person lower when they suspect an AI wrote the letter, so the reason has to be the person's own. LinkedIn bans tools that automate the site, so the skill never touches the account.
+**Why.** In one study, recruiters rated applicants lower when they suspected an AI wrote the letter, so the reason has to be the person's own. LinkedIn bans tools that automate the site, so the skill never touches the account.
 
 ## 2026-12-29: The weekly routine runs on Sonnet 5.6
 
