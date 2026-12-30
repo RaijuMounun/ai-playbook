@@ -251,3 +251,90 @@ test('HTML: a letter has no section heading, and its text is escaped', () => {
   assert.match(page, /R&amp;D &lt;3 kişi/);
   assert.match(page, /<title>Ayşe Örnek - Ön yazı<\/title>/);
 });
+
+// ---- findings of the review of PR 9 --------------------------------------------------
+
+const ONU = 'Onu 3 kişi kullandı. <!-- P1.1 -->';
+const line12 = (text, ids) => swap(ONU, `${text} <!-- ${ids} -->`);
+
+test('the date of an answer is not a fact about the person', () => {
+  assert.deepStrictEqual(findings(line12('30 projede çalıştım.', 'N2')), ['not in the cited entries: 30']);
+  assert.deepStrictEqual(findings(line12('Rust ile 30 proje yaptım.', 'N2 P1.1')), ['not in the cited entries: 30']);
+  assert.deepStrictEqual(findings(line12('Bunu 2026 yılından beri yapıyorum.', 'N2')), ['not in the cited entries: 2026']);
+});
+
+test('an origin is exactly "ilan:" or "kişi, <date>:", in any case', () => {
+  const origin = (text) => findings(line12('Rust ile çalıştım.', 'N3'), `${NOTES}- N3 ${text}\n`);
+  for (const ok of ['ilan: x', 'İlan: x', 'İLAN: x', 'kişi, 2026-12-30: x', 'KİŞİ, 2026-12-30: x']) assert.deepStrictEqual(origin(ok), [], ok);
+  for (const bad of ['Kişi sayısı: 5', 'kişi: x', 'kişi, dün: x', 'ilanda yazan: x', 'ilan x']) assert.match(origin(bad).join(), /^N3 has no origin/, bad);
+});
+
+test('name and contact come from K entries only', () => {
+  const notes = `${NOTES}- N3 ilan: Mehmet Sahte, hr@corp.example\n`;
+  assert.deepStrictEqual(findings(swap('# Ayşe Örnek <!-- K1 -->', '# Mehmet Sahte <!-- N3 -->'), notes), ['the name and the contact line cite only K entries, not N3']);
+  assert.deepStrictEqual(findings(swap('ayse@example.com | +90 555 000 00 00 <!-- K2 K3 -->', 'hr@corp.example <!-- N3 -->'), notes), ['the name and the contact line cite only K entries, not N3']);
+});
+
+test('a link needs the profile or a cited note, and an ad link is not the person\'s', () => {
+  const url = 'https://corp.example/urun';
+  const link = (ids, notes) => findings(line12(`Kendi projem [Ürün](${url}).`, ids), notes);
+  const missing = [`link is not in the profile: ${url}`];
+  assert.deepStrictEqual(link('P1.1', `${NOTES}\nSerbest not: ${url}\n`), missing);
+  assert.deepStrictEqual(link('P1.1', `${NOTES}- N3 kişi, 2026-12-30: ${url}\n`), missing); // not cited
+  assert.deepStrictEqual(link('P1.1 N3', `${NOTES}- N3 ilan: ${url}\n`), missing);
+  assert.deepStrictEqual(link('N3', `${NOTES}- N3 ilan: ${url}\n`), []);
+  assert.deepStrictEqual(link('P1.1 N3', `${NOTES}- N3 kişi, 2026-12-30: ${url}\n`), []);
+  assert.deepStrictEqual(findings(line12(`Projem ${url} adresinde.`, 'P1.1 N3'), `${NOTES}- N3 ilan: ${url}\n`), missing);
+});
+
+test('a line that claims nothing holds no link', () => {
+  assert.match(formatErrors(swap('Sayın Yetkili,', 'Dear [Team](https://evil.example),')).join(), /8: a line that claims nothing cannot hold a link/);
+  assert.match(formatErrors(swap('Örnek Yazılım A.Ş.', '[portfolyom](https://evil.example)')).join(), /4: a line that claims nothing cannot hold a link/);
+  assert.match(formatErrors(swap('Saygılarımla,', '[Saygılarımla](https://evil.example),')).join(), /17: a line that claims nothing cannot hold a link/);
+});
+
+test('a salutation holds no number word, and common double forms pass', () => {
+  assert.deepStrictEqual(findings(swap('Sayın Yetkili,', 'Dear Hiring Team I have five years,')), ['a salutation states a number: 5']);
+  assert.deepStrictEqual(findings(swap('Sayın Yetkili,', 'Merhaba beş yıldır Rust ekibi yönetiyorum,')), ['a salutation states a number: 5']);
+  for (const s of ['Dear Sir/Madam,', 'Dear Ms Smith & Mr Jones,']) assert.deepStrictEqual(findings(swap('Sayın Yetkili,', s)), [], s);
+});
+
+test('company forms with a full stop are address lines', () => {
+  for (const a of ['Acme Corp.', 'Rossi S.p.A.', 'Deneme Ltd. Şti.', 'Sample Inc.', 'Sample Co.']) assert.deepStrictEqual(formatErrors(swap('Örnek Yazılım A.Ş.', a)), [], a);
+});
+
+test('a line with more than one sentence is marked for review', () => {
+  const { review } = check(line12('Bir ekip yönettim. Onu 3 kişi kullandı.', 'P1.1'), PROFILE, { kind: 'letter', notes: NOTES });
+  assert.match(review.find((r) => r.line === 12).source, /^\(more than one sentence\?\)/);
+  assert.strictEqual(review.filter((r) => /more than one/.test(r.source)).length, 1);
+});
+
+test('text to paste: a www or email label is not written twice', () => {
+  const body = (link) => letterText(swap('[Foto Kutusu](https://github.com/ayse-ornek)', link)).body;
+  assert.match(body('[www.ornek.com](https://www.ornek.com)'), /projem www\.ornek\.com için/);
+  assert.match(body('[ayse@example.com](mailto:ayse@example.com)'), /projem ayse@example\.com için/);
+  assert.match(body('[Yazın](mailto:ayse@example.com)'), /projem Yazın \(ayse@example\.com\) için/);
+});
+
+// Rules that no test held: each of these failed to notice its rule being removed.
+test('the salutation stands alone even without an empty line after it', () => {
+  const tight = swap('Sayın Yetkili, <!-- - -->\n\n', 'Sayın Yetkili, <!-- - -->\n');
+  assert.deepStrictEqual(parseLetter(tight).blocks, parseLetter(LETTER).blocks);
+});
+
+test('salutation and sign-off carry "-", not an entry', () => {
+  assert.match(formatErrors(swap('Sayın Yetkili, <!-- - -->', 'Sayın Yetkili, <!-- N1 -->')).join(), /8: a salutation/);
+  assert.match(formatErrors(swap('Saygılarımla, <!-- - -->', 'Saygılarımla, <!-- N1 -->')).join(), /17: the letter must end/);
+});
+
+test('indentation, a missing name and a byte order mark', () => {
+  assert.match(formatErrors(swap('Onu 3', ' Onu 3')).join(), /indented/);
+  assert.match(formatErrors(`Merhaba <!-- - -->\n${LETTER}`).join(), /must start with "# <name>"/);
+  assert.deepStrictEqual(formatErrors(`\uFEFF${LETTER}`), []);
+});
+
+test('a number nobody states is reported once on a mixed line; the subject gets no employer mark', () => {
+  assert.deepStrictEqual(findings(line12('Rust ile 7 yıl çalıştım.', 'P1.1 N1')), ['not in the cited entries: 7']);
+  const { review } = check(LETTER, PROFILE, { kind: 'letter', notes: NOTES });
+  assert.doesNotMatch(review.find((r) => r.line === 7).source, /employer only/);
+});

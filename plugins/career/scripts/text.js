@@ -7,7 +7,7 @@ const { parseArgs } = require('node:util');
 const { parseLetter } = require('./letter-format.js');
 
 // Pasted text has no links, so the address is written out unless the label already is it.
-const bare = (url) => url.replace(/^(?:mailto:|https:\/\/)(?:www\.)?/, '').replace(/\/$/, '');
+const bare = (url) => url.replace(/^(?:mailto:|https:\/\/)?(?:www\.)?/, '').replace(/\/$/, '');
 const written = (runs) => runs.map((r) => (r.href && bare(r.href) !== bare(r.text) ? `${r.text} (${r.href.replace(/^mailto:/, '')})` : r.text)).join('');
 
 function letterText(source) {

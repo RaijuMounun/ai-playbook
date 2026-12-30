@@ -194,16 +194,18 @@ const splitItems = (s) => s.split(/,(?![^(]*\))/).map((x) => x.trim()).filter(Bo
 // ---- check ---------------------------------------------------------------------------
 
 // The profile, plus the N entries of the notes: facts from the ad ("ilan:") and what the person
-// said ("kişi, <date>:"). Anything else in the notes is ignored.
+// said ("kişi, <date>:"). Anything else in the notes is ignored, and the origin itself is no
+// source: the date of an answer must not support "30 projects".
 function withNotes(profile, notesSource) {
   const notes = parseProfile(notesSource);
   const isNote = (id) => id.startsWith('N');
+  const origin = (id) => (isNote(id) ? fold(notes.text(id)).match(/^(?:(ilan)|(kisi), \d{4}-\d{2}-\d{2}):/)?.slice(1).find(Boolean) : 'profile');
   return {
     errors: [...profile.errors, ...notes.errors.filter((e) => /^profile: N/.test(e.message)).map((e) => ({ ...e, message: e.message.replace('profile', 'notes') }))],
     has: (id) => (isNote(id) ? notes : profile).has(id),
-    text: (id) => (isNote(id) ? notes : profile).text(id),
+    text: (id) => (isNote(id) ? notes.text(id).replace(origin(id) ? /^[^:]*:\s*/ : '', '') : profile.text(id)),
     missing: (id) => `${id} is not in the ${isNote(id) ? 'notes' : 'profile'}`,
-    origin: (id) => (isNote(id) ? notes.text(id).match(/^(ilan|kişi)(?!\p{L})[^:]*:/iu)?.[1].toLowerCase() : 'profile'),
+    origin,
   };
 }
 
@@ -213,7 +215,7 @@ function check(cvSource, profileSource, { kind = 'cv', notes = '' } = {}) {
   const profile = letter ? withNotes(parseProfile(profileSource), notes) : parseProfile(profileSource);
   const findings = [...errors, ...profile.errors];
   const review = [];
-  const profileLinks = new Set(words(`${profileSource}\n${notes}`));
+  const profileLinks = new Set(words(profileSource));
 
   for (const node of nodes) {
     const fail = (message) => findings.push({ line: node.line, message });
@@ -223,15 +225,24 @@ function check(cvSource, profileSource, { kind = 'cv', notes = '' } = {}) {
       continue;
     }
     if (node.free) {
+      if (node.type === 'salutation') for (const q of unsupported(node.text, '')) fail(`a salutation states a number: ${q}`);
       review.push({ line: node.line, ids: [], text: node.text, source: '(claims nothing)' });
       continue;
     }
     const known = node.ids.filter((id) => profile.has(id));
     for (const id of node.ids) if (!profile.has(id)) fail(letter ? profile.missing(id) : `${id} is not in the profile`);
     const source = known.map(profile.text).join(' \n ');
+    const own = letter ? known.filter((id) => profile.origin(id) !== 'ilan') : known; // what is said about the person
+    if (letter && ['name', 'contact'].includes(node.type)) {
+      const other = node.ids.filter((id) => !id.startsWith('K'));
+      if (other.length) { fail(`the name and the contact line cite only K entries, not ${other.join(' ')}`); continue; }
+    }
 
-    for (const href of links(node)) if (!profileLinks.has(bareUrl(href))) fail(`link is not in the profile: ${href}`);
-    for (const [url] of node.text.matchAll(PLAIN_URL)) if (!profileLinks.has(bareUrl(url))) fail(`link is not in the profile: ${url.replace(/[.,;:]+$/, '')}`);
+    // A letter may also link to what a cited note holds, and to a link from the ad only on a line about the employer.
+    const noteLinks = new Set(letter ? (own.length ? own : known).filter((id) => profile.origin(id) !== 'profile').flatMap((id) => words(profile.text(id))) : []);
+    const knownLink = (url) => profileLinks.has(bareUrl(url)) || noteLinks.has(bareUrl(url));
+    for (const href of links(node)) if (!knownLink(href)) fail(`link is not in the profile: ${href}`);
+    for (const [url] of node.text.matchAll(PLAIN_URL)) if (!knownLink(url)) fail(`link is not in the profile: ${url.replace(/[.,;:]+$/, '')}`);
 
     if (known.length) {
       if (node.type === 'name') {
@@ -255,10 +266,10 @@ function check(cvSource, profileSource, { kind = 'cv', notes = '' } = {}) {
       }
     }
     let mark = '';
+    if (node.type === 'sentence' && /[.!?]\s+\p{Lu}/u.test(node.text)) mark = '(more than one sentence?) ';
     if (letter && known.length) {
       for (const id of known) if (!profile.origin(id)) fail(`${id} has no origin: start it with "ilan:" or "kişi, <date>:"`);
-      const own = known.filter((id) => profile.origin(id) !== 'ilan');
-      if (node.type === 'sentence' && !own.length) mark = '(about the employer only?) ';
+      if (node.type === 'sentence' && !own.length) mark = `(about the employer only?) ${mark}`;
       else if (node.type === 'sentence' && own.length < known.length) {
         // "5 years of C++" must not pass because the ad asks for five years.
         const nowhere = unsupported(node.text, source);

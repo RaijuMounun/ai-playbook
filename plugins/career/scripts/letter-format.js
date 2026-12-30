@@ -4,7 +4,7 @@ const { parseInline, plain, ID, INVISIBLE } = require('./cv-format.js');
 
 // "<!-- - -->" says that a line claims nothing. Only these fixed forms may carry it, so that a
 // sentence without a source cannot pass by position alone.
-const SALUTATION = /^(?:Sayın|Merhaba|Dear|Hello)(?: [\p{L}.'’-]+){0,7},$/u;
+const SALUTATION = /^(?:Sayın|Merhaba|Dear|Hello)(?: (?:&|[\p{L}.'’/-]+)){0,7},$/u;
 const DATE = /^(?:\p{L}[\p{L} .-]{0,30}, )?(?:\d{1,2}[./]\d{1,2}[./]\d{4}|\d{4}-\d{2}-\d{2}|\d{1,2}(?:st|nd|rd|th)?\.? \p{L}+ \d{4}|\p{L}+ \d{1,2}, \d{4})$/u;
 const SIGN_OFFS = ['Saygılarımla', 'İyi çalışmalar', 'Yours sincerely', 'Yours faithfully', 'Sincerely', 'Kind regards'];
 const CLOSINGS = [
@@ -12,7 +12,8 @@ const CLOSINGS = [
   'Thank you for your time.', 'Thank you for your time and consideration.', 'I would be glad to talk.', 'I look forward to hearing from you.',
 ];
 const same = (list, text) => list.some((s) => s.replace(/[.,]$/, '') === text.replace(/[.,]$/, ''));
-const isAddress = (text) => text.length <= 60 && (!/\.$/.test(text) || /\p{Lu}\.\p{Lu}\.$|Ş(?:ti|TI|Tİ)\.$|\b(?:Inc|Ltd|Co)\.$/u.test(text));
+// A full stop is fine only in a company form: "A.Ş.", "S.p.A.", "Ltd. Şti.", "Inc.".
+const isAddress = (text) => text.length <= 60 && (!/\.$/.test(text) || /\p{L}\.\p{Lu}\.$| (?:Şti|ŞTİ|Inc|Ltd|Co|Corp)\.$/u.test(text));
 
 // Returns { nodes, blocks, errors }. `nodes` has one item per line, for the evidence check:
 // { type, line, ids, runs | parts, text }, with type name, contact, address, subject,
@@ -84,6 +85,7 @@ function parseLetter(source) {
   if (dates.length > 1) at(dates[1], 'only one date is allowed');
   if (address.length - dates.length > 4) at(address.at(-1), 'at most four address lines are allowed');
   for (const n of nodes) {
+    if (n.free && n.runs?.some((r) => r.href)) at(n, 'a line that claims nothing cannot hold a link');
     if (n.type === 'address') {
       if (!n.free) at(n, 'a date or address line is marked "<!-- - -->"');
       if (!DATE.test(n.text) && !isAddress(n.text)) at(n, 'an address line has at most 60 characters and no full stop at the end');

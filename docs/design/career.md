@@ -387,7 +387,7 @@ Both use the `cv.md` grammar with other rules, chosen with `--kind letter|linked
 - No bold or links, because LinkedIn shows them as plain text.
 
 **Scripts.**
-- **`check.js <file> <Profil.md> [<notlar.md>] [--kind letter|linkedin]`**. An `N` entry needs the origin `ilan` or `kişi`. In the body, a number found only in an `ilan` entry is an error when the line also cites the profile: "5 years of C++" must not pass because the ad asks for five years. A line that cites only `ilan` entries is marked in the review list: "about the employer only?".
+- **`check.js <file> <Profil.md> [<notlar.md>] [--kind letter|linkedin]`**. An `N` entry needs the origin `ilan:` or `kişi, YYYY-MM-DD:`; the origin itself supports nothing. Name and contact line cite only `K` entries. A link comes from the profile or a cited note; one from the ad only on a line about the employer. In the body, a number found only in an `ilan` entry is an error when the line also cites the profile: "5 years of C++" must not pass because the ad asks for five years. A line that cites only `ilan` entries is marked in the review list: "about the employer only?".
 - **`text.js <file> --kind letter|linkedin`** (new) prints what gets pasted. Letter: the subject on its own, then salutation, paragraphs, close and name, and the word count; no contact line or address. LinkedIn: each text under its field name, with its length.
 - **`render.js <on-yazi.md> --lang tr|en --kind letter`** makes a plain .docx and PDF. No photo or colour. It says so when the letter is longer than one page.
 
