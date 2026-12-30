@@ -26,7 +26,9 @@ plugins/career/
 ├── .claude-plugin/plugin.json
 ├── scripts/
 │   ├── cv-format.js     # parser for the cv.md subset, shared by the two below
-│   ├── check.js         # evidence and format checks on cv.md
+│   ├── letter-format.js # parser for a cover letter (section 13)
+│   ├── check.js         # evidence and format checks on cv.md and on-yazi.md
+│   ├── text.js          # a letter as text to paste (section 13)
 │   ├── render.js        # cv.md → .docx and .pdf
 │   ├── photo.js         # keeps only the parts of a JPEG that show the picture
 │   ├── read-docx.js     # plain text of an existing .docx, with notes on tables, columns, headers
@@ -370,9 +372,9 @@ Both use the `cv.md` grammar with other rules, chosen with `--kind letter|linked
 **Letter.**
 - One sentence per line, so each has its own sources. The lines between two empty lines are one paragraph, in the text and in the files. The `cv` parser drops empty lines, so the letter kind has to keep them.
 - `-` means that the line claims nothing. It is allowed in three places, each with its own test, and is an error anywhere else:
-  - above the subject: a date, or at most four address lines of at most 60 characters, without a full stop at the end. A number is allowed only here;
+  - above the subject: a date, or at most four address lines of at most 60 characters, without a full stop at the end (a company form such as "A.Ş." or "Ltd." is fine). A number is allowed only here;
   - the salutation, the first line under the subject: it starts with "Sayın", "Merhaba", "Dear" or "Hello", ends with a comma and has at most eight words;
-  - the last block: a sign-off from a fixed list ("Saygılarımla", "İyi çalışmalar", "Yours sincerely", "Yours faithfully", "Sincerely", "Kind regards"), and before it at most one closing sentence, also from a fixed list (thanks for the time, glad to talk).
+  - the end: a sign-off from a fixed list as the last line ("Saygılarımla", "İyi çalışmalar", "Yours sincerely", "Yours faithfully", "Sincerely", "Kind regards"), and right before it at most one closing sentence, also from a fixed list (thanks for the time, glad to talk). An empty line between the two is allowed.
 - An address can still hold a false word, so the check lists all `-` lines for review.
 - The subject carries IDs, and its numbers are checked against them. In a CV a section title still carries none.
 - No bullets, entries or bold.

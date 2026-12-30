@@ -1,10 +1,14 @@
-// Checks that every line of a cv.md has a source in the person's master profile.
+// Checks that every line of a cv.md, or of a cover letter, has a source in the person's master
+// profile. A letter can also cite the N entries in the application's notlar.md.
 // Usage: node check.js <cv.md> <Profil.md> [--json]
+//        node check.js <on-yazi.md> <Profil.md> [<notlar.md>] --kind letter [--json]
 // Exit code: 0 = no findings, 1 = findings, 2 = wrong usage or unreadable file.
 // It proves that a claim has a source, not that the wording is fair to it: the review
 // list it prints is for the person to read.
 const fs = require('node:fs');
+const { parseArgs } = require('node:util');
 const { parseCv, links, plain } = require('./cv-format.js');
+const { parseLetter } = require('./letter-format.js');
 
 // Lower case without diacritics, so "İSTANBUL", "Istanbul" and "istanbul" compare equal.
 const fold = (s) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/ı/g, 'i');
@@ -189,12 +193,27 @@ const splitItems = (s) => s.split(/,(?![^(]*\))/).map((x) => x.trim()).filter(Bo
 
 // ---- check ---------------------------------------------------------------------------
 
-function check(cvSource, profileSource) {
-  const { nodes, errors } = parseCv(cvSource);
-  const profile = parseProfile(profileSource);
+// The profile, plus the N entries of the notes: facts from the ad ("ilan:") and what the person
+// said ("kişi, <date>:"). Anything else in the notes is ignored.
+function withNotes(profile, notesSource) {
+  const notes = parseProfile(notesSource);
+  const isNote = (id) => id.startsWith('N');
+  return {
+    errors: [...profile.errors, ...notes.errors.filter((e) => /^profile: N/.test(e.message)).map((e) => ({ ...e, message: e.message.replace('profile', 'notes') }))],
+    has: (id) => (isNote(id) ? notes : profile).has(id),
+    text: (id) => (isNote(id) ? notes : profile).text(id),
+    missing: (id) => `${id} is not in the ${isNote(id) ? 'notes' : 'profile'}`,
+    origin: (id) => (isNote(id) ? notes.text(id).match(/^(ilan|kişi)(?!\p{L})[^:]*:/iu)?.[1].toLowerCase() : 'profile'),
+  };
+}
+
+function check(cvSource, profileSource, { kind = 'cv', notes = '' } = {}) {
+  const letter = kind === 'letter';
+  const { nodes, errors } = (letter ? parseLetter : parseCv)(cvSource);
+  const profile = letter ? withNotes(parseProfile(profileSource), notes) : parseProfile(profileSource);
   const findings = [...errors, ...profile.errors];
   const review = [];
-  const profileLinks = new Set(words(profileSource));
+  const profileLinks = new Set(words(`${profileSource}\n${notes}`));
 
   for (const node of nodes) {
     const fail = (message) => findings.push({ line: node.line, message });
@@ -203,8 +222,12 @@ function check(cvSource, profileSource) {
       review.push({ line: node.line, ids: [], text: node.text, source: '(section title)' });
       continue;
     }
+    if (node.free) {
+      review.push({ line: node.line, ids: [], text: node.text, source: '(claims nothing)' });
+      continue;
+    }
     const known = node.ids.filter((id) => profile.has(id));
-    for (const id of node.ids) if (!profile.has(id)) fail(`${id} is not in the profile`);
+    for (const id of node.ids) if (!profile.has(id)) fail(letter ? profile.missing(id) : `${id} is not in the profile`);
     const source = known.map(profile.text).join(' \n ');
 
     for (const href of links(node)) if (!profileLinks.has(bareUrl(href))) fail(`link is not in the profile: ${href}`);
@@ -231,7 +254,18 @@ function check(cvSource, profileSource) {
         }
       }
     }
-    review.push({ line: node.line, ids: node.ids, text: node.text, source: source.replace(/\s*\n\s*/g, ' / ') });
+    let mark = '';
+    if (letter && known.length) {
+      for (const id of known) if (!profile.origin(id)) fail(`${id} has no origin: start it with "ilan:" or "kişi, <date>:"`);
+      const own = known.filter((id) => profile.origin(id) !== 'ilan');
+      if (node.type === 'sentence' && !own.length) mark = '(about the employer only?) ';
+      else if (node.type === 'sentence' && own.length < known.length) {
+        // "5 years of C++" must not pass because the ad asks for five years.
+        const nowhere = unsupported(node.text, source);
+        for (const q of unsupported(node.text, own.map(profile.text).join(' \n '))) if (!nowhere.includes(q)) fail(`only the ad states this, on a line about the person: ${q}`);
+      }
+    }
+    review.push({ line: node.line, ids: node.ids, text: node.text, source: mark + source.replace(/\s*\n\s*/g, ' / ') });
   }
   findings.sort((a, b) => a.line - b.line);
   return { ok: findings.length === 0, findings, review };
@@ -240,20 +274,24 @@ function check(cvSource, profileSource) {
 module.exports = { check, parseProfile, quantities };
 
 if (require.main === module) {
-  const args = process.argv.slice(2);
-  const files = args.filter((a) => !a.startsWith('--'));
-  if (files.length !== 2) {
-    process.stderr.write('Usage: node check.js <cv.md> <Profil.md> [--json]\n');
+  let args = { values: {}, positionals: [] };
+  try {
+    args = parseArgs({ allowPositionals: true, options: { json: { type: 'boolean' }, kind: { type: 'string' } } });
+  } catch { /* falls through to the usage message */ }
+  const { values: { json, kind = 'cv' }, positionals: files } = args;
+  if (!['cv', 'letter'].includes(kind) || files.length < 2 || files.length > (kind === 'letter' ? 3 : 2)) {
+    process.stderr.write('Usage: node check.js <cv.md> <Profil.md> [--json]\n       node check.js <on-yazi.md> <Profil.md> [<notlar.md>] --kind letter [--json]\n');
     process.exit(2);
   }
   let result;
   try {
-    result = check(...files.map((f) => fs.readFileSync(f, 'utf8')));
+    const [source, profile, notes] = files.map((f) => fs.readFileSync(f, 'utf8'));
+    result = check(source, profile, { kind, notes });
   } catch (e) {
     process.stderr.write(`check.js: ${e.message}\n`);
     process.exit(2);
   }
-  if (args.includes('--json')) process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
+  if (json) process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
   else {
     for (const f of result.findings) process.stdout.write(`line ${f.line}: ${f.message}\n`);
     process.stdout.write(`${result.ok ? 'OK' : `${result.findings.length} finding(s)`}\n\nReview each line against its source:\n`);
