@@ -279,7 +279,7 @@ The two photo cases and the full suite run again, but eval runs have no Bash, so
 
 **Spec review.** `spec-reviewer` on Sonnet, 2026-12-25: 2 blockers (hidden location data, a byte comparison that cannot hold for a PDF), 5 should-fix and 1 question; all accepted.
 
-## 13. Cover letters and LinkedIn text (draft, waiting for approval)
+## 13. Cover letters and LinkedIn text (approved 2026-12-30)
 
 Research: [../../research/radar/2026-12-26-cover-letter-linkedin.md](../../research/radar/2026-12-26-cover-letter-linkedin.md).
 

@@ -47,7 +47,7 @@ Read this first in a new conversation. It is the short version of everything bel
 
 ### Later
 
-- `career`: build cover letters and LinkedIn text, steps 2 to 4 of section 13 of [design/career.md](design/career.md), once the user approves it.
+- `career`: build cover letters and LinkedIn text, steps 2 to 4 of section 13 of [design/career.md](design/career.md).
 - `game-research`, `stack-selection`, `market-research`. Then the pre-production pipeline, kept separate from a per-feature spec/ADR development loop. `project-loop-architect` (per-project agent loops) is a separate tool, designed on its own.
 - Optional: a LICENSE file. `claude plugin validate` passes, but the official plugin directory would refuse a submission without one. Not needed for local use.
 
@@ -80,7 +80,7 @@ Read this first in a new conversation. It is the short version of everything bel
 
 ## 2026-12-30: cv-coach will write cover letters and LinkedIn text
 
-**Decision (user).** Two more flows on the same profile. A letter comes as text to paste, with files only where a document is wanted. The skill asks why this employer each time and leaves that part out without an answer. For LinkedIn it writes the headline, About and experience texts and critiques pasted text; the language follows the target. Design: [design/career.md](design/career.md), section 13, waiting for approval. The earlier plan was to wait for the first real application; the user started it now, and an ad they will not apply to is the trial. Research: [../research/radar/2026-12-26-cover-letter-linkedin.md](../research/radar/2026-12-26-cover-letter-linkedin.md).
+**Decision (user).** Two more flows on the same profile. A letter comes as text to paste, with files only where a document is wanted. The skill asks why this employer each time and leaves that part out without an answer. For LinkedIn it writes the headline, About and experience texts and critiques pasted text; the language follows the target. Design: [design/career.md](design/career.md), section 13, approved the same day. The earlier plan was to wait for the first real application; the user started it now, and an ad they will not apply to is the trial. Research: [../research/radar/2026-12-26-cover-letter-linkedin.md](../research/radar/2026-12-26-cover-letter-linkedin.md).
 
 **Why.** In one study, recruiters rated applicants lower when they suspected an AI wrote the letter, so the reason has to be the person's own. LinkedIn bans tools that automate the site, so the skill never touches the account.
 
