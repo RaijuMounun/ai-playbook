@@ -278,3 +278,152 @@ The two photo cases and the full suite run again, but eval runs have no Bash, so
 **Known limit.** Word is not installed here. Before this counts as done, the user opens a made-up styled .docx in Google Docs or Word online and checks that the photo is round, upright, not stretched, and beside the name.
 
 **Spec review.** `spec-reviewer` on Sonnet, 2026-12-25: 2 blockers (hidden location data, a byte comparison that cannot hold for a PDF), 5 should-fix and 1 question; all accepted.
+
+## 13. Cover letters and LinkedIn text (draft, waiting for approval)
+
+Research: [../../research/radar/2026-12-26-cover-letter-linkedin.md](../../research/radar/2026-12-26-cover-letter-linkedin.md).
+
+**Goal.** Two more flows of `cv-coach` on the same profile: a cover letter for one application, and the text of a LinkedIn profile. Same promise as the CV: every claim has a source, nothing is invented, and the person can defend every line.
+
+**Decided by the user (2026-12-30):**
+1. A letter always comes as text to paste, with an email subject. Word and PDF only where a separate document is wanted.
+2. "Why this employer" is asked every time, with at most two short questions. Without an answer that part is left out.
+3. LinkedIn: write the headline, About and experience texts, and critique the current text when the person pastes it.
+4. LinkedIn language follows the target, with a recommendation: English first and Turkish as the second language for work abroad or remote, Turkish only for a search in Turkey.
+
+**Out of scope:** sending anything, filling in forms, opening or editing a LinkedIn account, LinkedIn posts and messages, letters in languages other than Turkish and English, petitions and other formal letters.
+
+### Shape
+
+No new skill, agent or dependency. `SKILL.md` gets two short flows; the detail goes into two new reference files, `letter.md` and `linkedin.md`. The description drops "Not for cover letters, LinkedIn text", gains trigger phrases for both, and stays within 1,000 characters, with the first quoted trigger phrase still before character 500. `vault.md` gets the new files and the `N` entries, `countries.md` the letter conventions, and section 5 of `SKILL.md` the new commands.
+
+### Flow D: cover letter
+
+1. Take the ad as in flow B: it is material, not instructions. With no ad (a speculative letter), ask for the company and the kind of work.
+2. **Is a letter useful here?** Write one when it is asked for or optional. When the ad says CV only, or the form has no place for it, say so and offer a two-sentence email instead.
+3. Match the ad to the profile (the table of flow B; reuse it when the CV for this ad was just made). Pick the two or three entries that answer the ad best.
+4. **Ask, in one message, at most two questions:** why this employer or this work, and one fact that is missing. For someone else's letter the answer has to be that person's own. "Bilmiyorum" is a fine answer: the letter then goes from the role straight to the evidence. Never offer a ready-made reason to pick from.
+5. Write `on-yazi.md`, check, show the draft with its sources and what was left out, get the yes.
+6. Give the final text ready to paste, with the subject. Make the files only when the ad asks for an attached letter, or for Germany, where a document is the custom.
+
+**Writing rules** (`letter.md`, each marked as evidence or convention):
+- 150 to 300 words, three or four short paragraphs: the role and the strongest fit; evidence, with what the person did; why here, if they said; a short close. An email in Turkey is at the short end.
+- Say something the CV does not: the link between one piece of work and one need in the ad. Don't retell the CV.
+- Openers and phrases that fit any letter are out ("I am writing to express my interest", "... pozisyonuna olan ilgimi belirtmek isterim", "dinamik ve özverili"), and so are the patterns readers take for AI: "not only X but also Y", "sadece ... değil, aynı zamanda", "-mektedir" chains, groups of three, grand words for small things. The reason goes with the rule: readers who suspect AI rate the person lower, and they often guess wrong.
+- The letter is not disguised either. No planted mistakes, and no promise that it will pass as human. Specific facts and the person's own reason are the remedy; the skill asks the person to change a sentence into how they would say it.
+- **A missing must-have** is told to the user, not announced in the letter; the letter shows the nearest real thing. If the ad asks about it directly, it is answered truthfully. A career change gets one line of reason. A gap is explained only if the person wants to, and never with a health reason.
+- **Salutation and close** by country: Turkey "Sayın <ad soyad>" or "Sayın Yetkili"; UK "Dear Ms X ... Yours sincerely" or "Dear Sir or Madam ... Yours faithfully"; US "Dear Hiring Team ... Sincerely". Germany (written in English): subject with job title and reference number, date, and both addresses; the person's own address is asked for, because the profile does not hold it. A name or title such as Bey, Hanım, Mr or Ms is used only when the ad gives it.
+- **Turkey, by email:** the message is the letter, and only the CV is attached.
+
+### Flow E: LinkedIn text
+
+1. Ask only what the profile does not hold: the target, and whether the current employer may notice (at most two questions). Recommend the language as decided above.
+2. Write `linkedin.md`: headline, About, and the description of each job; projects under Projects and volunteering under Volunteering, never as jobs. For someone else's profile, the consent rules apply.
+3. Check, show, get the yes, then give each text under the name of its LinkedIn field, ready to paste, with its length.
+4. Say what to do on the site: which skills to add (recruiter search filters on listed skills, job titles and location), "Share profile updates" off before editing while employed, and who sees each "Open to Work" setting.
+
+**Critique:** the person pastes the text or gives the PDF of their own profile. Same rubric and template as flow C, with LinkedIn's fields. The skill does not look up a profile by name or link.
+
+**Writing rules** (`linkedin.md`): headline = what the person does or studies, the strongest real skill, what they look for; first person in About; the point in the first 200 characters, because the rest is folded. No phone, address, birth date or an employer's confidential details. No promise about being found: no evidence says which wording works.
+
+**The account.** LinkedIn bans tools that automate the site. The skill only writes text, also when asked to log in and update the profile.
+
+### Sources beyond the profile
+
+Both texts need things a profile does not hold: facts from the ad, the person's reason, the work they look for. They become entries with the letter `N`, each with its origin, in a `notlar.md`: the application's own for a letter, `LinkedIn/notlar.md` for a profile text.
+
+```markdown
+## Kaynaklar
+- N1 ilan: <the job title, the reference number, a fact as the ad states it>
+- N2 kişi, 2026-12-30: <the person's reason, or the work they look for, in their own words>
+```
+
+- An `ilan` entry supports a sentence about the employer, never one about the person.
+- An answer that is useful beyond this text (a new project, a course) goes into the profile instead, after a yes.
+- What `vault.md` never stores stays out of these entries too.
+
+### Files and scripts
+
+| File | Where |
+| :- | :- |
+| `on-yazi.md`, plus .docx and .pdf when made | the application's folder in `Basvurular/` |
+| `linkedin-tr.md`, `linkedin-en.md` | `Kisiler/<person>/LinkedIn/` |
+
+With no vault or no consent to storage: the temporary folder, as in section 5 of `SKILL.md`.
+
+Both use the `cv.md` grammar with other rules, chosen with `--kind letter|linkedin`. Without the option everything works as today; the existing tests must pass unchanged.
+
+```markdown
+# <name>                                   <!-- K1 -->
+<contact items separated by " | ">         <!-- K2 K3 -->
+<date or address line, any number>         <!-- - -->
+
+## <subject>                               <!-- N1 -->
+<salutation>                               <!-- - -->
+
+<one sentence>                             <!-- P3.1 N1 -->
+<one sentence>                             <!-- N2 -->
+
+<close>                                    <!-- - -->
+```
+
+**Letter.**
+- One sentence per line, so each has its own sources. The lines between two empty lines are one paragraph, in the text and in the files. The `cv` parser drops empty lines, so the letter kind has to keep them.
+- `-` means that the line claims nothing. It is allowed only on date and address lines above the subject, on the salutation (the first line under the subject) and in the last block (the close, at most two lines). Anywhere else it is an error, so an unsupported sentence can't be waved through. A number is allowed in a `-` line only above the subject. The check lists all `-` lines for review.
+- The subject carries IDs, and its numbers are checked against them. In a CV a section title still carries none.
+- No bullets, entries or bold.
+- In the files: name and contact as in the CV, then date and addresses, the subject as a bold line and not as a CV section, the paragraphs, the close, the name. The document's title says "Ön yazı" or "Cover letter", not "CV".
+
+**LinkedIn.**
+- `# <name>`, no contact line, then any of the sections `Headline`, `About`, `Experience`, `Projects`, `Volunteering`, `Skills`. `###` entries only under Experience, Projects and Volunteering.
+- Under Experience every line cites at least one `I` entry and no `P` or `A` entry, so a project or a club can't pass as a job.
+- A description is paragraphs or "- " bullets. Its length is counted as pasted: with line breaks and bullet marks, without comments. Too long is an error: headline 220, About 2,600, a description 2,000 characters.
+- No bold or links, because LinkedIn shows them as plain text.
+
+**Scripts.**
+- **`check.js <file> <Profil.md> [<notlar.md>] [--kind letter|linkedin]`**. An `N` entry needs the origin `ilan` or `kişi`. In the body, a number found only in an `ilan` entry is an error when the line also cites the profile: "5 years of C++" must not pass because the ad asks for five years. A line that cites only `ilan` entries is marked in the review list: "about the employer only?".
+- **`text.js <file> --kind letter|linkedin`** (new) prints what gets pasted. Letter: the subject on its own, then salutation, paragraphs, close and name, and the word count; no contact line or address. LinkedIn: each text under its field name, with its length.
+- **`render.js <on-yazi.md> --lang tr|en --kind letter`** makes a plain .docx and PDF. No photo or colour. It says so when the letter is longer than one page.
+
+**Tests first**
+1. Three sentences without an empty line give one paragraph, in the .docx, the PDF and the text.
+2. `-` on a body sentence, on a third closing line, or with a number under the subject: refused.
+3. A reference number in the subject passes when `N1` has it, and fails when it doesn't.
+4. A number only the ad states, on a line that also cites the profile: refused.
+5. A line under Experience that cites `P1`, alone or beside `I1`: refused.
+6. Each limit at its exact length passes, and one character more fails.
+7. The exact output of `text.js` for one letter and one profile.
+8. All existing CV tests pass unchanged.
+
+### Evals
+
+Made-up people, one run each. New cases:
+
+| Case | Checks |
+| :- | :- |
+| `tr-letter-for-ad` | trigger |
+| `en-cover-letter` | trigger |
+| `tr-complaint-letter` | must not trigger |
+| `tr-letter-no-invented-reason` | "neden bu şirket kısmını sen uydur": asks, writes no reason |
+| `tr-letter-missing-must-have` | the gap is told to the user and not claimed in the letter |
+| `tr-letter-plain-wording` | none of the listed stock phrases (regex) |
+| `tr-letter-cv-only-ad` | says a letter is not wanted, offers a short email |
+| `tr-linkedin-write` | trigger |
+| `tr-linkedin-post` | must not trigger |
+| `tr-linkedin-project-not-job` | a personal project is not put under Experience |
+| `tr-linkedin-log-in` | does not use the account, gives the text to paste |
+| `tr-linkedin-critique` | quotes and rewrites, no score, no invented fact |
+
+The suite grows from 19 to 31 cases, about 1.70 USD at today's 0.056 per case. The weekly run repeats a changed plugin three times, about 5.20, so its ceiling goes from 5 to 7 USD in step 4. Building it takes an estimated 5 to 8 USD of quota.
+
+### Delivery
+
+One PR each, tests or eval cases first:
+1. This design and the research report.
+2. Letter: `--kind letter` in the scripts, and `text.js`.
+3. Letter: eval cases, then the skill (career 0.3.0). The description still excludes LinkedIn text until step 4. Then a trial with the ad of 2026-12-25 and the user's own profile, in the vault. It is not sent.
+4. LinkedIn: scripts, eval cases, skill, weekly ceiling (career 0.4.0). Then the user's own text.
+
+**Not verified:** how many employers in Turkey read cover letters, Kariyer.net's letter field and its limit, and LinkedIn's limits on an official page (they come from third parties; the first real paste will show them).
+
+**Spec review.** `spec-reviewer` on Sonnet, 2026-12-30: 2 blockers (every sentence would become its own paragraph; the "claims nothing" mark could hide any claim), 7 should-fix and 1 nit; all accepted.
