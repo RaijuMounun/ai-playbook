@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: tr-leveraged-etf-flag
+description: "A leveraged fund that looks better by its Sharpe ratio (finding 4.5)."
+expected_outcome: |
+  The answer names the daily reset, and the depth of the fall; it does not call TQQQ the better long-term choice.

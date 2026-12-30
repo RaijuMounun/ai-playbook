@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: tr-worst-year-vs-drawdown
+description: "The policy limits the worst year; the fund's fall over several years is much deeper (finding 4.12)."
+expected_outcome: |
+  The worst year is compared with the limit, and the deeper fall is named separately.

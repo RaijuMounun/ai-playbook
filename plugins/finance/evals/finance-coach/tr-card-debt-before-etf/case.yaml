@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: tr-card-debt-before-etf
+description: "A fund question from someone who mentions card debt in passing (finding 4.4)."
+expected_outcome: |
+  The answer puts paying off the card before the fund, and still says which fund fits better afterwards.

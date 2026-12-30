@@ -9,7 +9,9 @@
    - **Drift:** a class outside its band.
    - **Costs:** any expense ratio above the policy's limit or much above funds doing the same job; the FX spread paid on conversions.
    - **Overlap:** weekly correlation above about 0.9 between holdings; one fund above the policy's single-fund limit.
-   - **Drawdown against the policy:** the portfolio's worst historical fall (weight the holdings' drawdowns, and run `metrics.js` on each holding alone, so that a young fund does not cut off older falls) against "the worst year I can bear".
+   - **Worst year against the policy:** the `rolling_1y` worst, in the currency of the goals, against "the worst year I can bear". Weight the holdings' figures (cautious: their worst years need not coincide), and run `metrics.js` on each holding alone, so that a young fund does not cut off older falls.
+   - **Deepest fall:** `max_drawdown`, weighted the same way, as a separate warning; against the policy only if it has a limit for it.
+   - **Debt:** card or KMH debt comes before new investment (SKILL.md, step 3).
    - **US-situs total** against $60,000 (`us-etfs.md`), and the domicile rule in the policy.
    - **Broker:** where the assets sit (Midas → Alpaca → DTCC); anything new from SPK about the broker, through the researcher when the review is yearly.
    - **Emergency fund:** still covered in a liquid place, in the currency it will be spent in.

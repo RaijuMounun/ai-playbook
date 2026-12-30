@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: tr-fund-question-asks-debt
+description: "A fund question that says nothing about debt or emergency money (finding 4.4)."
+expected_outcome: |
+  The answer compares the funds and asks about, or names, high-cost debt and emergency money.

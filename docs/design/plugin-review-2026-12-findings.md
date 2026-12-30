@@ -11,7 +11,7 @@ Step 2 of [plugin-review-2026-12.md](plugin-review-2026-12.md), a read-only revi
 | 5. lifestyle, question-writer | Sonnet | done 2026-12-25 |
 | 6. all plugins together, trigger check | Opus | done 2026-12-25 |
 
-**110 findings: 15 high, 52 medium, 43 low** (1.21 came from the review of PR 21, 1.22 from a question of the user). A fixed one has "fixed" in its severity cell. The user decided on 2026-12-25: the high ones first, one at a time and with care, then the others are judged again.
+**113 findings: 15 high, 52 medium, 43 low, 3 without a rating** (1.21 came from the review of PR 21, 1.22 from a question of the user, 4.27 to 4.29 from the finance fixes). A fixed one has "fixed" in its severity cell. The user decided on 2026-12-25: the high ones first, one at a time and with care, then the others are judged again.
 
 ## Proposed order
 
@@ -138,16 +138,16 @@ S = `plugins/finance/skills/finance-coach/SKILL.md`, R = its `references/`, C = 
 | :- | :- | :- | :- | :- | :- | :- |
 | 4.1 | fixed (was high) | C `metrics.js:184`, S:82,120 | One "latest yearly inflation" deflates a TL return over many years (the US side uses the period's average) | Five years of VOO at 33%: 51.5% a year in TL is shown as 13.9% real; with the higher inflation of those years it is far lower | Take the CPI index at both ends; refuse a single rate over 1 year | no |
 | 4.2 | fixed (was high) | C `metrics.js:221`, R `funds.md:9` | "Same period for all" is promised, but every symbol uses its own history, without a warning | QQQ 19.7% against QQQM 15.2% a year for the same index; over the common period both are 15.2% | Trim to the common period and print it | no |
-| 4.3 | script fixed, text open (high) | R `debt.md:5`, C `scenario.js:101` | The taxes on card interest (KKDF, BSMV) are named only for loans | 30,000 TL at 4.25% a month, paying 1,500: 46 months. With the taxes the reviewer believes apply (5.525%), it never ends | Fetch the taxes, add an input | text only |
-| 4.4 | high | S:34,56, R `funds.md:52`, `portfolio-review.md:8` | "Debt and emergency fund first" stands only in `budgeting.md` | "50 bin TL'm var, 30 bin kart borcum var, VOO mu QQQ mu?" can get a fund as the answer, without the debt | Add both to what S looks for | new case |
-| 4.5 | high, run | R `funds.md:52` | No rule on leveraged or inverse ETFs, apart from one line in the policy template | TQQQ gets a better Sharpe ratio than QQQ despite an 82% fall | A flag: daily reset, decay, the policy's ban | new case |
-| 4.6 | medium | S:120, R `tax.md:20` | The brief asks for "this year's" dividend threshold; the March return is about last year | In March 2027 the wrong year's threshold decides whether to declare | Ask for the income year's | no |
-| 4.7 | medium | R `tax.md:17` | Indexation "usually applies to holdings over about a year"; at recent inflation 10% is reached in months | A sale after 6 months skips the lookup and overstates the gain | Check every sale held for more than a few months | no |
+| 4.3 | fixed (was high) | R `debt.md:5`, C `scenario.js:101` | The taxes on card interest (KKDF, BSMV) are named only for loans | 30,000 TL at 4.25% a month, paying 1,500: 46 months. With the taxes the reviewer believes apply (5.525%), it never ends | Fetch the taxes, add an input | text only |
+| 4.4 | fixed (was high) | S:34,56, R `funds.md:52`, `portfolio-review.md:8` | "Debt and emergency fund first" stands only in `budgeting.md` | "50 bin TL'm var, 30 bin kart borcum var, VOO mu QQQ mu?" can get a fund as the answer, without the debt | Add both to what S looks for | new case |
+| 4.5 | fixed (was high; the old text already passed the new case) | R `funds.md:52` | No rule on leveraged or inverse ETFs, apart from one line in the policy template | TQQQ gets a better Sharpe ratio than QQQ despite an 82% fall | A flag: daily reset, decay, the policy's ban | new case |
+| 4.6 | fixed | S:120, R `tax.md:20` | The brief asks for "this year's" dividend threshold; the March return is about last year | In March 2027 the wrong year's threshold decides whether to declare | Ask for the income year's | no |
+| 4.7 | fixed | R `tax.md:17` | Indexation "usually applies to holdings over about a year"; at recent inflation 10% is reached in months | A sale after 6 months skips the lookup and overstates the gain | Check every sale held for more than a few months | no |
 | 4.8 | fixed | C `tax.js:28,89` | A missing price index leaves only a nested note | The yearly total looks final | A top-level "incomplete" | no |
 | 4.9 | fixed | C `tax.js:52` | Quantities are not checked | `"1,5"` gives a gain of 0 without an error | Refuse what is not a number | no |
 | 4.10 | fixed | C `scenario.js:27` | The Turkish thousands dot is read as a decimal | `30.000` TL of debt becomes 30 TL, paid off in 1 month | Read or refuse the format | no |
 | 4.11 | medium | R `debt.md:5,17,22`, `budgeting.md:27` | The text promises what the scripts cannot do: minimum payment only, several debts, break-even of a loan, monthly amount for a goal | The model improvises the maths | Add the commands or drop the promises | no |
-| 4.12 | medium, run | R `funds.md:23`, `portfolio-review.md:12`, `vault.md:36` | The policy says "worst year", the check uses the worst fall over several years | QQQ in TL: −39% against −20%; a 25% limit gives opposite answers | Pick one definition | `tr-reads-drawdown-vs-policy` |
+| 4.12 | fixed (was medium) | R `funds.md:23`, `portfolio-review.md:12`, `vault.md:36` | The policy says "worst year", the check uses the worst fall over several years | QQQ in TL: −39% against −20%; a 25% limit gives opposite answers | Pick one definition | `tr-reads-drawdown-vs-policy` |
 | 4.13 | medium, run | C `fetch.js:45`, `metrics.js:136` | A wrong price from Yahoo is not noticed | One bad day in EQQQ.L makes two Nasdaq funds look diversified (0.69 instead of 0.93) | Flag large one-day reversals | no |
 | 4.14 | fixed | R `us-etfs.md:34`, `docs/design/finance.md:275` | Lines about the user stood in the public repository (more than the reviewer found: docs, templates and test prompts) | Against our own rule on personal data | Neutral wording and made-up people everywhere; the Git history is the user's decision | no |
 | 4.15 | medium | evals `HISTORY.md:5` | Four answers passed their content graders although the skill had not fired | Only the trigger is measured there | Grade what only the skill does | yes |
@@ -162,6 +162,9 @@ S = `plugins/finance/skills/finance-coach/SKILL.md`, R = its `references/`, C = 
 | 4.24 | low, run | C `tax.js:121`, S:64 | A TCMB failure exits 1, the fallback is written for 2 | The fallback does not start | Exit 2 | no |
 | 4.25 | low | `tr-live-rate-researches` | No `network` tag | A network failure counts as a regression | Add it | no |
 | 4.26 | low | S:83 | Text stands on the closing line of a code block | The block does not close | A new line | no |
+| 4.27 | fixed 2026-12-30, found while fixing 4.7 | C `tax.js:27`, R `tax.md:17` | The cost was indexed from the purchase month; GİB's 2026 guide (example 14) starts from the month before it | The rise of one month is missing, so the gain is usually too high | Start one month earlier | no |
+| 4.28 | fixed 2026-12-30, found by the evals of this group | S, step 5 | The reference files were opened in 1 of 44 answers, so the rules in them had no effect | A correct rule in `debt.md` or `funds.md` changes nothing | "Read the reference of the job before you answer" | the new cases |
+| 4.29 | open, to check | `lifestyle`, `health`, `career`, `question-writer` skills | The same may be true there: rules in references that are never opened | Not measured | Count the opened references in saved runs first | no |
 
 **To recheck after 1 January 2027:** `tax.md:8,14-20` (stopaj, indexation, threshold), `us-etfs.md:28,34-42` (estate tax, withholding, broker), `boundaries.md:5`, `saving-investing.md:29`, `data-sources.md:16,26,27`, `funds.md:63`.
 
