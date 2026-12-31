@@ -37,7 +37,8 @@ const plain = (runs) => runs.map((r) => r.text).join('');
 
 // Returns { nodes, errors }. A node is { type, line, ids, runs | parts, text }, with type one of
 // name, contact, section, paragraph, entry, bullet. `parts` holds the runs of each " | " part.
-function parseCv(source) {
+// With `contact: false` the file has no contact line.
+function parseCv(source, { contact = true } = {}) {
   const nodes = [];
   const errors = [];
   const lines = source.replace(/^\uFEFF/, '').split(/\r?\n/);
@@ -68,7 +69,7 @@ function parseCv(source) {
     } else if (/^([*+]\s|\d+[.)]\s|\||>|---|===|```)/.test(body)) {
       return fail('only "- " bullets, headings and plain lines are allowed (no table, quote, rule or numbered list)');
     } else {
-      type = nodes.length === 1 && nodes[0].type === 'name' ? 'contact' : 'paragraph';
+      type = contact && nodes.length === 1 && nodes[0].type === 'name' ? 'contact' : 'paragraph';
       rest = body;
     }
 
@@ -93,7 +94,7 @@ function parseCv(source) {
   });
 
   if (!nodes.length) errors.push({ line: 1, message: 'the file is empty' });
-  else if (nodes[0].type === 'name' && nodes[1]?.type !== 'contact') errors.push({ line: nodes[0].line, message: 'no contact line under the name' });
+  else if (contact && nodes[0].type === 'name' && nodes[1]?.type !== 'contact') errors.push({ line: nodes[0].line, message: 'no contact line under the name' });
   return { nodes, errors };
 }
 

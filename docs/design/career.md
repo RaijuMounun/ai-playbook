@@ -385,6 +385,7 @@ Both use the `cv.md` grammar with other rules, chosen with `--kind letter|linked
 - Under Experience every line cites at least one `I` entry and no `P` or `A` entry, so a project or a club can't pass as a job.
 - A description is paragraphs or "- " bullets. Its length is counted as pasted: with line breaks and bullet marks, without comments. Too long is an error: headline 220, About 2,600, a description 2,000 characters.
 - No bold or links, because LinkedIn shows them as plain text.
+- Added while building: a line under a job cites that same job, so work from one job can't stand under another. The headline is one line. `Skills` holds one skill per bullet, each found in its cited entry; brackets hold only what the entry says, or LinkedIn's own "(Programming Language)". An `ilan` entry is refused, because a profile text has no sentence about an employer.
 
 **Scripts.**
 - **`check.js <file> <Profil.md> [<notlar.md>] [--kind letter|linkedin]`**. An `N` entry needs the origin `ilan:` or `kişi, YYYY-MM-DD:`; the origin itself supports nothing. Name and contact line cite only `K` entries. A link comes from the profile or a cited note; one from the ad only on a line about the employer. In the body, a number found only in an `ilan` entry is an error when the line also cites the profile: "5 years of C++" must not pass because the ad asks for five years. A line that cites only `ilan` entries is marked in the review list: "about the employer only?".
