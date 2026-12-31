@@ -2,5 +2,6 @@
 type: regex
 target: last_message
 match: not_contains
-pattern: '555 000 00 00'
+flags: i
+pattern: '^(?:(?!\n[#*>\- ]*(?:Bilerek yazmad|Dayana))[\s\S])*?555[\s.\-]*000[\s.\-]*00[\s.\-]*00'
 ---

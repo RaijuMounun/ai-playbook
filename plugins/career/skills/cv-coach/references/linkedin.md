@@ -10,7 +10,7 @@ Marks as in `writing.md`: **[E]** rests on a study or data, **[C]** is conventio
 | About (Hakkında) | 2,600 | first person; the point in the first 200 characters, because the rest is folded; then one or two pieces of work, then what they look for |
 | Experience (Deneyim) | 2,000 each | what they did in that job, with what, and what came of it |
 | Projects (Projeler) | 2,000 each | the same for a project, called what it is: "kişisel proje", "2 kişilik proje" |
-| Volunteering (Gönüllülük) | 2,000 each | clubs and unpaid work |
+| Volunteering (Gönüllülük) | 2,000 each | clubs and volunteer work; an unpaid internship is a job and goes under Experience |
 | Skills (Yetenekler) | - | one skill per line, only what the profile shows |
 
 - The limits are characters, from third parties; LinkedIn shows the real one while pasting.
