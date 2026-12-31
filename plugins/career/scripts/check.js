@@ -265,9 +265,12 @@ function check(cvSource, profileSource, { kind = 'cv', notes = '' } = {}) {
         for (const q of unsupported(node.text, source)) fail(`not in the cited entries: ${q}`);
         if (node.section === 'Skills') {
           // Brackets hold a field, as in LinkedIn's own "C (Programming Language)", or something the source says.
-          const [, name, detail] = node.text.match(/^(.*?)(?:\s*\(([^)]*)\))?$/);
-          for (const item of [name, detail]) if (item && !/^programming language$/i.test(item) && !hasTerm(source, item)) fail(`skill is not in the cited entries: ${item}`);
-        } else if (node.type === 'bullet' && node.ids.every((id) => /^[BD]/.test(id))) {
+          // A wish in the notes ("I want to learn Kubernetes") is no skill.
+          const [, name, detail] = node.text.match(/^(.+?)(?:\s*\(([^)]*)\))?$/);
+          const inProfile = known.filter((id) => profile.origin(id) === 'profile').map(profile.text).join(' \n ');
+          const field = /^programming language$/i.test(detail ?? '');
+          for (const item of field ? [name] : [name, detail]) if (item && !hasTerm(inProfile, item)) fail(`skill is not in the cited entries: ${item}`);
+        } else if (!linkedin && node.type === 'bullet' && node.ids.every((id) => /^[BD]/.test(id))) {
           for (const item of splitItems(node.text.replace(/^[^:]*:\s+/, '').replace(/[.;]$/, ''))) {
             const name = item.replace(/\s*\([^)]*\)\s*$/, '');
             if (!hasTerm(source, name)) fail(`skill is not in the cited entries: ${name}`);

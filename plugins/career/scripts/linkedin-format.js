@@ -41,7 +41,7 @@ function parseLinkedin(source) {
 
     if (node.section === 'Experience') {
       if (!jobs(node).length || node.ids.some((id) => /^[PA]/.test(id))) at(node, 'a line under Experience cites a job (I) and no project (P) or activity (A)');
-      else if (node.type !== 'entry' && entry && jobs(entry).length && !jobs(node).some((id) => jobs(entry).includes(id))) at(node, `this line does not cite the job it stands under: ${jobs(entry).join(' ')}`);
+      else if (node.type !== 'entry' && entry && jobs(entry).length && !jobs(node).every((id) => jobs(entry).includes(id))) at(node, `this line cites a job other than the job it stands under: ${jobs(entry).join(' ')}`);
     }
     if (node.type === 'entry') {
       if (!WITH_ENTRIES.includes(node.section)) at(node, `a "### " entry is allowed only under ${WITH_ENTRIES.join(', ')}`);

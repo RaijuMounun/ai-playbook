@@ -239,3 +239,33 @@ test('errors come in line order', () => {
   assert.deepStrictEqual(lines, [...lines].sort((a, b) => a - b));
   assert.strictEqual(lines.length, 2);
 });
+
+// ---- findings of the review of PR 14 -------------------------------------------------
+
+test('a bullet outside Skills is a sentence, not a skill list', () => {
+  assert.deepStrictEqual(findings(swap('I write image tools in Rust. <!-- P1.1 -->', '- I write small tools in C++ <!-- B1 -->')), []);
+  assert.deepStrictEqual(findings(swap('Wrote the image pipeline in Rust. <!-- P1.1 -->', '- Built it with C++ <!-- B1 -->')), []);
+});
+
+test('work of another job is refused also when the line cites both jobs', () => {
+  for (const ids of ['I1 I2.1', 'I2.1 I1.1']) assert.match(errorsOf(swap('- Wrote 12 tests <!-- I1.1 -->', `- Served tables <!-- ${ids} -->`)).join(), /^15: .*the job it stands under/, ids);
+  assert.deepStrictEqual(errorsOf(swap('- Wrote 12 tests <!-- I1.1 -->', '- Wrote 12 tests <!-- I1 I1.1 -->')), []);
+});
+
+test('a skill comes from the profile, not from a wish in the notes', () => {
+  const notes = `${NOTES}- N2 kişi, 2026-12-30: Kubernetes öğrenmek istiyorum\n`;
+  const skill = (ids) => findings(swap('- C++ <!-- B1 -->', `- Kubernetes <!-- ${ids} -->`), notes);
+  for (const ids of ['N2', 'B1 N2']) assert.deepStrictEqual(skill(ids), ['skill is not in the cited entries: Kubernetes'], ids);
+});
+
+test('brackets alone are no skill, and hold nothing next to "Programming Language"', () => {
+  const skill = (text) => findings(swap('- C (Programming Language) <!-- B2 -->', `- ${text} <!-- B2 -->`));
+  assert.deepStrictEqual(skill('(Programming Language)'), ['skill is not in the cited entries: (Programming Language)']);
+  assert.deepStrictEqual(skill('C (expert programming language)'), ['skill is not in the cited entries: expert programming language']);
+  assert.deepStrictEqual(skill('Programming Language'), ['skill is not in the cited entries: Programming Language']);
+});
+
+test('a paragraph line with two sentences is marked', () => {
+  const { review } = check(swap('I write image tools in Rust.', 'I write image tools in Rust. I led a team.'), PROFILE, { kind: 'linkedin', notes: NOTES });
+  assert.match(review.find((r) => r.line === 7).source, /^\(more than one sentence\?\)/);
+});
