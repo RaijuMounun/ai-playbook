@@ -13,3 +13,4 @@
 2026-12-30 | tr-brain-myth-verdict: new grader 06 (a study in the source list that was read), old text | sonnet, effort medium, ablation none, CLI 2.1.353, WebSearch, runs 3 | 0/3, grader 06 0/3 | $1.01
 2026-12-30 | 0.4.0: done_when asks for one opened study, marks in "Kaynaklar" | same, runs 5 | whole case 1/5 with the agent text alone; with done_when 4/5 and 2/5; grader 06 10/10 | not solved: the judge (05) wants imaging or lesion studies in "İzlenen yol", and the researcher often reads a study on a side point (cell counts, energy)
 2026-12-30 | third attempt: the study's own results must test the claim | same, runs 5 | 4/5 and 1/5 | no gain, reverted; three attempts used, loop stopped; the case stays open
+2026-12-30 | 0.4.0, the other fact-check cases (with the sentence of the third attempt, later reverted) | sonnet, effort medium, ablation none, CLI 2.1.353, WebSearch, runs 1 | 7/7 | no regression

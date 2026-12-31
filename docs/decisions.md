@@ -80,7 +80,7 @@ Read this first in a new conversation. It is the short version of everything bel
 
 ## 2026-12-30: web-researcher says how it read each source, and a hook checks it
 **Decision.** research 0.4.0 marks every source `opened`, `abstract` or `snippet`; a claim that matters can't rest on snippets alone. The word budget hook became `report-check.js` and also compares the marks with the pages opened in the run: a report that is wrong about it goes back once. The skills carry the mark into the user's answer. The researcher reads abstracts through Europe PMC's public API, and does not open Reddit or work around a site that refuses.
-**Why.** Findings 2.1 and 2.3: in 53 of 74 logged runs the report cited pages that were never opened, about 43% of all links, with nothing to show it. In the new eval case the old text opened no page at all in 3 of 3 runs. Prompt rules alone had failed for the word budget, so this rule got a hook from the start.
+**Why.** Findings 2.1 and 2.3: in 52 of 74 logged runs the report cited pages that were never opened, about 43% of all links, with nothing to show it. In the new eval case the old text opened no page at all in 3 of 3 runs. Prompt rules alone had failed for the word budget, so this rule got a hook from the start.
 **Limits.** `tr-brain-myth-verdict` still fails about half of its runs (finding 2.16). The hook cannot see whether a page that opened was also read well.
 **Revisit** after the first ten real reports in the research log: are the marks right, and does the extra round cost much?
 

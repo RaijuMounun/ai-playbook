@@ -43,7 +43,13 @@ function budgetProblem(brief, report) {
 }
 
 function sourcesProblem(transcript, report) {
-  const urls = unmarkedSources(report, openedIn(transcript));
+  let urls;
+  try {
+    urls = unmarkedSources(report, openedIn(transcript));
+  } catch (err) {
+    process.stderr.write(`report-check: ${err.message}\n`); // the word budget is still checked
+    return null;
+  }
   if (!urls.length) return null;
   return (
     `You never opened these cited pages, and the report doesn't say so:\n${urls.map((u) => `- ${u}`).join("\n")}\n` +

@@ -106,6 +106,61 @@ test('pages read through Bash count: curl, a shell variable in the address, git 
   for (const url of ['https://c.org/x', 'https://c.org/refused', 'https://c.org/named', 'https://b.org/p/3.html', 'https://b.org/q', 'https://github.com/o/r2', 'https://github.com/x/y']) assert.ok(!is(url), url);
 });
 
+test('a command that only names an address, or asks only for its status, opens nothing', () => {
+  const A = 'https://a.org/x';
+  for (const command of [
+    `cat > d.md <<'EOF'\nlimits requests [A](${A}) (opened)\ncurl is a tool\nEOF`,
+    `echo "requests, curl and gh: ${A}"`,
+    `curl -s -o /dev/null -w "%{http_code}" ${A}`,
+    `curl -sI ${A}`,
+    `curl --head ${A}`,
+    `for u in ${A} https://b.org/y; do curl -s -o /dev/null -w "%{http_code}" $u; done`,
+  ]) assert.ok(!opened(['Bash', { command }, 'HTTP/2 200'])(A), command);
+  const mixed = opened(['Bash', { command: `curl -sI https://b.org/y; curl -s ${A}` }, 'page']);
+  assert.ok(mixed(A) && !mixed('https://b.org/y'));
+});
+
+test('a script that gets the address, or a variable that holds it, does open the page', () => {
+  const A = 'https://a.org/x';
+  for (const command of [
+    `python f.py ${A}`,
+    `python - <<'EOF'\nimport urllib.request\nprint(urllib.request.urlopen("${A}").read())\nEOF`,
+    `B=https://a.org; curl -s $B/x`,
+    `B="https://a.org"\ncurl -s "\${B}/x" | head`,
+    `for u in ${A} https://b.org/y; do curl -s "$u" | head -5; done`,
+    `cd tmp && curl -sL -o page.html ${A} && grep title page.html`,
+    `get(){ curl -sL -o "$1" -w "%{http_code}" "$2"; }\nget x.html ${A}`,
+    `python -X utf8 f.py \\\n  https://b.org/y \\\n  ${A}`,
+    `for u in https://b.org/y ${A}; do h=$(curl -sL "$u"); echo "$h" | head -2; done`,
+  ]) assert.ok(opened(['Bash', { command }, 'page text'])(A), command);
+  assert.ok(!opened(['Bash', { command: 'B=https://a.org/docs; curl -s $B/x' }, 'page'])('https://a.org/docs'));
+  assert.ok(!opened(['Bash', { command: 'for i in 1 2; do curl -s https://a.org/p/$i; done' }, 'page'])('https://a.org/p/done'));
+});
+
+test('a search that lists or finds no paper reads none, and a strange address breaks nothing', () => {
+  const E = 'https://www.ebi.ac.uk/europepmc/webservices/rest/search?resultType=core&format=json&query=';
+  const paper = 'https://pubmed.ncbi.nlm.nih.gov/12345678';
+  assert.ok(!opened(fetched('https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=sugar', '12345678'))(paper));
+  assert.ok(!opened(fetched(`${E}EXT_ID:12345678`, '{"hitCount":0}'))(paper));
+  assert.ok(!opened(fetched(`${E}EXT_ID:12345678`, 'The response contains no results.'))(paper));
+  assert.ok(!opened(fetched(E.replace('core', 'lite'), 'PMID 12345678, title only'))(paper));
+  assert.ok(opened(fetched(`${E}EXT_ID:12345678`, 'Title: Sugar. Abstract: no effect.'))(paper));
+  assert.ok(opened(fetched(`${E}%E7ocuk`, 'PMID 12345678. Abstract: x'))(paper));
+});
+
+test('the same address in another spelling is the same page', () => {
+  assert.ok(opened(fetched('https://tr.wikipedia.org/wiki/Şeker'))('https://tr.wikipedia.org/wiki/%C5%9Eeker'));
+  assert.ok(opened(fetched('https://a.org/p?id=2'))('https://a.org/p?utm_source=x&id=2'));
+  assert.ok(opened(fetched('https://a.org/p?id=2'))('https://a.org/p?id=2&utm_source=x'));
+});
+
+test('a mark in other words, and a Turkish report, are understood', () => {
+  const report = (text) => unmarkedSources(text, () => false);
+  const A = 'https://a.org/x';
+  for (const ok of [`- [A](${A}) (tier 3, search snippet)`, `1. [A](${A}), 2024: yalnız arama sonucunda görüldü`, `## Doğrulanamayanlar\n- ${A}`]) assert.deepStrictEqual(report(ok), [], ok);
+  assert.deepStrictEqual(report(`1. [A](${A}), 2024: açıldı`), [A]);
+});
+
 test('an unopened page needs its own mark next to the link', () => {
   const report = (text) => unmarkedSources(text, () => false);
   const A = 'https://a.org/x';

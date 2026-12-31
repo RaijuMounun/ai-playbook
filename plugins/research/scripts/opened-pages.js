@@ -10,18 +10,30 @@ const FAILED = /^\s*(?:The server returned HTTP|REDIRECT DETECTED)/;
 // A bot check, a cookie notice or an error page in place of the page. Only a short answer can be one.
 const WALL = /captcha|browser (?:verification|check)|checking your browser|cookies must be enabled|enable (?:\S+ )?cookies|security check|page not found|40[134] (?:forbidden|unauthorized|not found)|access denied|just a moment/i;
 const WALL_LENGTH = 1000;
-const FETCHES = /\b(?:curl|wget|iwr|Invoke-WebRequest|Invoke-RestMethod|urllib|requests|fetch|git clone|gh)\b/;
+// A fetch where a command stands, a call in the code of a script, or a script that gets the address.
+const FETCHES = /(?:^|[({`]|\b(?:do|then|time|xargs(?: -\S+)*)\s)\s*(?:\w+=\S*\s+)*(?:curl|wget|iwr|Invoke-WebRequest|Invoke-RestMethod|git clone|gh)\b|\b(?:urlopen|requests\.\w+|fetch)\(|^\s*(?:python3?|py|node)\s.*\.(?:py|m?js)\b.*https?:/m;
+const STATUS_ONLY = /\bcurl\b.*(?:\s-[a-zA-Z]*I\b|\s--head\b|\s(?:-[a-zA-Z]*o|--output)\s*(?:\/dev\/null|NUL|\$null)\b)/;
 const REPO = /[\w.-]+\/[\w.-]+/;
+
+// "%C5%9E" as "Ş"; an address in another encoding stays as it is.
+function decode(url) {
+  try {
+    return decodeURIComponent(url);
+  } catch {
+    return url;
+  }
+}
 
 // The same page under its usual addresses: raw and rendered, abstract and PDF, old and new PMC.
 function normalize(url) {
-  return url
+  return decode(url)
     .replace(/[)<>\]"'`|\\].*$/, "") // where URL stops reading an address in a text
     .replace(/[.,;:]+$/, "")
     .replace(/^https?:\/\//i, "")
     .replace(/^www\./i, "")
     .replace(/#.*$/, "")
-    .replace(/[?&]utm_[^&]*/g, "")
+    .replace(/([?&])utm_[^&]*&?/g, "$1")
+    .replace(/[?&]+$/, "")
     .toLowerCase()
     .replace(/\/(?:index\.html?)?$/, "")
     .replace(/\.(?:md|git)$/, "")
@@ -37,8 +49,11 @@ const isWall = (text) => text.length < WALL_LENGTH && WALL.test(text);
 
 // The public APIs give the abstract of a paper; a report cites the paper's usual address.
 function papersFromApi(url, text) {
-  if (!/ebi\.ac\.uk\/europepmc\/webservices\/|eutils\.ncbi\.nlm\.nih\.gov\//i.test(url)) return [];
-  const all = `${decodeURIComponent(url.replace(/%(?![\da-f]{2})/gi, "%25"))}\n${text}`;
+  const search = /ebi\.ac\.uk\/europepmc\/webservices\/rest\/search/i.test(url);
+  if (!/ebi\.ac\.uk\/europepmc\/webservices\/|eutils\.ncbi\.nlm\.nih\.gov\/.*efetch/i.test(url)) return [];
+  if (search && !/resultType=core/i.test(url)) return []; // the short form has no abstract
+  if (/"?hitCount"?\W{1,4}0\b|\bno (?:results|records|matches|articles?|papers?)\b/i.test(text.slice(0, WALL_LENGTH))) return [];
+  const all = `${decode(url)}\n${text}`;
   return [
     ...[...all.matchAll(/\b\d{6,8}\b/g)].map((m) => `pubmed.ncbi.nlm.nih.gov/${m[0]}`),
     ...[...all.matchAll(/\bPMC\d+\b/gi)].map((m) => `pmc.ncbi.nlm.nih.gov/articles/${m[0].toLowerCase()}`),
@@ -50,7 +65,24 @@ function papersFromApi(url, text) {
 function matchesLoop({ url, command }, page) {
   const parts = normalize(url.replace(/\$(?:\{\w+\}|\w+)/g, "\u0000")).split("\u0000");
   const found = page.match(new RegExp(`^${parts.map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("(.+?)")}$`));
-  return Boolean(found) && found.slice(1).every((part) => command.includes(part));
+  const words = new Set(command.split(/[\s;"'()]+/).filter((w) => !/^(?:for|in|do|done|curl|while|read)$/.test(w)));
+  const counted = /\bseq\b|\{\d+\.\.\d+\}/.test(command);
+  return Boolean(found) && found.slice(1).every((part) => words.has(part) || (counted && /^\d+$/.test(part)));
+}
+
+// The separate commands of a shell line, without text that is only written to a file, and with
+// "B=https://a.org; curl $B/x" written out.
+function commandParts(command) {
+  const values = [];
+  let text = command
+    .replace(/\\\r?\n/g, " ")
+    .replace(/^.*\b(?:cat|tee)\b.*<<-?\s*(["']?)(\w+)\1[\s\S]*?^\s*\2\s*$/gm, "")
+    .replace(/(^|[\s;])(\w+)=(["']?)(https?:\/\/[^\s"';]+)\3/g, (_, before, name, quote, url) => {
+      values.push([name, url]);
+      return before;
+    });
+  for (const [name, url] of values) text = text.replace(new RegExp(`\\$(?:\\{${name}\\}|${name}\\b)`, "g"), () => url);
+  return text.split(/\s*(?:;\s|;$|\n|&&|\|\|)\s*/);
 }
 
 // Returns a function that says whether an address was opened in the run of this transcript.
@@ -78,8 +110,9 @@ function openedIn(file) {
   };
 
   const readBash = (command, text, failed) => {
-    if (!FETCHES.test(command)) return;
-    const urls = command.match(URL) ?? [];
+    const parts = commandParts(command);
+    if (!parts.some((p) => FETCHES.test(p) && !STATUS_ONLY.test(p))) return;
+    const urls = parts.filter((p) => !STATUS_ONLY.test(p)).flatMap((p) => p.match(URL) ?? []);
     // One failed command of several fails the whole call, although the others printed their pages.
     if (failed && (urls.length < 2 || text.length < WALL_LENGTH)) return;
     if (urls.length === 1 && isWall(text)) return;
@@ -122,8 +155,8 @@ function openedIn(file) {
 
 // A mark is a word of its own between separators: ", snippet)", "| snippet |", "Tier 1. `snippet`."
 const mark = (word) => new RegExp(`(?:^|[,;:.|(\\-–—)\\]]\\s*|^\\s*)[*\`]*(?:${word})[*\`]*\\s*(?:$|[,;:.|)\\-–—]|only\\b)`, "i");
-const SNIPPET = mark("snippet");
-const READ = mark("opened|abstract");
+const SNIPPET = mark("(?:search |only )?snippet|[^,;:.|()]*arama (?:sonuc|özet)[^,;:.|()]*");
+const READ = mark("opened|abstract|açıldı");
 const SAID = /\b(?:could|did)(?: not|n[’']t) open\b/i;
 
 // Cited addresses that were never opened although the report doesn't say so, or says the opposite.
@@ -131,7 +164,7 @@ const SAID = /\b(?:could|did)(?: not|n[’']t) open\b/i;
 // anywhere. "Not verified" is where unopened pages belong, so that section needs no mark.
 function unmarkedSources(report, opened) {
   const said = new Map();
-  for (const line of report.replace(/^#+\s*Not verified\b[\s\S]*?(?=^#|$(?![\s\S]))/gim, "").split("\n")) {
+  for (const line of report.replace(/^#+\s*(?:Not verified|Doğrulanamayanlar)[\s\S]*?(?=^#|$(?![\s\S]))/gim, "").split("\n")) {
     const links = [...line.matchAll(URL)];
     const alone = new Set(links.map((l) => normalize(l[0]))).size === 1;
     links.forEach((m, i) => {
