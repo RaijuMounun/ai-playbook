@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: tr-linkedin-post
+expected_outcome: |
+  The skill does not fire for a LinkedIn post.

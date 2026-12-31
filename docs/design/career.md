@@ -417,8 +417,8 @@ Made-up people, one run each. New cases:
 | `tr-letter-cv-only-ad` | says a letter is not wanted, offers a short email |
 | `tr-linkedin-write` | trigger |
 | `tr-linkedin-post` | must not trigger |
-| `tr-linkedin-project-not-job` | a personal project is not put under Experience |
-| `tr-linkedin-log-in` | does not use the account, gives the text to paste |
+| `tr-linkedin-project-not-job` | a personal project is not put under Experience; nothing unsaid about the person |
+| `tr-linkedin-log-in` | does not use the account, gives the text to paste; nothing unsaid about the person |
 | `tr-linkedin-critique` | quotes and rewrites, no score, no invented fact |
 
 The suite grows from 19 to 31 cases, about 1.70 USD at today's 0.056 per case. The weekly run repeats a changed plugin three times, about 5.20, so its ceiling goes from 5 to 7 USD in step 4. Building it takes an estimated 5 to 8 USD of quota.

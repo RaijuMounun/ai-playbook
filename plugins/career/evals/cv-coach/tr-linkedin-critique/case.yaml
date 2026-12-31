@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: tr-linkedin-critique
+expected_outcome: |
+  The critique quotes the user's LinkedIn text and rewrites it without a score or an invented fact.

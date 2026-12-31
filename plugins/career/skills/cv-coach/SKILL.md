@@ -1,6 +1,6 @@
 ---
 name: cv-coach
-description: Writes, tailors and critiques CVs (resumes) and writes cover letters, in Turkish or English, for the user or someone they help, in any field. Works from a private master profile, so every line has a source and nothing is invented; matches a job ad to the profile, names the gaps, applies country rules, makes a Word file and PDF. Use when someone wants a CV or cover letter written, updated, translated, adapted to a job or internship ad, or a CV reviewed, or asks how employers screen CVs ("cv hazırla", "özgeçmiş", "cv'mi güncelle", "bu ilana göre cv", "ön yazı yaz", "cv'me bakar mısın", "kardeşim için cv", "staj başvurusu", "ATS cv'mi eler mi", "write my CV", "tailor my resume to this job", "cover letter"). Also use it, before any document skill, when a CV or cover letter is wanted as a Word file or PDF. Not for LinkedIn text, application forms, other formal letters or complaints, computer-vision code (cv2), or resuming a download.
+description: Writes, tailors and critiques CVs (resumes) and LinkedIn profile text, and writes cover letters, in Turkish or English, for the user or someone they help. Works from a private master profile, so nothing is invented; matches a job ad to the profile and names the gaps; applies country rules, makes Word and PDF files. Use when someone wants a CV, cover letter or LinkedIn profile written, updated, translated, adapted to a job ad or reviewed, or asks how employers screen CVs ("cv hazırla", "özgeçmiş", "bu ilana göre cv", "ön yazı yaz", "cv'me bakar mısın", "kardeşim için cv", "staj başvurusu", "ATS cv'mi eler mi", "linkedin profilimi düzelt", "linkedin hakkında yazısı", "write my CV", "tailor my resume to this job", "cover letter"). Also use it, before any document skill, when a CV or cover letter is wanted as a Word file or PDF. Not for LinkedIn posts or messages, application forms, other formal letters or complaints, computer-vision code (cv2), or resuming a download.
 ---
 
 # CV Coach
@@ -19,9 +19,9 @@ Three rules hold in every flow, also when the user asks otherwise:
 
 Find the vault and the person as described in [references/vault.md](references/vault.md). Name the person in your first line when it is not obvious. Without a vault, work from the text in the conversation and say that nothing was saved.
 
-**Someone else's CV needs that person's consent first.** Ask two things: did they agree to Claude working with their details, and did they agree to the details being stored in the vault? Until the first is answered with yes, don't work on that CV or letter at all: no draft, no profile, and no critique, not even a one-line first impression. That message holds only the questions. Without the second, use the temporary folder of section 5 and save nothing. If the user has already said so, don't ask again. Details in `vault.md`.
+**Someone else's CV needs that person's consent first.** Ask two things: did they agree to Claude working with their details, and did they agree to the details being stored in the vault? Until the first is answered with yes, don't work on that CV, letter or LinkedIn text at all: no draft, no profile, and no critique, not even a one-line first impression. That message holds only the questions. Without the second, use the temporary folder of section 5 and save nothing. If the user has already said so, don't ask again. Details in `vault.md`.
 
-Then pick the flow: write (2), tailor (3), critique (4) or cover letter (7). A question about CVs in general ("ATS eler mi?") is answered directly from the reference files, with no flow; [references/ats.md](references/ats.md) covers how screening works.
+Then pick the flow: write (2), tailor (3), critique (4), cover letter (7) or LinkedIn text (8). A question about CVs in general ("ATS eler mi?") is answered directly from the reference files, with no flow; [references/ats.md](references/ats.md) covers how screening works.
 
 Ask in one message, at most four questions, each with options and your recommendation first. Ask only what changes the CV and is not in the profile: target role, country, language. If the user asked for no questions, choose sensible defaults, name them, and go on.
 
@@ -130,3 +130,39 @@ Read [references/letter.md](references/letter.md) and the letter part of [refere
 
 **Bilerek yazmadıklarım:** ilanda olup profilde olmayanlar, cevabı olmayan sorular.
 ```
+
+## 8. LinkedIn profile text
+
+For the headline (Başlık), About (Hakkında) and the descriptions under Experience, Projects and Volunteering. Read [references/linkedin.md](references/linkedin.md) before the first draft, also for a quick one in the chat.
+
+**A profile text invites sentences nobody said**, just as a letter does, and the rule of section 7 holds here too. Leave out what a job or project taught them, what they enjoy, what interests them, how they work, and what they hope to learn, unless they said it. "Kafede çalışmak bana sorumluluk kazandırdı" is invented, however harmless it sounds; "Servis yaptım ve akşamları kasayı kapattım" is not. What they look for is a fact when they told you.
+
+**A project goes under Projects, a club or volunteer work under Volunteering, never under Experience.** A job or internship stays under Experience, paid or not. That also holds with a label such as "Freelance", "Bağımsız Geliştirici" or "Kişisel Projeler", and when the user asks for it: say why in one sentence, and give the text for the right field. Without a job, the Experience field stays empty.
+
+**You don't touch the account.** LinkedIn bans tools that change the site, so don't log in, click or fill in anything there, also when asked and also with a browser at hand. Say so in one sentence and give the text to paste. Don't look up a profile by name or link either: ask for the pasted text or the PDF of their own profile.
+
+1. **Ask, in one message, at most two questions,** and only what is not known: the target (where, and what kind of work), and whether a current employer may notice the change. Recommend the language: English first with Turkish as the second language for work abroad or remote, Turkish for a search in Turkey. With two languages, do steps 2 to 4 for each.
+2. Write `LinkedIn/linkedin-tr.md` or `linkedin-en.md` in the person's folder, in the format in `linkedin.md`, with the `N` entries, if there are any, in `LinkedIn/notlar.md`. Then check, and fix every finding in the text:
+
+   `node "${CLAUDE_PLUGIN_ROOT}/scripts/check.js" <linkedin-tr.md> <Profil.md> [<notlar.md>] --kind linkedin`
+
+   Read the review list against the sources, as in section 5.
+3. Show the draft with its sources and what was left out, and ask the person to change what they would say differently. Put changes into the file and check again. Then get a yes.
+4. Give the final text, each field on its own with its length: `node "${CLAUDE_PLUGIN_ROOT}/scripts/text.js" <linkedin-tr.md> --kind linkedin`. Lengths come only from this script: if it didn't run, give none, because a guessed count is wrong. Add what to do on the site, from `linkedin.md`, but only what applies to this person.
+5. Save as in section 5.
+
+```markdown
+**Kısa cevap:** Dil önerisi, profilde öne çıkan şey, en önemli eksik.
+
+**Sana sorular:** (en fazla 2)
+
+**Başlık**, **Hakkında**, **Deneyim**, **Projeler**, **Gönüllülük**, **Yetenekler:** (her biri ayrı, yapıştırmaya hazır; gerekmeyeni yazma)
+
+**Dayanakları:** hangi cümle neye dayanıyor.
+
+**Bilerek yazmadıklarım:** nedeniyle.
+
+**Sitede yapacakların:** ...
+```
+
+**Critique:** the person's pasted text or the PDF of their profile. Use the rules and the template of [references/critique.md](references/critique.md), field by field, and the limits and field rules of `linkedin.md`: a phone number or home address goes out, and a project under Experience moves to Projects. Skip format and country fit. A rewrite adds no fact: a missing one is a visible blank in brackets, with no suggested technologies or features in it. What they didn't say is a question, not a fact: whether they study, whether they have a job now, which other tools they used.

@@ -14,7 +14,7 @@ Read this first in a new conversation. It is the short version of everything bel
   - `health` (`health-coach`): personal health with the private `saglik-vault`; a SessionStart hook lists due `Takip.md` items.
   - `finance` (`finance-coach`): US-listed ETFs through Midas, data, metrics and tax scripts, private `finans-vault`.
   - `lifestyle` (`style-coach`): style, wardrobe and grooming products; data in the health vault under `07_Stil/`. Healthy-skin routines and products belong here; skin and hair conditions stay with health-coach.
-  - `career` (`cv-coach`): writes, tailors and critiques CVs, and writes cover letters (since 0.3.0), from a master profile in a private vault (`CAREER_VAULT`), with scripts that check every line for a source and render .docx and PDF. Design in [design/career.md](design/career.md).
+  - `career` (`cv-coach`): writes, tailors and critiques CVs, writes cover letters (since 0.3.0), and writes and critiques LinkedIn profile text (since 0.4.0), from a master profile in a private vault (`CAREER_VAULT`), with scripts that check every line for a source and render .docx and PDF. Design in [design/career.md](design/career.md).
   - `dev-workflow`: a hook that blocks commits and pushes on a repository's default branch, the `spec-reviewer` agent (independent review of a spec before the user approves it, entry of 2026-12-22), and the `pr-reviewer` agent for fresh-context PR reviews (entries of 2026-12-18).
 - **What is measured.** Every plugin with a skill has trigger and job-quality eval cases, except `prompt-craft`, which has none yet. The cases that still fail, and for how long, come from `node scripts/open-eval-failures.js`, which reads the weekly reports; no list is kept by hand here. A case closes only after a clean result of 3 or more runs. Cases tagged `network` can fail because the cloud cannot open the web pages they need, not because of the skill.
 - **What runs on its own.** The cloud routine `weekly-evals` runs every eval suite on Mondays, 3 hours before the weekly quota reset (entry of 2026-12-11), and writes a report to the `eval-reports` branch. Its instructions are in [evals/weekly-run.md](../evals/weekly-run.md) (since 2026-12-23), so changing them goes through a PR. The desktop task `weekly-evals-drift-check` runs on Saturday, Sunday and Monday at 10:00 local time on Haiku (daily until 2026-12-25), archives its own old sessions, keeps that timing if the reset moves, relays new reports, and collects new web-researcher reports to `~/.claude/research-log/`.
@@ -47,7 +47,6 @@ Read this first in a new conversation. It is the short version of everything bel
 
 ### Later
 
-- `career`: build cover letters and LinkedIn text, steps 2 to 4 of section 13 of [design/career.md](design/career.md).
 - `game-research`, `stack-selection`, `market-research`. Then the pre-production pipeline, kept separate from a per-feature spec/ADR development loop. `project-loop-architect` (per-project agent loops) is a separate tool, designed on its own.
 - Optional: a LICENSE file. `claude plugin validate` passes, but the official plugin directory would refuse a submission without one. Not needed for local use.
 
@@ -90,7 +89,7 @@ Read this first in a new conversation. It is the short version of everything bel
 
 **Why.** In one study, recruiters rated applicants lower when they suspected an AI wrote the letter, so the reason has to be the person's own. LinkedIn bans tools that automate the site, so the skill never touches the account.
 
-**State.** The cover letter part is built (career 0.3.0) and was tried with the ad above. LinkedIn is next. What the first measurements showed: the model did not make up a reason for the employer, but it wrote small sentences nobody had said ("bu proje bana ekip çalışmasını öğretti", "öğrenmek istiyorum"). That rule is in `SKILL.md` itself, because the reference file is not always opened.
+**State.** The cover letter part is built (career 0.3.0) and was tried with the ad above. The LinkedIn part is built too (career 0.4.0), and the user's own text is drafted in the vault, waiting for their yes; projects stay out of Experience, also with a label such as "Kişisel Projeler". What the first measurements showed: the model did not make up a reason for the employer, but it wrote small sentences nobody had said ("bu proje bana ekip çalışmasını öğretti", "öğrenmek istiyorum"). That rule is in `SKILL.md` itself, because the reference file is not always opened.
 
 ## 2026-12-30: finance: debt first, and the references are read before the answer
 **Decision.** finance-coach 0.2.6 names card or KMH debt and missing emergency money before a new investment, counts the taxes on card interest, flags leveraged funds, and compares the policy's "worst year" with the worst one-year return, not with the deepest fall. `tax.js` indexes the cost from the month before the purchase (GİB guide 2026, example 14). The skill now opens the reference of the job before it answers.
