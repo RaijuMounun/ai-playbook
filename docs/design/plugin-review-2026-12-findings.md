@@ -11,7 +11,7 @@ Step 2 of [plugin-review-2026-12.md](plugin-review-2026-12.md), a read-only revi
 | 5. lifestyle, question-writer | Sonnet | done 2026-12-25 |
 | 6. all plugins together, trigger check | Opus | done 2026-12-25 |
 
-**115 findings: 15 high, 52 medium, 43 low, 5 without a rating** (1.21 came from the review of PR 21, 1.22 from a question of the user, 4.27 to 4.29 from the finance fixes, 2.15 and 2.16 from the web-researcher fix). A fixed one has "fixed" in its severity cell. The user decided on 2026-12-25: the high ones first, one at a time and with care, then the others are judged again.
+**117 findings: 15 high, 53 medium, 44 low, 5 without a rating** (1.21 came from the review of PR 21, 1.22 from a question of the user, 4.27 to 4.29 from the finance fixes, 2.15 and 2.16 from the web-researcher fix, 5.18 and 5.19 from the question-writer fix). A fixed one has "fixed" in its severity cell. The user decided on 2026-12-25: the high ones first, one at a time and with care, then the others are judged again.
 
 ## Proposed order
 
@@ -176,16 +176,16 @@ QW = `plugins/question-writer`, LS = `plugins/lifestyle/skills/style-coach`.
 
 | Id | Severity | Where | Problem | What goes wrong | Proposed fix | Evals |
 | :- | :- | :- | :- | :- | :- | :- |
-| 5.1 | high | QW `skills/question-set/SKILL.md:76,114` | The key file holds the outcome code, not its text | The reviewer cannot judge whether an item fits the outcome and guesses | Code and full text in `key.md` | yes |
-| 5.2 | medium | QW `item-writing/references/item-types.md:12` against `item-writing/SKILL.md:32` | The table offers "Hangi görsel bu masala ait olabilir?", which the skill forbids | An outcome on predicting from title and pictures gets the reversed item | Title and picture first, text predictions as options | existing case |
-| 5.3 | medium | QW `question-set/SKILL.md:112` against `:42,59` | The brief says all outcomes differ; the flow allows an agreed repeat | Agreed repeats are reported as faults | Align the brief | no |
+| 5.1 | fixed (was high); measured 2026-12-31: with the texts in the message the old skill passed them on, with codes only it started the check without asking (3/3) | QW `skills/question-set/SKILL.md:76,114` | The key file holds the outcome code, not its text | The reviewer cannot judge whether an item fits the outcome and guesses | Code and full text in `key.md` | yes |
+| 5.2 | fixed (was medium); the old text passed its case 3/3, so this corrects a contradiction, not a seen failure | QW `item-writing/references/item-types.md:12` against `item-writing/SKILL.md:32` | The table offers "Hangi görsel bu masala ait olabilir?", which the skill forbids | An outcome on predicting from title and pictures gets the reversed item | Title and picture first, text predictions as options | existing case |
+| 5.3 | fixed (was medium); the old skill added the exception to the brief by itself 6/6, so no wrong report was seen | QW `question-set/SKILL.md:112` against `:42,59` | The brief says all outcomes differ; the flow allows an agreed repeat | Agreed repeats are reported as faults | Align the brief | no |
 | 5.4 | medium | LS `references/grooming.md:18-21` | Moisturiser, cleanser and antiperspirant claims are "Güçlü", but the research notes had them from search snippets only | A strong label without an opened source | Open the sources, or lower the label | if labels change |
 | 5.5 | medium | `tr-grooming-evidence-label`, `tr-shaving-quick-question` grader 02 | Only the presence of a label is checked | "Gerek yok. Kanıt düzeyi: Güçlü" passes | A judge for the correction | yes |
 | 5.6 | medium | LS `references/vault.md:24-51` against `SKILL.md:87` | The profile has no field for skin type, hair type or allergies, though the brief uses them | A fragrance allergy told once is lost | Add the fields, read allergies from the health profile | yes |
 | 5.7 | medium | LS evals | No case has a vault or the research plugin | "Never write without a yes" can break unseen | A made-up vault, checked by hand | manual |
 | 5.8 | medium | QW `question-set/references/setup-and-output.md:52,68` | No case makes the Word file or has a settings folder | Answers in the pupils' file, or ignored publisher rules, stay unseen | One check with a fixture folder | manual or new case |
 | 5.9 | low | QW `agents/item-reviewer.md:61-69` | Six defect types are in no case | The reviewer stops catching one, unseen | Seed two or three | yes |
-| 5.10 | low | QW `agents/item-reviewer.md:40` | In two saved runs the agent did not read `skill-based.md` (reviewer's reading) | Its rules go unchecked | An explicit step | yes |
+| 5.10 | low | QW `agents/item-reviewer.md:40` | The agent does not read `skill-based.md`: in 6 of 6 runs of 2026-12-31 it opened only `writer-feedback.md` | Its rules go unchecked | An explicit step | yes |
 | 5.11 | low | QW `skill-based.md:50` against `grade-language.md:8` | Grade 2 texts: 20-35 words or 30-80; grades 3 and 4 differ too | The same story is right and too long | One range | yes |
 | 5.12 | low | QW `visual-item/SKILL.md:28` against `:43` | The picture placeholder goes inside the item, or after it | The Word file can carry only a reference | Inside | yes |
 | 5.13 | low | QW `question-set/SKILL.md:89` | Accepted fixes are not written back to `key.md` | An old answer stays in the key | Update both files | no |
@@ -193,6 +193,8 @@ QW = `plugins/question-writer`, LS = `plugins/lifestyle/skills/style-coach`.
 | 5.15 | low | LS `references/shopping.md:10` | Two answer templates apply | The answer drops "Neye bakmalı" | Say which one wins | yes |
 | 5.16 | low | LS `shopping.md:16` against `quality.md:23` | A test result seen only as a snippet is stated as fact | A reason that nobody read | Open it or drop it | no |
 | 5.17 | low, user decides | QW `setup-and-output.md:21`, `docs/decisions.md:32` | One text assumes Cowork, the log says the user runs it | Setup steps for the wrong app | Say where it runs | no |
+| 5.18 | fixed 2026-12-31 (was medium), found while fixing 5.1 | QW `question-set/SKILL.md`, "When he brings questions to check" | Claude may correct a wrong answer letter while copying the writer's key (1 of 6 runs) | The checker sees no mismatch, and the writer never hears that the key was wrong | Copy the letters as given | yes |
+| 5.19 | low | QW `item-quality-grade4` | Fails about one run in four, with the old text (3/4) and the new one (2/4) | The weekly report shows a failure that is not new | Read the failed items, then correct the skill or the judge | yes |
 
 ## Group 6: all plugins together
 

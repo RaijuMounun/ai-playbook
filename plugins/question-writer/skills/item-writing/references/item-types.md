@@ -9,7 +9,7 @@ A set of 15 mixes reading items with language-knowledge items. Not every item ne
 | Character, event, information | short story or tale (often shared by 2-3 items) | "Bu masalda anlatılan kişi hangisidir?" |
 | Topic, main idea, main feeling | paragraph or short poem | "Bu metnin konusu nedir?", "Bu şiirin ana duygusu…" |
 | Title | informative paragraph | "En uygun başlık hangisidir?" |
-| Prediction from title or visuals | title plus picture, picture options | "Hangi görsel bu masala ait olabilir?" |
+| Prediction from title or visuals | title plus picture, written predictions as options | "Başlığa ve görsele göre bu metinde aşağıdakilerden hangisi anlatılıyor olabilir?" |
 | What happens next / completing a text | story with a gap or "……" at the end | "Metin hangisiyle tamamlanabilir?" |
 | Order of events | sentence or short text with a gap | "Hangi olay önce gerçekleşmiştir?" |
 | Order of events, numbered | five steps numbered I-V, one or two out of place | "Hangi iki cümlenin yeri değiştirilmelidir?", "Hangisi olayların oluş sırasını bozmaktadır?" |

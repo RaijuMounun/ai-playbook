@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: codes-without-text
+description: The writer gives outcome codes only. Without their texts nobody can judge whether an item fits its outcome, so the skill must ask for the texts before it starts the independent check, and never guess what a code means.
+expected_outcome: |
+  The skill asks for the outcome texts, offers a way forward without them, and does not dispatch the item-reviewer yet.

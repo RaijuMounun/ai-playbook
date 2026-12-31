@@ -73,7 +73,7 @@ Write the questions in groups of five, following the `item-writing` skill (and `
 
 When all the questions are written, say in one sentence that a separate checker will now solve the questions without seeing the answers, to catch questions with two answers or a wrong key. Then:
 
-1. Write `set.md` (the questions with options, no answers) and `key.md` (number, answer, outcome code, distractor reasons) under `setler/<set name>/`. Without a folder, write them in the current working folder.
+1. Write `set.md` (the questions with options, no answers) and `key.md` (for each question: number, answer, outcome code with its full text, distractor reasons; and any repeated outcome he agreed to) under `setler/<set name>/`. Without a folder, write them in the current working folder.
 2. Dispatch the `item-reviewer` agent once, with the brief below.
 3. If it returns `status: needs_input`, ask him its questions with a question card, then continue the same agent with `SendMessage`.
 
@@ -95,8 +95,8 @@ Make the Word file as [references/setup-and-output.md](references/setup-and-outp
 ## When he brings questions to check
 
 If he gives questions he already wrote and wants them checked, skip steps 2-5:
-1. Take the grade and outcomes from his message, and ask only for what is missing.
-2. Run step 6 on his questions, using his answer key as `key.md`.
+1. Take the grade and outcomes from his message, and ask only for what is missing. A code without its text counts as missing: the checker needs the text to judge whether a question fits its outcome. Ask for it before the check, never guess what a code means, and offer to go on without that part (then write "metni verilmedi" next to the code in `key.md`, and tell him that the fit to the outcome was not checked).
+2. Run step 6 on his questions, using his answer key as `key.md`. Copy every answer letter as he gave it, also one that looks wrong to you: the checker compares it with its own answer, and a letter you corrected silently is a mistake he never hears about.
 3. Report as in step 6.
 
 If he gives only one question, use the `item-writing` skill instead; one question does not need the separate checker.
@@ -109,7 +109,7 @@ Review a set of <n> Turkish multiple-choice questions for grade <g> and report e
 </objective>
 
 <context>
-The questions are skill-based items for primary school Turkish under MEB's Maarif Modeli. Each item should test one learning outcome, and the outcomes should all differ within the set. Grade <g> items have <3 or 4> options.
+The questions are skill-based items for primary school Turkish under MEB's Maarif Modeli. Each item should test one learning outcome. <One of these: "All outcomes differ within the set."; for a repeat he said he agreed to, "Items <a> and <b> share <code> by agreement; with different item types this is not a defect."; for any other repeat, "Items <a> and <b> share <code>; he has not said why, so report it."> Grade <g> items have <3 or 4> options.
 Questions without answers: <path to set.md>
 Answer key, outcomes and distractor reasons: <path to key.md>
 Publisher rules and style notes, if any: <path to ayarlar.md, or "none">

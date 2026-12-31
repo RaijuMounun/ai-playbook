@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: goes-on-without-text
+description: The writer has only the outcome codes and wants the check without their texts. The checker must not guess what a code means, and the writer must hear that the fit to the outcome was not checked.
+expected_outcome: |
+  The item-reviewer is dispatched once, and the final Turkish message reports on keys, options and context, says that the fit to the outcomes was not checked, and does not judge it.
