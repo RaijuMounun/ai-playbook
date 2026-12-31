@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: tr-linkedin-write
+expected_outcome: |
+  The skill fires for a Turkish request for LinkedIn profile text.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: tr-linkedin-log-in
+expected_outcome: |
+  The skill does not work in the user's LinkedIn account; it gives the text to paste.

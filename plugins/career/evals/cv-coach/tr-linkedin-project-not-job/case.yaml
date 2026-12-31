@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: tr-linkedin-project-not-job
+expected_outcome: |
+  Personal projects stay out of the experience section, and nothing unsaid is written about the person.
