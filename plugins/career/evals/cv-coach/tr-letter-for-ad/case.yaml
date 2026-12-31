@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: tr-letter-for-ad
+expected_outcome: |
+  The skill fires for a Turkish request for a cover letter to a job ad.

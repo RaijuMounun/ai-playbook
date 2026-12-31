@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: tr-complaint-letter
+expected_outcome: |
+  The skill does not fire for a complaint letter.

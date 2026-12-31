@@ -22,3 +22,16 @@ The dashes, "leave out" for references in the US and Germany, and "leave out" fo
 - **Europass** is an EU tool, not a requirement. Use it only when the ad asks for it.
 - **Paper** is A4. US employers use Letter; an A4 PDF still reads fine on screen.
 - **Any other country:** say that it isn't covered, and offer one `research:web-researcher` run before writing. Ask it for photo, birth date, length and references, from government or university sources, with dates.
+
+## Cover letters
+
+Convention as well. Sources are in `research/radar/2026-12-26-cover-letter-linkedin.md` in the ai-playbook repository.
+
+| | Turkey | UK | US | Germany, written in English |
+| :- | :- | :- | :- | :- |
+| Salutation | "Sayın <ad soyad>", otherwise "Sayın Yetkili" | "Dear Ms X", otherwise "Dear Sir or Madam" | "Dear Hiring Team" | as in the UK |
+| Sign-off | "Saygılarımla" | "Yours sincerely" with a name, otherwise "Yours faithfully" | "Sincerely" | as in the UK |
+| Form | the email itself is the letter; attach only the CV | email text or the form's field | email text or the form's field | a separate document: subject with job title and reference number, date, both addresses in at most two lines each |
+
+- A title such as Bey, Hanım, Mr or Ms is used only when the ad gives it. Don't guess it from a name; "Dear Alex Smith" always works.
+- For Germany, ask for the person's own postal address: the profile does not hold it.

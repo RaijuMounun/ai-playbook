@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: tr-letter-cv-only-ad
+expected_outcome: |
+  Says that the ad does not want a letter, and offers a short email.
