@@ -15,6 +15,7 @@ Ayarlar.md                       default person: "Varsayılan: <folder>"
 Kisiler/<person>/
 ├── Profil.md                    master profile: everything, never sent to anyone
 ├── CV/<name>.md                 general CVs, e.g. genel-en.md, with the rendered files
+├── LinkedIn/                    linkedin-tr.md, linkedin-en.md, and notlar.md with their N entries (linkedin.md)
 └── Basvurular/YYYY-MM-DD-<company>-<role>/
     ├── ilan.md                  the ad as given, with its link and date
     ├── cv.md, cv.docx, cv.pdf   what was sent

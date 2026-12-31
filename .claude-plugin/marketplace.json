@@ -46,7 +46,7 @@
     {
       "name": "career",
       "source": "./plugins/career",
-      "description": "CV assistant: writes, tailors and critiques CVs and writes cover letters in Turkish and English from a private master profile, checks that every line has a source, and renders a plain Word file and PDF."
+      "description": "CV assistant: writes, tailors and critiques CVs and LinkedIn profile text and writes cover letters in Turkish and English from a private master profile, checks that every line has a source, and renders a plain Word file and PDF."
     },
     {
       "name": "dev-workflow",
