@@ -68,5 +68,5 @@ LinkedIn bans tools and AI agents that change the site or automate activity [L].
 - The section names stay English in both languages: `Headline`, `About`, `Experience`, `Projects`, `Volunteering`, `Skills`. Leave out the ones that aren't needed. There is no contact line.
 - One sentence per line, each with its IDs; an empty line starts a new paragraph.
 - Under Experience every line cites the job it stands under (`I`), and no project (`P`) or activity (`A`).
-- The work they look for, and anything else they said that is not in the profile, is an `N` entry in `LinkedIn/notlar.md`: `- N1 kişi, YYYY-MM-DD: <in their own words>`. Only things the person said; a job ad is no source here.
+- The work they look for, and anything else they said that is not in the profile, is an `N` entry in `LinkedIn/notlar.md`: `- N1 kişi, YYYY-MM-DD: <in their own words>`. The origin is the word `kişi`, not a name. Only things the person said; a job ad is no source here.
 - `check.js` compares words, so a skill is written as the profile has it.

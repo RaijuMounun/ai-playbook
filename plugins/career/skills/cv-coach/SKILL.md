@@ -142,13 +142,13 @@ For the headline (Başlık), About (Hakkında) and the descriptions under Experi
 **You don't touch the account.** LinkedIn bans tools that change the site, so don't log in, click or fill in anything there, also when asked and also with a browser at hand. Say so in one sentence and give the text to paste. Don't look up a profile by name or link either: ask for the pasted text or the PDF of their own profile.
 
 1. **Ask, in one message, at most two questions,** and only what is not known: the target (where, and what kind of work), and whether a current employer may notice the change. Recommend the language: English first with Turkish as the second language for work abroad or remote, Turkish for a search in Turkey.
-2. Write `LinkedIn/linkedin-tr.md` or `linkedin-en.md` in the person's folder, in the format in `linkedin.md`, with the `N` entries in `LinkedIn/notlar.md`. Then check, and fix every finding in the text:
+2. Write `LinkedIn/linkedin-tr.md` or `linkedin-en.md` in the person's folder, in the format in `linkedin.md`, with the `N` entries, if there are any, in `LinkedIn/notlar.md`. Then check, and fix every finding in the text:
 
-   `node "${CLAUDE_PLUGIN_ROOT}/scripts/check.js" <linkedin-tr.md> <Profil.md> <notlar.md> --kind linkedin`
+   `node "${CLAUDE_PLUGIN_ROOT}/scripts/check.js" <linkedin-tr.md> <Profil.md> [<notlar.md>] --kind linkedin`
 
    Read the review list against the sources, as in section 5.
 3. Show the draft with its sources and what was left out, and ask the person to change what they would say differently. Put changes into the file and check again. Then get a yes.
-4. Give the final text, each field on its own with its length: `node "${CLAUDE_PLUGIN_ROOT}/scripts/text.js" <linkedin-tr.md> --kind linkedin`. Add what to do on the site, from `linkedin.md`, but only what applies to this person.
+4. Give the final text, each field on its own with its length: `node "${CLAUDE_PLUGIN_ROOT}/scripts/text.js" <linkedin-tr.md> --kind linkedin`. Lengths come only from this script: if it didn't run, give none, because a guessed count is wrong. Add what to do on the site, from `linkedin.md`, but only what applies to this person.
 5. Save as in section 5.
 
 ```markdown
@@ -156,7 +156,7 @@ For the headline (Başlık), About (Hakkında) and the descriptions under Experi
 
 **Sana sorular:** (en fazla 2)
 
-**Başlık** (.../220), **Hakkında** (.../2600), **Deneyim**, **Projeler**, **Gönüllülük**, **Yetenekler:** (her biri ayrı, yapıştırmaya hazır; gerekmeyeni yazma)
+**Başlık**, **Hakkında**, **Deneyim**, **Projeler**, **Gönüllülük**, **Yetenekler:** (her biri ayrı, yapıştırmaya hazır; gerekmeyeni yazma)
 
 **Dayanakları:** hangi cümle neye dayanıyor.
 
@@ -165,4 +165,4 @@ For the headline (Başlık), About (Hakkında) and the descriptions under Experi
 **Sitede yapacakların:** ...
 ```
 
-**Critique:** the person's pasted text or the PDF of their profile. Use the rules and the template of [references/critique.md](references/critique.md), field by field, and the limits and field rules of `linkedin.md`. Skip format and country fit. A rewrite adds no fact: a missing one is a visible blank in brackets, with no suggested technologies or features in it.
+**Critique:** the person's pasted text or the PDF of their profile. Use the rules and the template of [references/critique.md](references/critique.md), field by field, and the limits and field rules of `linkedin.md`. Skip format and country fit. A rewrite adds no fact: a missing one is a visible blank in brackets, with no suggested technologies or features in it. What they didn't say is a question, not a fact: whether they study, whether they have a job now, which other tools they used.
