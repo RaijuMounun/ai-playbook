@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: outcome-text-and-agreed-repeat
+description: A made-up 4-item grade 3 set. Item 3 asks for a detail although its outcome is the main idea, which only the outcome's text shows. T.O.3.2 is used twice on purpose, with two item types, and the publisher agreed.
+expected_outcome: |
+  The key file carries each outcome's code and text, and the final Turkish message reports item 3's mismatch and does not count the agreed repeat as a fault.

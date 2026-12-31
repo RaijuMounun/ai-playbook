@@ -78,6 +78,10 @@ Read this first in a new conversation. It is the short version of everything bel
 
 ---
 
+## 2026-12-31: question-writer asks for the text of an outcome before the check
+**Decision.** question-writer 0.5.2 writes each outcome's code and full text into `key.md`. When the writer brings questions with codes only, it asks for the texts before the independent check, or goes on without judging the fit to the outcome and says so. The checker's brief names an agreed repeat instead of claiming that all outcomes differ, and the item-type table no longer offers "which picture fits this tale", which the writer had rejected.
+**Why.** Findings 5.1 to 5.3. With codes only, the old skill sent the questions to the checker without asking in 3 of 3 runs. 5.2 and 5.3 did no harm in the evals; their texts contradicted each other. A run also showed Claude correcting a wrong answer letter while copying the writer's key, so the checker saw no fault (5.18); it now copies the letters as given.
+
 ## 2026-12-30: web-researcher says how it read each source, and a hook checks it
 **Decision.** research 0.4.0 marks every source `opened`, `abstract` or `snippet`; a claim that matters can't rest on snippets alone. The word budget hook became `report-check.js` and also compares the marks with the pages opened in the run: a report that is wrong about it goes back once. The skills carry the mark into the user's answer. The researcher reads abstracts through Europe PMC's public API, and does not open Reddit or work around a site that refuses.
 **Why.** Findings 2.1 and 2.3: in 52 of 74 logged runs the report cited pages that were never opened, about 43% of all links, with nothing to show it. In the new eval case the old text opened no page at all in 3 of 3 runs. Prompt rules alone had failed for the word budget, so this rule got a hook from the start.
