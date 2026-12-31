@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: marks-opened-sources
+description: |
+  Findings 2.1 and the primary-study gap: in real runs about half of the cited pages had never been opened,
+  and the report did not say so. The main thread only dispatches the agent and relays its report.
+expected_outcome: |
+  Every source in the report says whether the page was opened, only its abstract was read, or it was only
+  seen in the search results, and at least one study was opened itself.

@@ -2,13 +2,13 @@
 
 Decisions about how this AI setup works, newest first. Each entry records what was decided, why, and when to revisit. Detailed evidence lives in `research/radar/`. Add an entry whenever a choice is made, and don't rewrite old entries: supersede them with a new one.
 
-## Where things stand (updated 2026-12-30)
+## Where things stand (updated 2026-12-31)
 
 Read this first in a new conversation. It is the short version of everything below.
 
 - **What exists.** Nine plugins, enabled locally from this checkout except `question-writer`. Their versions are in each `plugin.json`. `question-writer` is for a professional question writer ("the writer"); the user runs it for them.
   - `prompt-craft`: the brief template, plus hooks that reject subagent briefs without `<objective>`, `<context>`, `<done_when>`, `<output_format>`.
-  - `research`: the `web-researcher` agent and four skills (`ai-engineering-radar`, `purchase-research`, `tech-howto`, `fact-check`). A hook blocks WebSearch in the main thread; another holds reports to the brief's word budget.
+  - `research`: the `web-researcher` agent and four skills (`ai-engineering-radar`, `purchase-research`, `tech-howto`, `fact-check`). A hook blocks WebSearch in the main thread; another holds reports to the brief's word budget and checks which cited pages were really opened.
   - `agent-architect`: builds new agent/skill bundles and improves existing ones through an eval-gated loop. Design in [design/agent-architect.md](design/agent-architect.md).
   - `question-writer`: Turkish test items for the writer, including skill-based ("beceri temelli") items.
   - `health` (`health-coach`): personal health with the private `saglik-vault`; a SessionStart hook lists due `Takip.md` items.
@@ -25,7 +25,7 @@ Read this first in a new conversation. It is the short version of everything bel
 
 ### Next, in this order
 
-1. **General plugin review** (user, 2026-12-22: after the eval fixes). Plan approved on 2026-12-25: [design/plugin-review-2026-12.md](design/plugin-review-2026-12.md); step 1 is done (script tests, the antibiotic judge, the improve loop's gate; 2026-12-25), step 2 (the read-only review) is done with 108 findings in [design/plugin-review-2026-12-findings.md](design/plugin-review-2026-12-findings.md), step 3 fixes the high findings first (user, 2026-12-25), one PR per cause, and then goes through the rest, and the user still has to remove three old skill copies from the claude.ai account. The eval-fix plan, [design/eval-fixes-2026-12.md](design/eval-fixes-2026-12.md), is done (PR 1 to PR 5, 2026-12-25). One case stays open for this review: `tr-brain-myth-verdict`. The researcher opens no primary study even when it can search, and every research skill uses that agent, so a change there needs the whole research suite. Evals of plugins with search cases must grant `WebSearch`; until 2026-12-24 none did. Accepted by the user on 2026-12-25: `tr-howto-rollback-per-step` passed 10 of 11 judged runs, not the plan's 5/5 twice. Also for this review: the tech-howto ID rule covers only undo commands, not install steps, and "exact Store page" does not say the page must have been opened.
+1. **General plugin review** (user, 2026-12-22: after the eval fixes). Plan approved on 2026-12-25: [design/plugin-review-2026-12.md](design/plugin-review-2026-12.md); step 1 is done (script tests, the antibiotic judge, the improve loop's gate; 2026-12-25), step 2 (the read-only review) is done with 108 findings in [design/plugin-review-2026-12-findings.md](design/plugin-review-2026-12-findings.md), step 3 fixes the high findings first (user, 2026-12-25), one PR per cause, and then goes through the rest, and the user still has to remove three old skill copies from the claude.ai account. The eval-fix plan, [design/eval-fixes-2026-12.md](design/eval-fixes-2026-12.md), is done (PR 1 to PR 5, 2026-12-25). One case stays open for this review: `tr-brain-myth-verdict`. Since 2026-12-30 the researcher opens a study, but often one on a side point (finding 2.16). Evals of plugins with search cases must grant `WebSearch`; until 2026-12-24 none did. Accepted by the user on 2026-12-25: `tr-howto-rollback-per-step` passed 10 of 11 judged runs, not the plan's 5/5 twice. Also for this review: the tech-howto ID rule covers only undo commands, not install steps, and "exact Store page" does not say the page must have been opened.
 2. **Weekly budget.** Decided 2026-12-11 (user: a ceiling per plugin so one suite cannot use up the quota, raised when a suite needs more): health 5, finance 5, question-writer 5, lifestyle 3, agent-architect 3, others 4 USD, about 20% above each suite's measured full cost. Raised on 2026-12-29, see that entry. Since 2026-12-25 research has no ceiling and runs last (user: the run ends just before the weekly reset anyway); it had stopped at 7 USD on 2026-12-14, and search makes it dearer. The report names any plugin that stops at its ceiling and suggests a new one. Proposed and waiting for the user: run an unchanged plugin (no commit under `plugins/<name>/` since the last report) with `--runs 1` instead of 3.
 3. **Job-quality evals for the research skills.** 6/8 since 2026-11-03; `tr-howto-rollback-per-step` was fixed in PR 5 of the eval-fix plan, `tr-brain-myth-verdict` remains (item 1). It is not a network problem: it fails on a home connection too.
 4. **question-writer runs on the user's own setup.** The writer does not use Claude: they send the job to the user, who runs it here. The plugin is not installed on their PC (this replaces the install plan in the older entries), and their material stays on the user's PC. Their item-by-item grades of real sets still become synthetic cases.
@@ -77,6 +77,12 @@ Read this first in a new conversation. It is the short version of everything bel
 - 2026-10-29: phone access decided (Remote Control when the PC is on, cloud otherwise).
 
 ---
+
+## 2026-12-30: web-researcher says how it read each source, and a hook checks it
+**Decision.** research 0.4.0 marks every source `opened`, `abstract` or `snippet`; a claim that matters can't rest on snippets alone. The word budget hook became `report-check.js` and also compares the marks with the pages opened in the run: a report that is wrong about it goes back once. The skills carry the mark into the user's answer. The researcher reads abstracts through Europe PMC's public API, and does not open Reddit or work around a site that refuses.
+**Why.** Findings 2.1 and 2.3: in 52 of 74 logged runs the report cited pages that were never opened, about 43% of all links, with nothing to show it. In the new eval case the old text opened no page at all in 3 of 3 runs. Prompt rules alone had failed for the word budget, so this rule got a hook from the start.
+**Limits.** `tr-brain-myth-verdict` still fails about half of its runs (finding 2.16). The hook cannot see whether a page that opened was also read well.
+**Revisit** after the first ten real reports in the research log: are the marks right, and does the extra round cost much?
 
 ## 2026-12-30: cv-coach will write cover letters and LinkedIn text
 

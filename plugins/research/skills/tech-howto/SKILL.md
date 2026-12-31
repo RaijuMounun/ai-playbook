@@ -18,7 +18,7 @@ System advice goes stale and varies by version, and many tutorials and scripts a
 
 - **Official documentation first:** the vendor's or distribution's own docs (Microsoft Learn, ArchWiki, Debian, Ubuntu, Fedora docs, Android developer docs, the manufacturer's support pages). Use the page that matches the user's version. Community wikis such as the ArchWiki count as strong for Linux, but note the version they cover.
 - **Version fit:** whether each command, setting, or package exists and behaves the same on the user's version. Flag anything written for another version.
-- **Community scripts and tools:** for each script or tool that comes up (debloaters, tweak scripts, ROM-level tools), check who maintains it, when it was last updated, stars and open issues, whether the source is readable, whether it downloads and runs other code, and reports of breakage in its issues or on Reddit. Prefer a well-known script that does one thing over an all-in-one. Never recommend a script no one has reviewed.
+- **Community scripts and tools:** for each script or tool that comes up (debloaters, tweak scripts, ROM-level tools), check who maintains it, when it was last updated, stars and open issues, whether the source is readable, whether it downloads and runs other code, and reports of breakage in its issues, its discussions, or forums. Prefer a well-known script that does one thing over an all-in-one. Never recommend a script no one has reviewed.
 - **Risk per step:** what can go wrong, and how bad it is (reversible setting, data loss, unbootable system, voided warranty, security impact).
 - **Backup and rollback:** the exact backup to take beforehand (restore point, a disk image, `timeshift`, an Android backup, exported settings) and the exact undo for each step.
 
@@ -51,7 +51,10 @@ Sürüme özel uyarılar, bilinen sorunlar.
 ## Doğrulanamayanlar
 
 ## Kaynaklar
+1. [Başlık](link), yayıncı, tarih: açıldı / yalnız özeti okundu / yalnız arama sonucunda görüldü
 ```
+
+The report marks each source `opened`, `abstract` or `snippet`: carry the mark into "Kaynaklar".
 
 Do not run any state-changing command for the user unless they ask. Present the procedure and let them decide.
 

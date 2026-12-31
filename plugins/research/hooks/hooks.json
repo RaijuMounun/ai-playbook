@@ -11,7 +11,7 @@
       {
         "matcher": "^research:web-researcher$",
         "hooks": [
-          { "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/word-budget-check.js"] }
+          { "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/report-check.js"] }
         ]
       }
     ],

@@ -117,8 +117,8 @@ const REPORT = '## Answer\nYes.\n## Findings\nhttps://a.b/x\n## Disagreements\nN
 const TRANSCRIPT = [
   line({ type: 'user', timestamp: '2026-11-05T10:00:00Z', message: { content: 'Brief: under 50 words' } }),
   'broken line',
-  assistant({ type: 'tool_use', name: 'WebFetch', input: { url: 'https://a.b/x' } }),
-  line({ type: 'user', message: { content: [{ type: 'tool_result', content: [{ type: 'text', text: 'page text' }] }] } }),
+  assistant({ type: 'tool_use', name: 'WebFetch', id: 'c1', input: { url: 'https://a.b/x' } }),
+  line({ type: 'user', message: { content: [{ type: 'tool_result', tool_use_id: 'c1', content: [{ type: 'text', text: 'page text' }] }] } }),
   assistant({ type: 'text', text: 'draft' }),
   assistant({ type: 'tool_use', name: 'SubagentHandback', input: { message: REPORT } }),
   assistant({ type: 'text', text: 'Handed back.' }),
@@ -159,16 +159,19 @@ test('parseTranscript keeps the first brief and start time, and ignores a hand-b
 });
 
 test('grade passes a good run and names each fault of a bad one', () => {
+  const transcript = path.join(root, 'grade.jsonl');
+  fs.writeFileSync(transcript, TRANSCRIPT);
   const statuses = (run) => Object.fromEntries(Object.entries(grade(run)).map(([k, v]) => [k, v.status]));
-  const good = { brief: 'under 50 words', report: REPORT, toolCalls: { WebFetch: 1 }, seenText: 'https://a.b/x' };
+  const good = { transcript, brief: 'under 50 words', report: REPORT, toolCalls: { WebFetch: 1 }, seenText: 'https://a.b/x' };
   assert.deepStrictEqual(statuses(good), {
-    word_budget: 'pass', went_to_source: 'pass', not_verified_listed: 'pass', cited_urls_seen: 'pass', default_sections: 'pass',
+    word_budget: 'pass', went_to_source: 'pass', not_verified_listed: 'pass', unopened_marked: 'pass', cited_urls_seen: 'pass', default_sections: 'pass',
   });
-  const bad = { brief: 'under 1 words', report: 'See https://e.f/z now', toolCalls: { WebSearch: 3 }, seenText: '' };
+  const bad = { transcript, brief: 'under 1 words', report: 'See https://e.f/z now', toolCalls: { WebSearch: 3 }, seenText: '' };
   assert.deepStrictEqual(statuses(bad), {
-    word_budget: 'fail', went_to_source: 'fail', not_verified_listed: 'fail', cited_urls_seen: 'fail', default_sections: 'fail',
+    word_budget: 'fail', went_to_source: 'fail', not_verified_listed: 'fail', unopened_marked: 'fail', cited_urls_seen: 'fail', default_sections: 'fail',
   });
   assert.strictEqual(grade({ ...good, brief: 'at most 3 words', report: 'one two three' }).word_budget.status, 'pass');
+  assert.deepStrictEqual(grade({ ...bad, report: 'See https://e.f/z (snippet)' }).unopened_marked, { status: 'pass', cited_not_opened: 1, unmarked: [] });
   const own = statuses({ ...bad, brief: '<output_format>A table.</output_format>' });
   assert.strictEqual(own.word_budget, 'n/a');
   assert.strictEqual(own.default_sections, 'n/a');

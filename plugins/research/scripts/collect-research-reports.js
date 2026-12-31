@@ -17,6 +17,7 @@
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
+const { openedIn, unmarkedSources } = require("./opened-pages.js");
 
 const AGENT_TYPE = "research:web-researcher";
 const DEFAULT_SECTIONS = ["## Answer", "## Findings", "## Disagreements", "## Not verified", "## Sources"];
@@ -111,7 +112,7 @@ function parseTranscript(file) {
       }
     }
   }
-  return { brief, report: report || lastText, toolCalls, seenText: seenText.join("\n"), started };
+  return { brief, report: report || lastText, handedBack: Boolean(report), toolCalls, seenText: seenText.join("\n"), started };
 }
 
 // "at most 400 words", "at most ~700 words", "under about 900 words", "400 words max".
@@ -195,6 +196,8 @@ function grade(run) {
   const words = countWords(budgetedText(run.brief, run.report));
   const urls = citedUrls(run.report);
   const unseen = unseenUrls(urls, run.seenText);
+  const opened = openedIn(run.transcript);
+  const unmarked = unmarkedSources(run.report, opened);
   const customFormat = /<output_format>/i.test(run.brief);
   let lastIndex = -1;
   const inOrder = DEFAULT_SECTIONS.every((s) => {
@@ -208,6 +211,8 @@ function grade(run) {
     word_budget: budget === null ? { status: "n/a" } : { status: words <= budget ? "pass" : "fail", words, budget },
     went_to_source: { status: fetches > 0 ? "pass" : "fail", fetch_calls: fetches },
     not_verified_listed: { status: /not verified/i.test(run.report) ? "pass" : "fail" },
+    // Cited pages that were never opened must say so.
+    unopened_marked: { status: unmarked.length === 0 ? "pass" : "fail", cited_not_opened: urls.filter((u) => !opened(u)).length, unmarked },
     cited_urls_seen: { status: unseen.length === 0 ? "pass" : "fail", cited: urls.length, unseen },
     // Briefs with their own <output_format> may replace the default sections, so this only counts there.
     default_sections: { status: customFormat ? "n/a" : inOrder ? "pass" : "fail" },

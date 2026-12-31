@@ -34,6 +34,8 @@ Do not give a verdict that is stronger than the evidence. When the original sour
 
 For every part of the claim: the earliest appearance found and its date; the original source and whether it says what the claim says; the source's credibility; what independent reliable sources say, and which primary sources any fact-checking articles cite; whether any image, video, or quote is used out of context (reverse-image search, full video, full quote). For health and science claims, prefer the primary study or a systematic review over news coverage, and note the sample size, whether it was in humans, and whether it has been replicated.
 
+The report marks each source `opened`, `abstract` or `snippet`. Carry the mark into "Kaynaklar", and don't base a verdict on snippets alone.
+
 ## Output template
 
 ```markdown
@@ -56,6 +58,7 @@ For every part of the claim: the earliest appearance found and its date; the ori
 ## Doğrulanamayanlar
 
 ## Kaynaklar
+1. [Başlık](link), yayıncı, tarih: açıldı / yalnız özeti okundu / yalnız arama sonucunda görüldü
 ```
 
 ## Brief template for the researcher
@@ -84,6 +87,8 @@ verdicts are leads, not evidence: follow them to the primary sources and judge f
 <done_when>
 Every part of the claim has a proposed verdict with its original source (or a note that none was
 found after searching), and the claim's first appearance is dated or marked as not found.
+For a science or health claim, at least one primary study or systematic review behind the verdict
+was opened itself (its abstract counts); an expert quoted in an article does not replace it.
 </done_when>
 
 <output_format>
