@@ -1,7 +1,8 @@
-// Checks that every line of a cv.md, or of a cover letter, has a source in the person's master
-// profile. A letter can also cite the N entries in the application's notlar.md.
+// Checks that every line of a cv.md, a cover letter or a LinkedIn text has a source in the person's
+// master profile. A letter and a LinkedIn text can also cite the N entries in their notlar.md.
 // Usage: node check.js <cv.md> <Profil.md> [--json]
 //        node check.js <on-yazi.md> <Profil.md> [<notlar.md>] --kind letter [--json]
+//        node check.js <linkedin-en.md> <Profil.md> [<notlar.md>] --kind linkedin [--json]
 // Exit code: 0 = no findings, 1 = findings, 2 = wrong usage or unreadable file.
 // It proves that a claim has a source, not that the wording is fair to it: the review
 // list it prints is for the person to read.
@@ -9,6 +10,9 @@ const fs = require('node:fs');
 const { parseArgs } = require('node:util');
 const { parseCv, links, plain } = require('./cv-format.js');
 const { parseLetter } = require('./letter-format.js');
+const { parseLinkedin } = require('./linkedin-format.js');
+
+const PARSERS = { cv: parseCv, letter: parseLetter, linkedin: parseLinkedin };
 
 // Lower case without diacritics, so "İSTANBUL", "Istanbul" and "istanbul" compare equal.
 const fold = (s) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/ı/g, 'i');
@@ -211,8 +215,10 @@ function withNotes(profile, notesSource) {
 
 function check(cvSource, profileSource, { kind = 'cv', notes = '' } = {}) {
   const letter = kind === 'letter';
-  const { nodes, errors } = (letter ? parseLetter : parseCv)(cvSource);
-  const profile = letter ? withNotes(parseProfile(profileSource), notes) : parseProfile(profileSource);
+  const linkedin = kind === 'linkedin';
+  const cited = letter || linkedin; // N entries count as sources
+  const { nodes, errors } = PARSERS[kind](cvSource);
+  const profile = cited ? withNotes(parseProfile(profileSource), notes) : parseProfile(profileSource);
   const findings = [...errors, ...profile.errors];
   const review = [];
   const profileLinks = new Set(words(profileSource));
@@ -230,16 +236,16 @@ function check(cvSource, profileSource, { kind = 'cv', notes = '' } = {}) {
       continue;
     }
     const known = node.ids.filter((id) => profile.has(id));
-    for (const id of node.ids) if (!profile.has(id)) fail(letter ? profile.missing(id) : `${id} is not in the profile`);
+    for (const id of node.ids) if (!profile.has(id)) fail(cited ? profile.missing(id) : `${id} is not in the profile`);
     const source = known.map(profile.text).join(' \n ');
-    const own = letter ? known.filter((id) => profile.origin(id) !== 'ilan') : known; // what is said about the person
-    if (letter && ['name', 'contact'].includes(node.type)) {
+    const own = cited ? known.filter((id) => profile.origin(id) !== 'ilan') : known; // what is said about the person
+    if (cited && ['name', 'contact'].includes(node.type)) {
       const other = node.ids.filter((id) => !id.startsWith('K'));
       if (other.length) { fail(`the name and the contact line cite only K entries, not ${other.join(' ')}`); continue; }
     }
 
-    // A letter may also link to what a cited note holds, and to a link from the ad only on a line about the employer.
-    const noteLinks = new Set(letter ? (own.length ? own : known).filter((id) => profile.origin(id) !== 'profile').flatMap((id) => words(profile.text(id))) : []);
+    // Such a text may also link to what a cited note holds, and to a link from the ad only on a line about the employer.
+    const noteLinks = new Set(cited ? (own.length ? own : known).filter((id) => profile.origin(id) !== 'profile').flatMap((id) => words(profile.text(id))) : []);
     const knownLink = (url) => profileLinks.has(bareUrl(url)) || noteLinks.has(bareUrl(url));
     for (const href of links(node)) if (!knownLink(href)) fail(`link is not in the profile: ${href}`);
     for (const [url] of node.text.matchAll(PLAIN_URL)) if (!knownLink(url)) fail(`link is not in the profile: ${url.replace(/[.,;:]+$/, '')}`);
@@ -257,7 +263,11 @@ function check(cvSource, profileSource, { kind = 'cv', notes = '' } = {}) {
         }
       } else {
         for (const q of unsupported(node.text, source)) fail(`not in the cited entries: ${q}`);
-        if (node.type === 'bullet' && node.ids.every((id) => /^[BD]/.test(id))) {
+        if (node.section === 'Skills') {
+          // Brackets hold a field, as in LinkedIn's own "C (Programming Language)", or something the source says.
+          const [, name, detail] = node.text.match(/^(.*?)(?:\s*\(([^)]*)\))?$/);
+          for (const item of [name, detail]) if (item && !/^programming language$/i.test(item) && !hasTerm(source, item)) fail(`skill is not in the cited entries: ${item}`);
+        } else if (node.type === 'bullet' && node.ids.every((id) => /^[BD]/.test(id))) {
           for (const item of splitItems(node.text.replace(/^[^:]*:\s+/, '').replace(/[.;]$/, ''))) {
             const name = item.replace(/\s*\([^)]*\)\s*$/, '');
             if (!hasTerm(source, name)) fail(`skill is not in the cited entries: ${name}`);
@@ -266,8 +276,13 @@ function check(cvSource, profileSource, { kind = 'cv', notes = '' } = {}) {
       }
     }
     let mark = '';
-    if (node.type === 'sentence' && /[.!?]\s+\p{Lu}/u.test(node.text)) mark = '(more than one sentence?) ';
-    if (letter && known.length) {
+    if ((node.type === 'sentence' || (linkedin && ['paragraph', 'bullet'].includes(node.type))) && /[.!?]\s+\p{Lu}/u.test(node.text)) mark = '(more than one sentence?) ';
+    if (linkedin) {
+      for (const id of known) {
+        if (!profile.origin(id)) fail(`${id} has no origin: start it with "kişi, <date>:"`);
+        if (profile.origin(id) === 'ilan') fail(`${id} comes from an ad, which says nothing about the person`);
+      }
+    } else if (letter && known.length) {
       for (const id of known) if (!profile.origin(id)) fail(`${id} has no origin: start it with "ilan:" or "kişi, <date>:"`);
       if (node.type === 'sentence' && !own.length) mark = `(about the employer only?) ${mark}`;
       else if (node.type === 'sentence' && own.length < known.length) {
@@ -290,8 +305,8 @@ if (require.main === module) {
     args = parseArgs({ allowPositionals: true, options: { json: { type: 'boolean' }, kind: { type: 'string' } } });
   } catch { /* falls through to the usage message */ }
   const { values: { json, kind = 'cv' }, positionals: files } = args;
-  if (!['cv', 'letter'].includes(kind) || files.length < 2 || files.length > (kind === 'letter' ? 3 : 2)) {
-    process.stderr.write('Usage: node check.js <cv.md> <Profil.md> [--json]\n       node check.js <on-yazi.md> <Profil.md> [<notlar.md>] --kind letter [--json]\n');
+  if (!Object.hasOwn(PARSERS, kind) || files.length < 2 || files.length > (kind === 'cv' ? 2 : 3)) {
+    process.stderr.write('Usage: node check.js <cv.md> <Profil.md> [--json]\n       node check.js <on-yazi.md> <Profil.md> [<notlar.md>] --kind letter|linkedin [--json]\n');
     process.exit(2);
   }
   let result;
